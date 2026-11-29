@@ -14,13 +14,6 @@ const nextConfig: NextConfig = {
   // Firebase Hosting serves /about as /about/index.html.
   trailingSlash: true,
 
-  // The stylesheet is 11 KB compressed and was the one render-blocking
-  // request: on a slow connection it shares the link with fonts, images and
-  // scripts, and first paint waited about a second for it after the HTML was
-  // complete. Inlined, the styles arrive with the document. The cost is that
-  // every page carries them and none is cached apart from its HTML.
-  experimental: { inlineCss: true },
-
   // A stray package-lock.json in $HOME makes Turbopack guess the home directory
   // as the workspace root. Pin it to this project.
   turbopack: { root: path.resolve(process.cwd()) },

@@ -280,26 +280,26 @@ study's title is its outcome, never the project's codename. Arabic pages use
 `og-ar.png`. Keep "برمجة تطبيقات الجوال" in the Arabic homepage title: it is the
 phrase a Gulf client types.
 
-**The stylesheet is inlined in every page.** `experimental.inlineCss` in
-`next.config.ts` writes the CSS into a `<style>` in the HTML. The external
-sheet was the one render-blocking request, and on a slow connection first paint
-waited about a second for it after the document was complete. The costs: no
-page's CSS is cached apart from its HTML, and the styles appear twice in each
-document (once for the browser, once in the RSC payload). Measure again before
-keeping it if the sheet grows well past 11 KB compressed. `next dev` does not
-inline, so check this on a build.
+**Four speed fixes were measured and reverted (November 2026).** Do not retry
+one without a new reason. Inlining the stylesheet (`experimental.inlineCss`):
+first paint came 0.8 s sooner under DevTools throttling, but PageSpeed's
+simulated FCP and LCP rose about 65 ms (1.05 s to 1.12 s), because every
+document grows 12 KB, and its Speed Index did not move. `content-visibility:
+auto` on the sections: `RevealObserver` and the dwell tick read rects inside
+the skipped sections, which forces one long late layout (Lighthouse Speed Index
+1.19 s to 1.62 s). Dropping the JetBrains Mono preload: the first layout still
+needs the font, so it only arrives later and swaps later. A `browserslist`
+entry: the bundles come out byte-identical, because the polyfills Lighthouse
+flags are Next's own.
 
-**Three speed fixes measured worse and were reverted (November 2026).** Do not
-retry them without a new reason. `content-visibility: auto` on the sections:
-`RevealObserver` and the dwell tick read rects inside the skipped sections,
-which forces one long late layout (Lighthouse Speed Index 1.19 s to 1.62 s).
-Dropping the JetBrains Mono preload: the first layout still needs the font, so
-it only arrives later and swaps later. A `browserslist` entry: the bundles come
-out byte-identical, because the polyfills Lighthouse flags are Next's own.
-Measure against the `portfolio-hosting` launch entry, which serves `out/` with
-compression and `firebase.json`'s headers, and judge by a run with applied
-throttling (`--throttling-method=devtools`) as well as the default: on a fast
-machine the default run barely moves.
+**PageSpeed's mobile Speed Index swings from about 1.1 s to 4.2 s on identical
+code.** In its slow runs Google's machine presents the first frame 1 to 2 s
+after `load`, with the main thread idle, and Lighthouse multiplies that
+observed delay by 1.4. FCP and LCP are simulated and do not move with it. Take
+at least five runs before believing a number, and compare against a preview
+channel of the old build tested in the same minutes. Locally, measure against
+the `portfolio-hosting` launch entry, which serves `out/` with compression and
+`firebase.json`'s headers.
 
 **A sub-page's contact button paints on the first frame too.** The service and
 case-study heroes put their WhatsApp button and the review total under
