@@ -289,6 +289,18 @@ document (once for the browser, once in the RSC payload). Measure again before
 keeping it if the sheet grows well past 11 KB compressed. `next dev` does not
 inline, so check this on a build.
 
+**Three speed fixes measured worse and were reverted (November 2026).** Do not
+retry them without a new reason. `content-visibility: auto` on the sections:
+`RevealObserver` and the dwell tick read rects inside the skipped sections,
+which forces one long late layout (Lighthouse Speed Index 1.19 s to 1.62 s).
+Dropping the JetBrains Mono preload: the first layout still needs the font, so
+it only arrives later and swaps later. A `browserslist` entry: the bundles come
+out byte-identical, because the polyfills Lighthouse flags are Next's own.
+Measure against the `portfolio-hosting` launch entry, which serves `out/` with
+compression and `firebase.json`'s headers, and judge by a run with applied
+throttling (`--throttling-method=devtools`) as well as the default: on a fast
+machine the default run barely moves.
+
 **A sub-page's contact button paints on the first frame too.** The service and
 case-study heroes put their WhatsApp button and the review total under
 `.rise-lcp`, not `.enter`, for the same reason as the homepage hero.
