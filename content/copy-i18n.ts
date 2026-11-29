@@ -344,6 +344,8 @@ const ar: typeof en = {
     outcomesLabel: "ما الذي تغيّر",
     highlightsLabel: "التفاصيل التقنية",
     reviewLabel: "رأي العميل",
+    filmPlay: "تشغيل العرض",
+    filmPause: "إيقاف العرض",
     lessonsLabel: "إذا كان مشروعك يشبه هذا",
     servicesLabel: "الخدمات في هذا المشروع",
     ctaHeadline: "تبني شيئًا مشابهًا؟",

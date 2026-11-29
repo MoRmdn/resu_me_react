@@ -79,7 +79,7 @@ CI is `.github/workflows/firebase-deploy.yml`: PRs get a 7-day preview channel,
 
 Server components by default. `"use client"` only where something genuinely
 needs the browser: `Nav`, `Experience`, `FeaturedPanel`, `ProjectGallery`, `Contact`,
-`Footer`, the consent and language controls, and `ClientMapExplorer`. No state library and no client router: links between pages are plain anchors (`lib/paths.ts`).
+`Footer`, the consent and language controls, `ClientMapExplorer` and `CaseStudyFilm`. No state library and no client router: links between pages are plain anchors (`lib/paths.ts`).
 
 ```
 app/
@@ -467,12 +467,38 @@ new folders and `git checkout -- public/images/projects` the rest.
 Lpermis listing is in `apps-screens/O'Permis/`. Check the store page before
 trusting a folder name.
 
-**AYCO's Play listing is invite-only and carries client data.** It 404s for
-everyone but invited accounts, so do not link it until it is public: then add
-`playStore`, `bundleId` and drop `isPrivate`. Its report and device-list
-screenshots show real hospital names, so only the home, batch and settings
-screens are used. Every screenshot there also has the dev-flavour ribbon, which
-`scripts/make-promos.mjs` covers with a drawn status bar.
+**AYCO's store listings are invite-only and its screens carry client data.**
+The Play listing 404s for everyone but invited accounts, so do not link it until
+it is public: then add `playStore`, `bundleId` and drop `isPrivate`. The client,
+Advanced YAA Company, is named on the case study with its agreement. The three
+promos are production captures: the home screen is clean, but the report form
+and the PDF show a real hospital, serial, QR code, barcode, names, phone numbers
+and signatures, so those are redacted **before** a capture is saved to
+`assets/promo-src/` (blurred text, and the codes resampled so they still read as
+codes but cannot be scanned). Never commit an unredacted capture, and check a
+new one at full size before running `npm run promos`. The dashboard and search
+screens show production totals and are not used. `scripts/make-promos.mjs`
+draws its own status bar over the capture's.
+
+**A case study's film is a file set in `public/video/`.** `film.file` in
+`content/case-studies.ts` names `<file>.webm`, `<file>.mp4` and
+`<file>-poster.webp`. `CaseStudyFilm` serves the poster, the caption and a Play
+button. With motion allowed it starts by itself while half of it is on screen;
+with reduced motion it never does. The button sends `project_film_toggle`, and
+once the visitor has pressed it scrolling no longer starts or stops the film,
+so a frame paused on to read stays paused. AYCO's film is five of the redacted
+captures cross-faded with ffmpeg (1.8 s each, 0.4 s fades, 604x1312).
+`firebase.json` gives `/video/**` the same one-day cache as `/images/**`.
+
+**A case study shows its result and its product before its credits.** The first
+`outcomes` entry is the headline result: it is set large under the summary and
+again in the outcomes grid, so a figure is worded once (AYCO's is `>75%`, the
+client team's estimate, never a bare `75%`). `heroScreen` puts one of the
+project's screens beside the summary, and the credits (`facts`) then run full
+width under the hero. `flow` gives the screen strip a heading and one label per
+screen; the labels are not numbered, because Ledger numbers belong to the
+homepage. The WhatsApp button must stay on the first screen of a 360x640 phone
+in both languages: measure it after changing the headline, summary or result.
 
 **The land is an image on purpose, used as a CSS mask.** `public/images/world-land.svg` is 50 KB of
 path data; inline it would ship twice, in the HTML and again in the RSC payload.

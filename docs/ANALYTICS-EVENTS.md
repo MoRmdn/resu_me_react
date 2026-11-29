@@ -141,6 +141,14 @@ Shows phone visitors exploring a project's screenshots.
 - **Sentence:** Swiped the screenshots of {project_title}
 - **Params:** `project_slug`, `project_title`, `project_placement`, `project_category`, `project_country`
 
+### `project_film_toggle`
+
+Shows a visitor stopping a case study's walkthrough film to read a frame, or starting it again. A pause is a sign the screens are being studied, not skimmed.
+
+- **Fires on:** A click on the play or pause button under a case study's walkthrough film.
+- **Sentence:** Walkthrough film for {project_title} switched to {pause_state}
+- **Params:** `project_slug`, `project_title`, `project_placement`, `project_category`, `project_country`, `pause_state`
+
 ### `case_study_click`
 
 A visitor asking for the whole story of a project. project_placement says where the link was: a homepage panel or tile, a service page's proof, or another case study.
@@ -393,7 +401,7 @@ Shows how visitors answer the notice, which explains gaps in European data.
 | `platform_id` | string |  | The marketplace the review or review score came from, such as upwork. |
 | `platform_label` | string |  | The display name of the marketplace, such as Upwork. |
 | `review_count` | number |  | How many reviews the platform's score summarises. |
-| `pause_state` | string | paused, playing | The state the review wall was switched to. |
+| `pause_state` | string | paused, playing | The state a moving element was switched to: the review wall, or a case study's walkthrough film. |
 | `language_state` | string | original, translation | The language the review wall was switched to on a phone. |
 | `map_filter` | string |  | The platform the client map is filtered to, or all. |
 | `country_id` | string |  | The code of the client country that was looked at. |
@@ -454,7 +462,7 @@ reports until they are registered, and registering is not retroactive.
 | Review platform | `platform_id` | The marketplace the review or review score came from, such as upwork. |
 | Review platform name | `platform_label` | The display name of the marketplace, such as Upwork. |
 | Review count | `review_count` | How many reviews the platform's score summarises. |
-| Review wall state | `pause_state` | The state the review wall was switched to. |
+| Playback state | `pause_state` | The state a moving element was switched to: the review wall, or a case study's walkthrough film. |
 | Review language | `language_state` | The language the review wall was switched to on a phone. |
 | Client map filter | `map_filter` | The platform the client map is filtered to, or all. |
 | Client country code | `country_id` | The code of the client country that was looked at. |

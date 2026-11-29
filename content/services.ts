@@ -156,7 +156,7 @@ export const services: Service[] = [
       {
         id: "arabic",
         q: "Can the app be in Arabic?",
-        a: "Yes, and it is designed right to left from the first screen. AYCO's screens, PDF reports and printed forms were all built Arabic-first.",
+        a: "Yes, and it is designed right to left from the first screen. AYCO's screens, PDF reports and printed forms run in Arabic and English.",
       },
       {
         id: "cost",
