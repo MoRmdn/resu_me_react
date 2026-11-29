@@ -33,6 +33,21 @@
         "out"
       ],
       "port": 3012
+    },
+    {
+      "name": "portfolio-hosting",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "firebase",
+        "serve",
+        "--only",
+        "hosting",
+        "--project",
+        "m0rmdn",
+        "--port",
+        "5010"
+      ],
+      "port": 5010
     }
   ]
 }
