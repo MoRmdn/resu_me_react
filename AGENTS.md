@@ -276,6 +276,15 @@ study's title is its outcome, never the project's codename. Arabic pages use
 `og-ar.png`. Keep "برمجة تطبيقات الجوال" in the Arabic homepage title: it is the
 phrase a Gulf client types.
 
+**The stylesheet is inlined in every page.** `experimental.inlineCss` in
+`next.config.ts` writes the CSS into a `<style>` in the HTML. The external
+sheet was the one render-blocking request, and on a slow connection first paint
+waited about a second for it after the document was complete. The costs: no
+page's CSS is cached apart from its HTML, and the styles appear twice in each
+document (once for the browser, once in the RSC payload). Measure again before
+keeping it if the sheet grows well past 11 KB compressed. `next dev` does not
+inline, so check this on a build.
+
 **A sub-page's contact button paints on the first frame too.** The service and
 case-study heroes put their WhatsApp button and the review total under
 `.rise-lcp`, not `.enter`, for the same reason as the homepage hero.
