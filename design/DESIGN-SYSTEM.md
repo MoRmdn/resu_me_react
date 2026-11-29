@@ -53,6 +53,7 @@ and `@media (prefers-color-scheme: dark)` for visitors without JavaScript.
 | `on-copper` | `#FFFFFF` | `#100E0D` | Text on a copper fill |
 | `jade` | `#0B655A` | `#3FD8C0` | Status only: available, current, live |
 | `shadow` | ink at 0.14 | black at 0.55 | The few things that float |
+| `device` | `#16181C` | `#312B26` | The hero's phone frame |
 
 Light copper and jade are darker than the Ledger artboard's `#B04E17` and
 `#0D7366` so each holds 4.5:1 as text on every light ground.
@@ -69,7 +70,8 @@ steps up to `#171412` so it still reads apart.
   Message me on WhatsApp and Contact's WhatsApp cell. The island's WhatsApp
   button is ink-solid (`bg-bone text-ink-900`), never copper, because it shares
   the first viewport with the hero CTA.
-- Copper may also mark one thing in a component: the open timeline bar, the
+- Copper may also mark one thing in a component: the hero story's current
+  project mark (the WhatsApp button has lifted away by then), the open timeline bar, the
   progress ring, the focus ring.
 - The logo's copper half is identity and exempt.
 - The AYCO private card carries **zero** copper.
@@ -127,13 +129,20 @@ steps up to `#171412` so it still reads apart.
 
 ### 3.1 Ledger hero and section rhythm
 
-- Hero: a status line (jade dot, "Taking new projects", role and place), the
-  headline, then a 5/7 split: intro and two actions on the start side, the
-  figure on the end side (Lpermis and Mutabbib store promos and AYCO's home screen on a white
-  sheet at staggered tops 0 / 32 / 16px). Under it the ledger strip: a
-  four-cell hairline `<dl>` (reviews and jobs, clients in, most clients in,
-  shipping since) with mono values derived from `content/`. The hero is
-  written for a client: no employer and no current role.
+- Hero: a scroll story. On the first screen, centred from `lg`: a status line
+  (jade dot, "Taking new projects", role and place), the headline (40 → 64px,
+  three lines), the intro and two actions, and one phone (`device` frame)
+  rising from the bottom edge between the two halves of the ledger strip, a
+  hairline `<dl>` (reviews and jobs, clients in, most clients in, shipping
+  since) with mono values derived from `content/`. Scrolling pins the stage for
+  three screens: the intro lifts away, the phone settles in the middle, and its
+  screen changes from Lpermis to AYCO to Mutabbib while each project's category,
+  name and line sit on the start side and its result on the end side (below the
+  phone on a phone). Three hairline marks show which project is up; the current
+  one is copper. Without scroll-driven animations, or with reduced motion, the
+  same content stands as a finished page: intro, then the phone beside the three
+  projects, then the ledger. The hero is written for a client: no employer and
+  no current role.
 - On a 360x640 phone the primary action stays on the first screen in both
   languages. Below `md` the hero's top padding is 112px and the gap under the
   headline 32px.
@@ -327,17 +336,21 @@ Fiverr's "World Domination" panel, for all five marketplaces at once.
 - Interactive controls use brief colour, opacity, or border transitions. Map
   transitions communicate a change of filter or the country being inspected.
 - The nav island's links slide open (max-width and opacity, 420ms).
-- **Hero entrance** (`.enter`): status line, figure, each promo and the
-  ledger strip fade up 20px over 720ms, 90ms apart. The headline, the intro and
-  the two actions only move (`.rise-lcp`), so the headline stays the LCP
-  element and the primary action is visible from the first frame.
+- **Hero entrance** (`.enter`): status line, the phone and the ledger strip
+  rise 8px at full opacity, 40ms apart. The headline, the intro and the two
+  actions only move (`.rise-lcp`), so the headline stays the LCP element and
+  the primary action is visible from the first frame.
+- **Hero scroll story**: scroll-driven, linear to the scroll position, so it
+  is always exactly as far along as the reader. Lift 0–18%, then one project
+  per third: its screen crossfades in the phone, its line slides in from the
+  start side and its result from the end side (both rise from below on a
+  phone). Reduced motion and unsupported browsers get the static finished page.
 - **Scroll reveal** (`[data-reveal]`): section headers, About blocks, timeline
   rows, featured panels, skill plates, review cards and the Contact columns
   fade up once on first view, 70ms apart within a group. Hairline grids reveal
   as a whole, never cell by cell, or the line colour shows through.
 - **Timeline bars** (`.timeline-bar`) draw along the axis when their row
   appears.
-- Hero promos lift 4px under the pointer.
 - **Client map intro** (runs once when the map scrolls into view): the Mansoura
   pin drops in, lines draw outward nearest-first, each country fills and its
   dot pops as its line arrives. `--i` is the order from

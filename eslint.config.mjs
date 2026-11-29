@@ -17,6 +17,9 @@ const eslintConfig = defineConfig([
     // Local agent-workspace copy of this repo (gitignored); its nested
     // node_modules and .next must never be linted from the repo root.
     "My Portfolio/**",
+    // Agent worktrees (gitignored): whole copies of the repo, each with its
+    // own .next, which would otherwise be linted as if they were source.
+    ".claude/worktrees/**",
   ]),
   {
     // Every control is tracked. See docs/ANALYTICS.md.
