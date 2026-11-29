@@ -202,7 +202,7 @@ export function FeaturedPanel({
 
       <div
         id={panelId(project.slug)}
-        className="disclosure"
+        className="disclosure scroll-mt-24"
         data-open={isOpen}
         inert={hydrated && !isOpen}
       >

@@ -6,6 +6,7 @@ import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { getProjects } from "@/content/projects-i18n";
 import { sectionNumber } from "@/content/site";
 import { ReviewCard } from "@/components/ui/ReviewCard";
+import { SectionContact } from "@/components/ui/SectionContact";
 import { selectedReviews } from "@/content/reviews";
 
 export function Projects({ locale = "en" }: LocaleProps) {
@@ -48,6 +49,8 @@ export function Projects({ locale = "en" }: LocaleProps) {
       </div>
 
       <ProjectGallery locale={locale} projects={galleryProjects} />
+
+      <SectionContact locale={locale} placement="projects" className="mt-8" />
     </Section>
   );
 }

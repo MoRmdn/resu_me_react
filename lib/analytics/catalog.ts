@@ -299,9 +299,9 @@ export const PARAMS = {
   channel_placement: {
     label: "Contact placement",
     description:
-      "Where the contact link was clicked: the homepage hero, its nav island (the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working) or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer.",
+      "Where the contact link was clicked: the homepage hero, its nav island (the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them.",
     type: "string",
-    values: ["hero", "nav", "services", "contact_grid", "page_header", "case_study", "service_page"],
+    values: ["hero", "nav", "services", "projects", "reviews", "contact_grid", "page_header", "case_study", "service_page"],
   },
   service_id: {
     label: "Service",

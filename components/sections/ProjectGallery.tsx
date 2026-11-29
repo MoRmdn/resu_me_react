@@ -200,7 +200,7 @@ function GalleryItem({
 
       <div
         id={panelId(project.slug)}
-        className="disclosure col-span-full"
+        className="disclosure col-span-full scroll-mt-24"
         data-open={isOpen}
         inert={hydrated && !isOpen}
         {...attentionAttrs("project", params)}
@@ -257,6 +257,20 @@ function DetailPlane({
           </div>
         )}
         <ProjectLinks locale={locale} project={project} placement="gallery" />
+        {/* A second way out at the foot: the one at the top has scrolled away
+            by the time a phone reader reaches the end. */}
+        <button
+          type="button"
+          onClick={onClose}
+          className="eyebrow mt-auto inline-flex min-h-11 items-center self-start text-bone-52 transition-colors duration-fast ease-fast hover:text-bone"
+          {...trackAttrs("project_toggle", {
+            ...projectParams(project, "gallery"),
+            toggle_action: "close",
+            toggle_method: "close_button",
+          })}
+        >
+          {projectsCopy.closeLabel} &uarr;
+        </button>
       </ProjectDetail>
 
       {project.media?.social && (
