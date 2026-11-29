@@ -759,20 +759,18 @@
    Ledger motion. One curve (--ease-slow), one beat (70ms) between staggered
    items, and every effect ends on the finished page:
    - `.enter`: the hero's load entrance, staggered by --i (lib/motion.ts).
+     It only moves, on the headline's 8px rise and curve with a 40ms beat:
+     every element is opaque from the first paint, so nothing a visitor came
+     for waits on the stagger, and the entrance is over 640ms after that paint.
    - `[data-reveal]`: fades up once on first view. Hidden only after
      RevealObserver adds `.reveal-on`, so the served HTML is never hidden.
    - `.timeline-bar`: experience bars draw along the time axis.
    Reduced motion gets none of it, and print gets the finished page.
 --------------------------------------------------------------------------- */
-@keyframes enter-rise {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .enter {
-    animation: enter-rise 720ms var(--ease-slow) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+    animation: rise-in-opaque 360ms var(--ease-base) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
   }
 
   .reveal-on [data-reveal] {

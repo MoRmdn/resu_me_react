@@ -251,12 +251,16 @@ whole page again as plain text at their own URLs. `firebase.json` sends them
 `X-Robots-Tag: noindex`. It is deliberately not a `robots.txt` `Disallow` — a
 disallowed URL is never fetched, so the directive would never be read.
 
-**The hero headline, intro and both buttons paint at full opacity from the
-first frame.** `.rise-lcp` uses a short translation so the headline is eligible
-for LCP as soon as it paints, and a way to get in touch is on screen before any
-entrance animation runs. Do not put the intro or the buttons back under
-`.enter`: that hides them until the stagger plays. The three images in the hero
-figure (Lpermis and Mutabbib promos, AYCO's home screen) load eagerly.
+**Nothing in a hero is hidden at first paint.** `.rise-lcp` (headline, intro,
+both buttons) and `.enter` (status line, promo figure, ledger strip) are both
+transform-only: an 8px rise, opaque from the first frame, with `.enter` adding
+a 40ms stagger. So the headline is eligible for LCP as soon as it paints, a way
+to get in touch is on screen before any animation runs, and the entrance is
+over 640ms after first paint. Do not give either class an opacity keyframe or a
+longer delay: `.enter` used to fade in over 1.4s, which kept the status line
+and the promos off the first paint and was the page's last visual change. The
+three images in the hero figure (Lpermis and Mutabbib promos, AYCO's home
+screen) load eagerly.
 
 **The pages below the homepage are a closed set.** `assertClosedSet` in
 `lib/closed-set.ts` runs from `app/sitemap.ts` on every build and fails it when
