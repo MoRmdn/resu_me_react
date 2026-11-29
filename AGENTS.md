@@ -372,7 +372,10 @@ elements are only hidden under `html.reveal-on`, which
 reduced motion. The served HTML, crawlers and no-JS visitors get the finished
 page. Do not put `data-reveal` on a cell of a `.hairline-grid`: a hidden cell
 shows the line colour. Reveal the grid. Staggers use `stagger(i)` from
-`lib/motion.ts`.
+`lib/motion.ts`. The transition is declared on the revealed state only
+(`[data-reveal][data-revealed]`, and the same for `.timeline-bar`). Put it on
+the hidden state and every element below the fold fades out, unseen, the
+moment `reveal-on` lands: more than forty transitions at once during load.
 
 **The nav island writes its progress ring outside React.** The ring is a CSS
 variable set in a rAF scroll callback. Its links stay in the served HTML and,

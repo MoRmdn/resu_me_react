@@ -773,27 +773,32 @@
     animation-delay: calc(var(--i, 0) * 40ms);
   }
 
+  /* The transition belongs to the revealed state only. On the hidden state it
+     also ran when `.reveal-on` arrived: more than forty elements below the
+     fold faded out together, unseen, right as the page became interactive.
+     Hiding is instant; only the reveal animates. */
   .reveal-on [data-reveal] {
     opacity: 0;
     transform: translateY(20px);
+  }
+  .reveal-on [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
     transition:
       opacity 620ms var(--ease-slow),
       transform 620ms var(--ease-slow);
     transition-delay: calc(var(--i, 0) * 70ms);
   }
-  .reveal-on [data-reveal][data-revealed] {
-    opacity: 1;
-    transform: none;
-  }
 
   .reveal-on .timeline-bar {
     transform: scaleX(0);
-    transition:
-      transform 900ms var(--ease-slow) calc(var(--i, 0) * 70ms + 200ms),
-      background-color 180ms var(--ease-fast);
+    transition: background-color 180ms var(--ease-fast);
   }
   .reveal-on [data-revealed] .timeline-bar {
     transform: scaleX(1);
+    transition:
+      transform 900ms var(--ease-slow) calc(var(--i, 0) * 70ms + 200ms),
+      background-color 180ms var(--ease-fast);
   }
 
   /* The hero promos lift a few pixels under the pointer. */
