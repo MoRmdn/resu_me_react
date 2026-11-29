@@ -252,15 +252,44 @@ whole page again as plain text at their own URLs. `firebase.json` sends them
 disallowed URL is never fetched, so the directive would never be read.
 
 **Nothing in a hero is hidden at first paint.** `.rise-lcp` (headline, intro,
-both buttons) and `.enter` (status line, promo figure, ledger strip) are both
+both buttons) and `.enter` (status line, the phone, ledger strip) are both
 transform-only: an 8px rise, opaque from the first frame, with `.enter` adding
 a 40ms stagger. So the headline is eligible for LCP as soon as it paints, a way
 to get in touch is on screen before any animation runs, and the entrance is
 over 640ms after first paint. Do not give either class an opacity keyframe or a
 longer delay: `.enter` used to fade in over 1.4s, which kept the status line
-and the promos off the first paint and was the page's last visual change. The
-three images in the hero figure (Lpermis and Mutabbib promos, AYCO's home
-screen) load eagerly.
+and the promos off the first paint and was the page's last visual change. Only
+the first screen in the hero's phone loads eagerly; the other two are lazy,
+because they only show once the story scrolls (and never in the fallback).
+
+**The hero is a scroll story, and it is CSS only.** `Hero.tsx` is a server
+component; `.hero-story` in `globals.css` does the rest. Its base rules are the
+finished page (intro, one phone beside the three projects, ledger strip), which
+is what crawlers, print, reduced motion and browsers without scroll-driven
+animations (Firefox today) get. Only inside
+`@supports (animation-timeline: view())` and `prefers-reduced-motion:
+no-preference` does the track become `400svh` with a sticky stage. Traps:
+
+- Every effect reads one view timeline, `--hero-story`, on the track's
+  `contain` range, so keyframe ranges are shares of three screens of scrolling
+  (0–18% lift, then one project per third). Change the track height and every
+  range shifts with it.
+- `view-timeline-inset: 0px` is required. The default inset is the page's
+  `scroll-padding-top` (96px, for anchors under the nav), which started the
+  story before any scrolling and left the intro 30% faded at the top.
+- The phone's resting place is never measured: the lift translates by
+  `-100% + gap + phone`, its own height less the phone, so the phone lands one
+  gap under the top padding whatever the intro's height. Keep the phone's
+  height exact (`--phone-h`) or it lands off.
+- The ledger sits outside the track (on a phone it follows the story in flow),
+  so the section carries `timeline-scope: --hero-story` for its desktop fade.
+- The chapters are `hero.promos`, in that order, with each project's
+  `category`, `country`, `description` and `achievement` from `content/`. An
+  achievement that opens on a figure ("25% increase…") sets the figure large;
+  any other is set as written. Arabic results use weight 500: Plex Arabic has
+  no 600.
+- No load animation may outlast the 640ms above: a 1.2s rise for the phone was
+  tried in design and dropped for that reason.
 
 **The pages below the homepage are a closed set.** `assertClosedSet` in
 `lib/closed-set.ts` runs from `app/sitemap.ts` on every build and fails it when
