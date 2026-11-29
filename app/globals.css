@@ -759,43 +759,46 @@
    Ledger motion. One curve (--ease-slow), one beat (70ms) between staggered
    items, and every effect ends on the finished page:
    - `.enter`: the hero's load entrance, staggered by --i (lib/motion.ts).
+     It only moves, on the headline's 8px rise and curve with a 40ms beat:
+     every element is opaque from the first paint, so nothing a visitor came
+     for waits on the stagger, and the entrance is over 640ms after that paint.
    - `[data-reveal]`: fades up once on first view. Hidden only after
      RevealObserver adds `.reveal-on`, so the served HTML is never hidden.
    - `.timeline-bar`: experience bars draw along the time axis.
    Reduced motion gets none of it, and print gets the finished page.
 --------------------------------------------------------------------------- */
-@keyframes enter-rise {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .enter {
-    animation: enter-rise 720ms var(--ease-slow) both;
-    animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+    animation: rise-in-opaque 360ms var(--ease-base) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
   }
 
+  /* The transition belongs to the revealed state only. On the hidden state it
+     also ran when `.reveal-on` arrived: more than forty elements below the
+     fold faded out together, unseen, right as the page became interactive.
+     Hiding is instant; only the reveal animates. */
   .reveal-on [data-reveal] {
     opacity: 0;
     transform: translateY(20px);
+  }
+  .reveal-on [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
     transition:
       opacity 620ms var(--ease-slow),
       transform 620ms var(--ease-slow);
     transition-delay: calc(var(--i, 0) * 70ms);
   }
-  .reveal-on [data-reveal][data-revealed] {
-    opacity: 1;
-    transform: none;
-  }
 
   .reveal-on .timeline-bar {
     transform: scaleX(0);
-    transition:
-      transform 900ms var(--ease-slow) calc(var(--i, 0) * 70ms + 200ms),
-      background-color 180ms var(--ease-fast);
+    transition: background-color 180ms var(--ease-fast);
   }
   .reveal-on [data-revealed] .timeline-bar {
     transform: scaleX(1);
+    transition:
+      transform 900ms var(--ease-slow) calc(var(--i, 0) * 70ms + 200ms),
+      background-color 180ms var(--ease-fast);
   }
 
   /* The hero promos lift a few pixels under the pointer. */
