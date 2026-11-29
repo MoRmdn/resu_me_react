@@ -120,9 +120,11 @@ export const projectsCopy = {
   websiteLabel: "Visit site",
   sourceLabel: "Source",
   closeLabel: "Close",
-  detailsLabel: "Details",
+  /** Opens the story in place. Not "Details": the Services link by that name left the page. */
+  detailsLabel: "Project details",
   bundleIdLabel: "Application ID",
   outcomeLabel: "Outcome",
+  clientReviewLabel: "Client review",
   builtWithLabel: "Built with",
   socialLabel: "Store & social artwork",
   screensLabel: (title: string) => `${title} store screens`,
@@ -361,7 +363,8 @@ export const servicePageCopy = {
   relatedLabel: "Related services",
   ctaHeadline: "Tell me what you need",
   ctaLabel: "Message me on WhatsApp",
-  detailsLabel: "Details",
+  /** Leaves for the service page, so it says so. */
+  detailsLabel: "Full service page",
 };
 
 export const contactCopy = {
@@ -383,6 +386,14 @@ export const contactCopy = {
    * which is the only way an enquiry can be told apart from a marketplace one.
    */
   whatsappMessage: "Hi Mohamed, I found you through your website and I have a project to discuss.",
+  /**
+   * The WhatsApp link that closes Projects and Reviews: a visitor who has just
+   * read the proof should not have to scroll five sections to act on it.
+   */
+  followUp: {
+    projects: "Have a project like these? Message me on WhatsApp",
+    reviews: "Message me on WhatsApp",
+  },
   emailSubject: "Project enquiry from mormdn.com",
 };
 

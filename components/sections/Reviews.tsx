@@ -3,10 +3,12 @@ import { ClientMap } from "@/components/sections/ClientMap";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ReviewCard } from "@/components/ui/ReviewCard";
+import { SectionContact } from "@/components/ui/SectionContact";
 import { PlatformMark } from "@/components/brand/PlatformMark";
 import { getCopy, ui } from "@/content/copy-i18n";
 import type { LocaleProps } from "@/content/locale";
 import { sectionNumber } from "@/content/site";
+import { projectReviewIds } from "@/content/projects";
 import { reviewPlatforms, reviews, initialReviewIds, selectedReviews } from "@/content/reviews";
 import { trackAttrs } from "@/lib/analytics/attrs";
 
@@ -14,7 +16,10 @@ export function Reviews({ locale = "en" }: LocaleProps) {
   const { reviewsCopy } = getCopy(locale);
   const copy = ui[locale];
   const initial = selectedReviews(initialReviewIds);
-  const remaining = reviews.filter((r) => !initialReviewIds.includes(r.id));
+  // A review shown in a project's details is not repeated here.
+  const remaining = reviews.filter(
+    (r) => !initialReviewIds.includes(r.id) && !projectReviewIds.includes(r.id),
+  );
   return (
     <Section id="reviews" tone="ink-800" className="overflow-x-clip">
       <div data-reveal className="mb-12 grid items-end gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
@@ -94,7 +99,7 @@ export function Reviews({ locale = "en" }: LocaleProps) {
             className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-line-strong px-5 text-caption text-bone transition-colors duration-fast ease-fast hover:border-bone"
             {...trackAttrs("reviews_expand", { toggle_action: "open" })}
           >
-            <span className="when-closed">{copy.moreReviews}</span>
+            <span className="when-closed">{copy.moreReviews(remaining.length)}</span>
             <span className="when-open">{copy.fewerReviews}</span>
           </summary>
           <ul className="review-list">
@@ -109,6 +114,8 @@ export function Reviews({ locale = "en" }: LocaleProps) {
       <p className="mt-6 text-caption text-bone-52">{reviewsCopy.note}</p>
 
       <ClientMap locale={locale} />
+
+      <SectionContact locale={locale} placement="reviews" className="mt-12" />
     </Section>
   );
 }

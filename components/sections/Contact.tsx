@@ -28,19 +28,40 @@ export function Contact({ locale = "en" }: LocaleProps) {
   const { channels } = getProfile(locale);
   return (
     <Section id="contact" tone="ink-900" className="band text-bone" border={false}>
-      <div className="grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20">
-        <div data-reveal>
-          <div>
-            <Eyebrow index={sectionNumber("contact")}>{contactCopy.eyebrow}</Eyebrow>
-            <h2 className="mt-4 text-display-xl">
-              <span className="block">{contactCopy.headline[0]}</span>
-              <span className="block">{contactCopy.headline[1]}</span>
-            </h2>
-            <p className="mt-7 max-w-[46ch] text-body-l text-bone-70">{contactCopy.blurb}</p>
-          </div>
+      {/* Three cells in reading order for a phone: headline, channels, then
+          availability and socials, so the WhatsApp cell comes before the social
+          links for the eye, the keyboard and a screen reader alike. From `lg`
+          the channels card takes the second column beside the other two. */}
+      <div className="grid gap-y-14 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-0">
+        <div data-reveal className="lg:col-start-1 lg:row-start-1">
+          <Eyebrow index={sectionNumber("contact")}>{contactCopy.eyebrow}</Eyebrow>
+          <h2 className="mt-4 text-display-xl">
+            <span className="block">{contactCopy.headline[0]}</span>
+            <span className="block">{contactCopy.headline[1]}</span>
+          </h2>
+          <p className="mt-7 max-w-[46ch] text-body-l text-bone-70">{contactCopy.blurb}</p>
+        </div>
 
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div data-reveal style={stagger(1)} className="rounded-lg border border-line bg-ink-700 p-7 elevation-card md:p-9">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-5">
+              <p className="eyebrow text-bone-52">{contactCopy.channelsLabel}</p>
+              <p className="text-caption text-bone-52">{contactCopy.channelsNote}</p>
+            </div>
+
+            <ul className="hairline-grid mt-6 border border-line sm:grid-cols-2">
+              {channels.map((channel) => (
+                <li key={channel.id} className="bg-ink-700">
+                  <ChannelCard locale={locale} channel={channel} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div data-reveal className="lg:col-start-1 lg:row-start-2">
           <div>
-            <div className="mt-10 flex items-center gap-3 border-t border-line pt-7">
+            <div className="flex items-center gap-3 border-t border-line pt-7 lg:mt-10">
               <span className="size-1.5 rounded-full bg-jade" aria-hidden />
               <div>
                 <p className="eyebrow text-bone-52">{contactCopy.availabilityLabel}</p>
@@ -72,23 +93,6 @@ export function Contact({ locale = "en" }: LocaleProps) {
                     </span>
                     <span className="sr-only">{copy.external}</span>
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div>
-          <div data-reveal style={stagger(1)} className="rounded-lg border border-line bg-ink-700 p-7 elevation-card md:p-9">
-            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-5">
-              <p className="eyebrow text-bone-52">{contactCopy.channelsLabel}</p>
-              <p className="text-caption text-bone-52">{contactCopy.channelsNote}</p>
-            </div>
-
-            <ul className="hairline-grid mt-6 border border-line sm:grid-cols-2">
-              {channels.map((channel) => (
-                <li key={channel.id} className="bg-ink-700">
-                  <ChannelCard locale={locale} channel={channel} />
                 </li>
               ))}
             </ul>
