@@ -30,6 +30,16 @@
         ]
       },
       {
+        "//": "Case-study films keep stable URLs like the images above, so they get the same one-day cache and are never immutable.",
+        "source": "/video/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      },
+      {
         "source": "/icons/**",
         "headers": [
           {

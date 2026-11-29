@@ -334,6 +334,8 @@ export const caseStudyCopy = {
   outcomesLabel: "What changed",
   highlightsLabel: "Under the hood",
   reviewLabel: "What the client said",
+  filmPlay: "Play the walkthrough",
+  filmPause: "Pause the walkthrough",
   lessonsLabel: "If your project looks like this",
   servicesLabel: "Services in this project",
   ctaHeadline: "Building something like this?",

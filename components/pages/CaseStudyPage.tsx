@@ -3,8 +3,10 @@ import { SubpageHeader } from "@/components/SubpageHeader";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { Footer } from "@/components/sections/Footer";
 import { Breadcrumb, type Crumb } from "@/components/ui/Breadcrumb";
+import { CaseStudyFilm } from "@/components/ui/CaseStudyFilm";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { HighlightList, ProjectLinks, TechList } from "@/components/ui/ProjectMeta";
+import { ProjectImage } from "@/components/ui/ProjectImage";
 import { ProjectPlate, ScreenStrip } from "@/components/ui/ProjectPlate";
 import { ReviewCard } from "@/components/ui/ReviewCard";
 import { Section } from "@/components/ui/Section";
@@ -19,6 +21,7 @@ import { findService } from "@/content/services-i18n";
 import { channels } from "@/content/site";
 import type { Service } from "@/content/types";
 import { attentionAttrs, projectParams, swipeAttrs, trackAttrs } from "@/lib/analytics/attrs";
+import { cn } from "@/lib/cn";
 import { stagger } from "@/lib/motion";
 import { caseStudyPath, homePath, localePath, servicePath, whatsappWith } from "@/lib/paths";
 import { projectNames } from "@/lib/projectNames";
@@ -71,6 +74,12 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
     .filter((s) => caseStudySlugs.includes(s))
     .map((s) => ({ study: getCaseStudy(s, locale), project: localProject(s, locale) }));
 
+  // The headline result and the finished product come before the credits.
+  const lead = study.outcomes[0];
+  const heroScreen = study.heroScreen
+    ? project.media?.screens?.find((s) => s.file === study.heroScreen)
+    : undefined;
+
   const facts: { label: string; value: React.ReactNode }[] = [
     { label: copy.factLabels.client, value: study.facts.client },
     { label: copy.factLabels.role, value: study.facts.role },
@@ -92,6 +101,32 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
         ]
       : []),
   ];
+
+  // With a hero screen the credits run full width under the hero, in columns
+  // from `md`, and the last cell spans whatever the final row has left: an
+  // empty cell of a hairline grid shows the line colour.
+  const lastSpan = heroScreen
+    ? cn(
+        facts.length % 2 === 1 && "md:col-span-2",
+        (["lg:col-span-1", "lg:col-span-3", "lg:col-span-2"] as const)[facts.length % 3],
+      )
+    : undefined;
+  const factList = (
+    <dl
+      style={stagger(2)}
+      className={cn(
+        "enter hairline-grid overflow-hidden rounded-lg border border-line",
+        heroScreen && "md:grid-cols-2 lg:grid-cols-3",
+      )}
+    >
+      {facts.map((fact, i) => (
+        <div key={fact.label} className={cn("bg-ink-700 p-5", i === facts.length - 1 && lastSpan)}>
+          <dt className="text-caption text-bone-52">{fact.label}</dt>
+          <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-bone">{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
 
   return (
     <>
@@ -120,9 +155,14 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
                 {/* No entrance: as large as the H1, the lede can be the LCP too. */}
                 <div>
                   <p className="max-w-[62ch] text-body-l text-bone-70">{study.summary}</p>
-                  <p className="mt-6 text-caption text-bone-52">
-                    {projectsCopy.availability[project.availability]}
-                  </p>
+                  {lead?.value && (
+                    <p className="mt-4 flex max-w-[62ch] items-center gap-4 border-t border-line pt-4">
+                      <span dir="ltr" className="tabular shrink-0 font-mono text-h2 text-bone">
+                        {lead.value}
+                      </span>
+                      <span className="text-caption text-bone-70">{lead.label}</span>
+                    </p>
+                  )}
                   <div className="mt-3">
                     <ProjectLinks locale={locale} project={project} placement="case_study" buttons />
                   </div>
@@ -143,11 +183,15 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
                     </span>
                     {external}
                   </a>
+                  {/* Under the button, so the result and the button share the first screen of a phone. */}
+                  <p className="mt-5 text-caption text-bone-52">
+                    {projectsCopy.availability[project.availability]}
+                  </p>
                   <div>
                 {/* Who is behind the page, for a visitor who landed here first. */}
                 <a
                   href={`${homePath(locale)}#reviews`}
-                  className="mt-5 inline-flex min-h-11 items-center gap-2 text-caption text-bone-70 underline decoration-line-strong underline-offset-4 transition-colors duration-fast ease-fast hover:text-bone hover:decoration-bone"
+                  className="mt-1 inline-flex min-h-11 items-center gap-2 text-caption text-bone-70 underline decoration-line-strong underline-offset-4 transition-colors duration-fast ease-fast hover:text-bone hover:decoration-bone"
                   {...trackAttrs("nav_link_click", {
                     link_target: "reviews",
                     link_text: ui[locale].proof,
@@ -162,28 +206,40 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
                   </div>
                 </div>
 
-                <dl
-                  style={stagger(2)}
-                  className="enter hairline-grid overflow-hidden rounded-lg border border-line"
-                >
-                  {facts.map((fact) => (
-                    <div key={fact.label} className="bg-ink-700 p-5">
-                      <dt className="text-caption text-bone-52">{fact.label}</dt>
-                      <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-bone">{fact.value}</dd>
-                    </div>
-                  ))}
-                </dl>
+                {heroScreen ? (
+                  <div style={stagger(2)} className="enter mx-auto w-full max-w-[240px] lg:max-w-[280px]">
+                    <ProjectImage
+                      file={heroScreen.file}
+                      widths={[280, 560]}
+                      sizes="(min-width: 1024px) 280px, 240px"
+                      alt={heroScreen.alt}
+                      width={heroScreen.width}
+                      height={heroScreen.height}
+                      loading="eager"
+                      className="block h-auto w-full rounded-md border border-line-strong"
+                    />
+                  </div>
+                ) : (
+                  factList
+                )}
               </div>
+              {heroScreen && <div className="mt-12 lg:mt-16">{factList}</div>}
             </div>
           </section>
 
           {project.media && (
             <Section id="screens" tone="ink-800">
+              {study.flow && (
+                <h2 data-reveal className={cn(H2, "mb-8")}>
+                  {study.flow.title}
+                </h2>
+              )}
               <div data-reveal>
                 {project.media.screens ? (
                   <ScreenStrip
                     screens={project.media.screens}
                     label={projectsCopy.screensLabel(project.title)}
+                    captions={study.flow?.steps}
                     swipe={swipeAttrs(params)}
                   />
                 ) : (
@@ -194,6 +250,15 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
                   />
                 )}
               </div>
+              {study.film && (
+                <div data-reveal style={stagger(1)} className="mt-10 md:mt-14">
+                  <CaseStudyFilm
+                    film={study.film}
+                    labels={{ play: copy.filmPlay, pause: copy.filmPause }}
+                    params={params}
+                  />
+                </div>
+              )}
             </Section>
           )}
 
@@ -248,7 +313,9 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
                 <div key={outcome.label} className="flex flex-col-reverse justify-end gap-2 bg-ink-800 p-5 md:p-6">
                   <dt className="text-caption text-bone-52">{outcome.label}</dt>
                   {outcome.value && (
-                    <dd className="tabular font-mono text-h2 text-bone">{outcome.value}</dd>
+                    <dd dir="ltr" className="tabular font-mono text-h2 text-bone rtl:text-right">
+                      {outcome.value}
+                    </dd>
                   )}
                 </div>
               ))}

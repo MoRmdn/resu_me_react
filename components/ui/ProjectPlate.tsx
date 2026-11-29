@@ -106,11 +106,14 @@ export function ProjectPlate({
 export function ScreenStrip({
   screens,
   label,
+  captions,
   swipe,
   className,
 }: {
   screens: NonNullable<ProjectMedia["screens"]>;
   label: string;
+  /** One short line under each screen, in the same order. A case study's flow. */
+  captions?: string[];
   /** From `swipeAttrs`, so the first sideways scroll is reported. */
   swipe?: ReturnType<typeof swipeAttrs>;
   className?: string;
@@ -125,7 +128,7 @@ export function ScreenStrip({
         {...swipe}
       >
         <ul className="flex snap-x snap-mandatory gap-3 p-5 sm:mx-auto sm:grid sm:max-w-[560px] sm:grid-cols-3 sm:gap-4 sm:px-8 sm:pt-8 sm:pb-14">
-          {screens.map((screen) => (
+          {screens.map((screen, i) => (
             <li
               key={screen.file}
               className="screen-strip__item w-[38vw] max-w-[170px] shrink-0 snap-center sm:w-auto sm:max-w-none"
@@ -139,6 +142,9 @@ export function ScreenStrip({
                 height={screen.height}
                 className="block h-auto w-full rounded-md border border-line-strong"
               />
+              {captions?.[i] && (
+                <p className="mt-2.5 text-center text-caption text-bone-70">{captions[i]}</p>
+              )}
             </li>
           ))}
         </ul>

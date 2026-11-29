@@ -30,6 +30,7 @@ export const SENTENCES: Record<EventName, string> = {
   project_toggle: "{toggle_action} details for {project_title} via {toggle_method}",
   project_link_click: "Opened {link_type} for {project_title}",
   project_screens_swipe: "Swiped the screenshots of {project_title}",
+  project_film_toggle: "Walkthrough film for {project_title} switched to {pause_state}",
   case_study_click: "Opened the case study for {project_title} from the {project_placement}",
 
   experience_toggle: "{toggle_action} role at {experience_company} via {toggle_method}",

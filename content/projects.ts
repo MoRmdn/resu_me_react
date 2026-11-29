@@ -60,21 +60,21 @@ export const projects: Project[] = [
     availability: "private",
     story: {
       problem:
-        "Technicians need to complete maintenance visits and issue Arabic reports even when connectivity is unreliable.",
+        "Service reports were prepared in an Excel workbook on the office computers, with no photos and no record of who wrote them.",
       responsibility:
-        "Built the Flutter app and Firebase backend solo, from device scanning and signatures to report generation and administration.",
+        "Built the Flutter app and Firebase backend solo, from device scanning and signatures to server-built PDF reports and administration.",
       decisions: [
-        "Treat offline writes as queued rather than failed, so technicians can keep working during a visit.",
-        "Generate RTL PDFs on-device and allocate report numbers transactionally; process large visits in resumable batches.",
+        "Fill in the device's details from one scan of its label, so the technician enters only the maintenance details.",
+        "Build the PDF on the server and issue report numbers in transactions; number large batches 25 at a time so they resume cleanly.",
         "Enforce the technician, administrator and super-admin permissions in Cloud Functions and security rules.",
       ],
-      result: "Offline-ready visits, signed Arabic PDF reports and batches of up to 100 devices.",
+      result: "Signed PDF reports with photos, written during the visit, in batches of up to 500 devices.",
     },
     title: "AYCO — Maintenance Reports",
     description:
-      "Arabic-first field-service reporting app for a medical-equipment maintenance company, built solo end to end.",
+      "Field-service reporting app for a medical-equipment maintenance company, in Arabic and English, built solo end to end.",
     longDescription:
-      "Technicians scan a device serial, auto-fill its registry data, capture technician and client signatures, and issue a numbered Arabic (RTL) PDF report generated on-device, archived to Cloud Storage and reopened from a printed QR code. Built solo end-to-end: Flutter and Provider on the client, Firebase on the back end, offline-first writes, transactional report numbering, batch mode for up to 100 devices per visit, and role-based administration enforced server-side.",
+      "Technicians scan a device's label to fill in its registry data, record the work, attach photos, capture signatures and save a numbered report. The server builds the Arabic (RTL) PDF, stores it in Cloud Storage and prints a QR code on it that reopens the report from any phone. Built solo end to end: Flutter and Provider on the client, Firebase on the back end, transactional report numbering, batches of up to 500 devices, a reports dashboard, and role-based administration enforced server-side.",
     technologies: [
       "Flutter",
       "Provider",
@@ -83,23 +83,23 @@ export const projects: Project[] = [
       "Cloud Storage",
       "RTL / Arabic",
     ],
-    tags: ["Field Service", "Offline-first", "On-device PDF", "RTL"],
+    tags: ["Field Service", "Server-built PDF", "Batch reports", "RTL"],
     country: "Private client",
     category: "Field Service",
     achievement:
-      "Offline-ready visits, signed Arabic PDF reports and batches of up to 100 devices.",
+      "Signed PDF reports with photos, written during the visit, in batches of up to 500 devices.",
     links: {},
     isPrivate: true,
     ledger: [
-      { value: "Offline", label: "Visits without connectivity" },
-      { value: "RTL", label: "Signed Arabic PDF reports" },
-      { value: "100", label: "Devices per batch" },
+      { value: ">75%", label: "Less report time, client team's estimate" },
+      { value: "500", label: "Devices per batch" },
+      { value: "6", label: "Photos per report" },
     ],
     highlights: [
-      "Made every write offline-safe by racing Firestore writes against a timeout and surfacing the result as queued rather than failed, so technicians can complete visits without connectivity.",
-      "Batched up to 100 devices per visit in resumable 25-report transaction chunks to stay within the Firestore transaction limit, with report numbering issued transactionally.",
-      "Enforced a three-role permission model — super admin, admin, technician — server-side in Cloud Functions and security rules, and shipped two build flavours bound to separate development and production Firebase projects.",
-      "Localised Arabic-first with full RTL: 906 strings across ar/en ARB files, with the layout, PDF and printed forms designed right-to-left.",
+      "Report numbers come from a server transaction on one counter. A save that timed out on the phone may still have gone through, so every retry reuses the same reserved report and never takes a second number.",
+      "PDFs are rendered by a queued server task from the stored report, written once and never replaced. A failed render is retried up to five times, and after that the report offers a retry button.",
+      "A three-role permission model (super admin, admin, technician) is enforced in security rules and in Cloud Functions, across two build flavours bound to separate development and production Firebase projects.",
+      "Arabic and English with a full right-to-left layout: 607 strings per language, on the screens and on the printed sheet.",
     ],
     media: {
       icon: { file: "ayco-icon" },
@@ -110,8 +110,9 @@ export const projects: Project[] = [
         height: 2600,
         alt: "AYCO store art — home screen, headlined paperless maintenance reports",
       },
-      // Only screens free of client data. Do not add the report or device lists
-      // from the Play listing: they show real hospital names.
+      // Captured from the production app. The form and the PDF carry client
+      // data, so their names, serials, codes and signatures are redacted before
+      // they reach assets/promo-src (AGENTS.md). Never add an unredacted capture.
       screens: [
         {
           file: "ayco-screen-1",
@@ -123,13 +124,13 @@ export const projects: Project[] = [
           file: "ayco-screen-2",
           width: 1200,
           height: 2600,
-          alt: "AYCO store art — batch reports for several devices under one signature",
+          alt: "AYCO store art — a new report with the device's details filled in from its label",
         },
         {
           file: "ayco-screen-3",
           width: 1200,
           height: 2600,
-          alt: "AYCO store art — settings, with Arabic and English and a full right-to-left layout",
+          alt: "AYCO store art — a signed PDF report with a QR code, client details blurred",
         },
       ],
     },

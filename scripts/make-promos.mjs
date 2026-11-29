@@ -13,7 +13,8 @@
  * The status bar and home band are drawn over the capture on purpose. They
  * replace the phone's own, which is how AYCO's dev-flavour ribbon, the camera
  * cutout and the black corner masks go without touching the app's UI. Never feed this a
- * capture showing client data: AYCO's list screens carry real hospital names.
+ * capture showing client data: AYCO's form, list and PDF screens carry real
+ * hospital names, serials and signatures, so those inputs are redacted first.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -82,17 +83,19 @@ const PROMOS = [
     out: "ayco-screen-2",
     brand: "ayco",
     dir: "rtl",
-    headline: "دفعة تقارير بتوقيع واحد",
-    sub: "لأجهزة متعددة في موقع واحد",
-    screen: "ayco-batch.webp",
+    headline: "امسح الملصق تظهر بيانات الجهاز",
+    sub: "والفني يكتب تفاصيل الصيانة فقط",
+    // Production capture: hospital, serial and barcode already redacted.
+    screen: "ayco-form.webp",
   },
   {
     out: "ayco-screen-3",
     brand: "ayco",
     dir: "rtl",
-    headline: "بالعربية أو الإنجليزية",
-    sub: "واجهة كاملة من اليمين إلى اليسار",
-    screen: "ayco-settings.webp",
+    headline: "تقرير PDF موقّع برمز QR",
+    sub: "يُفتح من أي جوال",
+    // Production capture: names, serial, codes and signatures already redacted.
+    screen: "ayco-pdf.webp",
   },
   {
     out: "js-quest-promo",

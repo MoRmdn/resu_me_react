@@ -225,12 +225,32 @@ export type CaseStudy = {
   challenge: string[];
   /** One bold line each, then why. */
   decisions: { title: string; body: string }[];
-  /** What changed. A value only where the number is already defensible. */
+  /**
+   * What changed. A value only where the number is already defensible. The
+   * first one is the headline result: it is also set large under the summary,
+   * so its wording is the page's one statement of that figure.
+   */
   outcomes: { value?: string; label: string }[];
+  /**
+   * One of the project's `media.screens`, by file, shown beside the summary so
+   * the finished product is on the page before the story starts.
+   */
+  heroScreen?: string;
+  /**
+   * A heading over the screens and one short label per screen, in the order of
+   * the project's `media.screens`.
+   */
+  flow?: { title: string; steps: string[] };
   /** Technical detail, for the developer reading over the client's shoulder. */
   highlights?: string[];
   /** For a reader whose project looks like this one. */
   lessons: string[];
+  /**
+   * A short silent loop of the product in use, under the screens. `file` names
+   * `public/video/<file>.webm`, `.mp4` and `-poster.webp`. It plays only when
+   * motion is allowed, and the poster is what everyone else sees.
+   */
+  film?: { file: string; width: number; height: number; caption: string };
   /** Services this project demonstrates, linked at the end. */
   services: ServiceId[];
   /** Verbatim reviews of this project, by id. */

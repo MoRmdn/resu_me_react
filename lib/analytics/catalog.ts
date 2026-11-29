@@ -252,8 +252,9 @@ export const PARAMS = {
     type: "number",
   },
   pause_state: {
-    label: "Review wall state",
-    description: "The state the review wall was switched to.",
+    label: "Playback state",
+    description:
+      "The state a moving element was switched to: the review wall, or a case study's walkthrough film.",
     type: "string",
     values: ["paused", "playing"],
   },
@@ -523,6 +524,13 @@ export const EVENTS = {
     description: "Shows phone visitors exploring a project's screenshots.",
     trigger: "A project's screenshot strip being swiped sideways, once per project.",
     params: PROJECT,
+  },
+  project_film_toggle: {
+    group: "Projects",
+    description:
+      "Shows a visitor stopping a case study's walkthrough film to read a frame, or starting it again. A pause is a sign the screens are being studied, not skimmed.",
+    trigger: "A click on the play or pause button under a case study's walkthrough film.",
+    params: [...PROJECT, "pause_state"],
   },
   case_study_click: {
     group: "Projects",
