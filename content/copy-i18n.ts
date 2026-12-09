@@ -178,9 +178,12 @@ const ar: typeof en = {
   },
   projectsCopy: {
     ...en.projectsCopy,
-    eyebrow: "المشاريع",
-    headline: "تطبيقات ومنتجات مختارة",
+    eyebrow: "الأعمال",
+    headline: "أعمال وصلت إلى الناس",
+    intro: (n) => `${n} مشروعًا لعملاء من المغرب حتى السعودية. اختر مشروعًا لترى ما يفعله وما حققه.`,
     countLabel: (n) => `${n} مشروعًا مختارًا`,
+    listLabel: "المشاريع",
+    resultLabel: "النتيجة",
     privateLabel: "مشروع خاص لعميل · دون رابط عام",
     websiteLabel: "زيارة الموقع",
     sourceLabel: "الكود المصدري",
@@ -218,6 +221,8 @@ const ar: typeof en = {
   },
   reviewsCopy: {
     ...en.reviewsCopy,
+    filterLabel: "اعرض تقييمات",
+    allLabel: "الكل",
     eyebrow: "التقييمات",
     headline: `${reviewTotal} تقييمًا وعملًا`,
     blurb:

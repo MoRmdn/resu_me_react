@@ -203,6 +203,14 @@ Shows visitors checking a score at its source, which is a sign of serious intent
 - **Sentence:** Opened {platform_label} reviews ({review_count})
 - **Params:** `platform_id`, `platform_label`, `review_count`
 
+### `review_filter`
+
+Shows which marketplace's word visitors want to read before trusting the work, and whether they narrow the reviews at all.
+
+- **Fires on:** A click on a marketplace chip over the homepage review cards, or on All (platform_id all).
+- **Sentence:** Filtered the reviews to {platform_id}
+- **Params:** `platform_id`
+
 ### `review_hover`
 
 Shows reviews being read. Only the review reference hash and platform are collected.
@@ -389,7 +397,7 @@ Shows how visitors answer the notice, which explains gaps in European data.
 | `click_count` | number |  | How many clicks the visitor made during the page load. |
 | `project_slug` | string |  | The stable identifier of the project, such as lpermis-pro. |
 | `project_title` | string |  | The display name of the project, without its translation or subtitle. |
-| `project_placement` | string | featured, gallery, case_study, service_page, related | Where the project appears: a featured panel or gallery tile on the homepage, its own case study page, a proof card on a service page, or a related case study card at the end of another case study. |
+| `project_placement` | string | explorer, featured, gallery, case_study, service_page, related | Where the project appears: the homepage's work explorer (explorer; featured and gallery were its panels and tiles before the Gulf dusk redesign), its own case study page, a proof card on a service page, or a related case study card at the end of another case study. |
 | `project_category` | string |  | The project's market category, such as Healthcare. |
 | `project_country` | string |  | The country the project was built for. |
 | `toggle_action` | string | open, close | Whether a project or experience panel, a disclosure, or a question on a service page was opened or closed. |
@@ -398,7 +406,7 @@ Shows how visitors answer the notice, which explains gaps in European data.
 | `experience_slug` | string |  | The stable identifier of the role, such as mismar. |
 | `experience_company` | string |  | The company of the role, without its translation. |
 | `review_ref` | string |  | An opaque hash of the review's id. The id contains the reviewer's first name, so it is never sent itself. |
-| `platform_id` | string |  | The marketplace the review or review score came from, such as upwork. |
+| `platform_id` | string |  | The marketplace the review or review score came from, such as upwork; all when the review filter is set back to every marketplace. |
 | `platform_label` | string |  | The display name of the marketplace, such as Upwork. |
 | `review_count` | number |  | How many reviews the platform's score summarises. |
 | `pause_state` | string | paused, playing | The state a moving element was switched to: the review wall, or a case study's walkthrough film. |
@@ -449,7 +457,7 @@ reports until they are registered, and registering is not retroactive.
 | Click count | `click_count` | How many clicks the visitor made during the page load. |
 | Project slug | `project_slug` | The stable identifier of the project, such as lpermis-pro. |
 | Project | `project_title` | The display name of the project, without its translation or subtitle. |
-| Project placement | `project_placement` | Where the project appears: a featured panel or gallery tile on the homepage, its own case study page, a proof card on a service page, or a related case study card at the end of another case study. |
+| Project placement | `project_placement` | Where the project appears: the homepage's work explorer (explorer; featured and gallery were its panels and tiles before the Gulf dusk redesign), its own case study page, a proof card on a service page, or a related case study card at the end of another case study. |
 | Project category | `project_category` | The project's market category, such as Healthcare. |
 | Project country | `project_country` | The country the project was built for. |
 | Toggle action | `toggle_action` | Whether a project or experience panel, a disclosure, or a question on a service page was opened or closed. |
@@ -458,7 +466,7 @@ reports until they are registered, and registering is not retroactive.
 | Experience slug | `experience_slug` | The stable identifier of the role, such as mismar. |
 | Experience company | `experience_company` | The company of the role, without its translation. |
 | Review reference | `review_ref` | An opaque hash of the review's id. The id contains the reviewer's first name, so it is never sent itself. |
-| Review platform | `platform_id` | The marketplace the review or review score came from, such as upwork. |
+| Review platform | `platform_id` | The marketplace the review or review score came from, such as upwork; all when the review filter is set back to every marketplace. |
 | Review platform name | `platform_label` | The display name of the marketplace, such as Upwork. |
 | Review count | `review_count` | How many reviews the platform's score summarises. |
 | Playback state | `pause_state` | The state a moving element was switched to: the review wall, or a case study's walkthrough film. |

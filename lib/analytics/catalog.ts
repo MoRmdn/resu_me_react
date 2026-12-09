@@ -165,9 +165,9 @@ export const PARAMS = {
   project_placement: {
     label: "Project placement",
     description:
-      "Where the project appears: a featured panel or gallery tile on the homepage, its own case study page, a proof card on a service page, or a related case study card at the end of another case study.",
+      "Where the project appears: the homepage's work explorer (explorer; featured and gallery were its panels and tiles before the Gulf dusk redesign), its own case study page, a proof card on a service page, or a related case study card at the end of another case study.",
     type: "string",
-    values: ["featured", "gallery", "case_study", "service_page", "related"],
+    values: ["explorer", "featured", "gallery", "case_study", "service_page", "related"],
   },
   project_category: {
     label: "Project category",
@@ -231,7 +231,7 @@ export const PARAMS = {
   },
   platform_id: {
     label: "Review platform",
-    description: "The marketplace the review or review score came from, such as upwork.",
+    description: "The marketplace the review or review score came from, such as upwork; all when the review filter is set back to every marketplace.",
     type: "string",
   },
   platform_label: {
@@ -579,6 +579,13 @@ export const EVENTS = {
       "Shows visitors checking a score at its source, which is a sign of serious intent.",
     trigger: "A click on a marketplace's score cell.",
     params: ["platform_id", "platform_label", "review_count"],
+  },
+  review_filter: {
+    group: "Reviews",
+    description:
+      "Shows which marketplace's word visitors want to read before trusting the work, and whether they narrow the reviews at all.",
+    trigger: "A click on a marketplace chip over the homepage review cards, or on All (platform_id all).",
+    params: ["platform_id"],
   },
   review_hover: {
     group: "Reviews",

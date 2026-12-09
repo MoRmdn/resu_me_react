@@ -7,7 +7,8 @@
  *   node scripts/make-hero-scene.mjs
  *
  * The master is already greyscale (sharp would apply a greyscale step after
- * the tint and undo it). The tint is the scene colour from app/globals.css (--color-scene). The page
+ * the tint and undo it). The tint is a light saffron, kin to the accent but
+ * softer, so the glow reads as lamplight rather than as a second accent. The page
  * screen-blends the result over the indigo ground, so its black drops out.
  */
 import { mkdir } from "node:fs/promises";

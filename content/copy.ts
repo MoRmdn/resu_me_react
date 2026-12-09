@@ -128,9 +128,15 @@ export const experienceCopy = {
 };
 
 export const projectsCopy = {
-  eyebrow: "Projects",
-  headline: "Selected apps and products",
+  eyebrow: "Work",
+  headline: "Work that shipped",
+  /** Under the title: how much there is, and how to read it. */
+  intro: (count: number) =>
+    `${count} projects, for clients from Morocco to Saudi Arabia. Pick one to see what it does and what came of it.`,
   countLabel: (count: number) => `${count} selected projects`,
+  /** The heading over the explorer's list, for screen readers. */
+  listLabel: "Projects",
+  resultLabel: "Result",
   storyLabels: {
     problem: "The problem",
     responsibility: "My responsibility",
@@ -177,6 +183,9 @@ export const reviewsCopy = {
   blurb:
     "Reviews and jobs across freelance marketplaces. Original quotes are copied word for word, typos included. Translations are labelled and originals remain available.",
   scoreLabel: "5.0",
+  /** The chips over the cards: which marketplace's reviews to read. */
+  filterLabel: "Show reviews from",
+  allLabel: "All",
   note: `${reviews.length} of them, picked by me. The full lists are one click away on each platform.`,
   pauseLabel: "Pause",
   playLabel: "Play",

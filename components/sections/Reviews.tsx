@@ -10,6 +10,7 @@ import type { LocaleProps } from "@/content/locale";
 import { projectReviewIds } from "@/content/projects";
 import { reviewPlatforms, reviews, initialReviewIds, selectedReviews } from "@/content/reviews";
 import { trackAttrs } from "@/lib/analytics/attrs";
+import { ReviewFilter } from "@/components/sections/ReviewFilter";
 
 export function Reviews({ locale = "en" }: LocaleProps) {
   const { reviewsCopy } = getCopy(locale);
@@ -19,12 +20,17 @@ export function Reviews({ locale = "en" }: LocaleProps) {
   const remaining = reviews.filter(
     (r) => !initialReviewIds.includes(r.id) && !projectReviewIds.includes(r.id),
   );
+  const onPage = [...initial, ...remaining];
+  const filterPlatforms = reviewPlatforms
+    .map((p) => ({ id: p.id, label: p.label, count: onPage.filter((r) => r.platform === p.id).length }))
+    .filter((p) => p.count > 0)
+    .sort((a, b) => b.count - a.count);
   return (
-    <Section id="reviews" tone="ink-800" className="overflow-x-clip">
+    <Section id="reviews" tone="ink-900" className="overflow-x-clip">
       <div data-reveal className="mb-12 grid items-end gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
         <div>
           <Eyebrow>{reviewsCopy.eyebrow}</Eyebrow>
-          <h2 className="mt-4 text-display-l">{reviewsCopy.headline}</h2>
+          <h2 className="mt-3 text-display-l">{reviewsCopy.headline}</h2>
         </div>
         <div>
           <p className="max-w-[46ch] text-body text-bone-70">{reviewsCopy.blurb}</p>
@@ -85,10 +91,12 @@ export function Reviews({ locale = "en" }: LocaleProps) {
         </ul>
       </div>
 
-      <div className="review-grid mt-10">
+      <div className="mt-10">
+      <ReviewFilter label={reviewsCopy.filterLabel} allLabel={reviewsCopy.allLabel} platforms={filterPlatforms}>
+      <div className="review-grid">
         <ul className="review-list">
           {initial.map((review, i) => (
-            <li key={review.id} data-reveal style={stagger(i % 3)} className="review-slot">
+            <li key={review.id} data-reveal style={stagger(i % 3)} className="review-slot" data-platform={review.platform}>
               <ReviewCard review={review} locale={locale} />
             </li>
           ))}
@@ -103,12 +111,14 @@ export function Reviews({ locale = "en" }: LocaleProps) {
           </summary>
           <ul className="review-list">
             {remaining.map((review) => (
-              <li key={review.id} className="review-slot">
+              <li key={review.id} className="review-slot" data-platform={review.platform}>
                 <ReviewCard review={review} locale={locale} />
               </li>
             ))}
           </ul>
         </details>
+      </div>
+      </ReviewFilter>
       </div>
       <p className="mt-6 text-caption text-bone-52">{reviewsCopy.note}</p>
 

@@ -11,6 +11,7 @@ import type { EventName } from "./catalog";
 export const SENTENCES: Record<EventName, string> = {
   brief_option_select: "Picked {link_text} in the hero brief",
   language_switch: "Switched the portfolio to {target_locale}",
+  review_filter: "Filtered the reviews to {platform_id}",
   reviews_expand: "{toggle_action} the additional reviews",
   review_original_toggle: "{toggle_action} the original review wording",
   nav_link_click: "Clicked {link_text} in the {nav_location}",

@@ -16,7 +16,7 @@ const run = promisify(execFile);
 const OUT = "exports/review-cards";
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const FONTS =
-  "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap";
+  "https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
 const BRAND = {
   upwork: "#14a800",
   fiverr: "#1dbf73",
@@ -95,7 +95,7 @@ const tokens = [...used]
 const css = `/* Review cards. Copy this file; every colour and curve is a variable below. */
 :root {
 ${tokens.join("\n")}
-  --font-sans: "Archivo", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Readex Pro", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -228,7 +228,7 @@ import { reviews } from "./react/reviews";
 {reviews.map((review) => <ReviewCard key={review.id} review={review} />)}
 \`\`\`
 
-Load Archivo, IBM Plex Sans Arabic and JetBrains Mono, or change \`--font-sans\`
+Load Readex Pro and JetBrains Mono, or change \`--font-sans\`
 and \`--font-mono\` at the top of the CSS. To change the look, change the
 variables; the cards inherit them.
 

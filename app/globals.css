@@ -60,10 +60,6 @@
      the ground on indigo so the frame still reads. */
   --color-device: #11162a;
 
-  /* The hero scene's tint: the photograph is greyscale and takes this colour,
-     so it belongs to the accent without being the accent. */
-  --color-scene: #f9d08a;
-
   /* -- Marketplaces: identity, like the logo, so exempt from the accent tiers.
      Only ever on a platform's own mark and the card that quotes it. -------- */
   --color-brand-upwork: #14a800;
@@ -215,6 +211,27 @@
 /* The band stays indigo in dark mode too; one step up so it still reads apart. */
 :root[data-theme="dark"] .band {
   --color-ink-900: #0f1222;
+}
+
+/* Projects: each app's own colour taken from its store art. Like the
+   marketplace colours, identity rather than accent, and only ever the ground
+   of that project's panel in the work explorer. Dark ones carry white text
+   (4.5:1 or better); Saber Yamen and O'Permis are light and carry ink.
+   Plain custom properties, not @theme: Tailwind only emits theme variables a
+   utility uses, and these are read through var() alone. */
+:root {
+  --color-project-ayco: #22383a;
+  --color-project-saad: #4527a3;
+  --color-project-lpermis: #0b5be0;
+  --color-project-saber-yamen: #eef1f7;
+  --color-project-mutabbib: #1b747c;
+  --color-project-naas: #cf2b30;
+  --color-project-lpermis-pro: #b53a1d;
+  --color-project-arcit-ai: #a4502d;
+  --color-project-dental-dinar: #1f333b;
+  --color-project-freedoc: #2a10a8;
+  --color-project-opermis: #edeffa;
+  --color-project-js-quest: #4237d8;
 }
 
 @theme static {
@@ -383,6 +400,22 @@
   width: min(84vw, 520px);
 }
 
+/* The marketplace's mark, large and faint in the corner behind the words. */
+.review-card__watermark {
+  position: absolute;
+  inset-inline-end: -16px;
+  bottom: -16px;
+  color: var(--review-brand);
+  opacity: 0.16;
+  pointer-events: none;
+}
+.review-card__watermark svg {
+  display: block;
+  width: auto;
+  max-width: 220px;
+  height: 96px;
+}
+
 .review-card__top {
   position: relative;
   display: flex;
@@ -528,6 +561,30 @@
   .review-grid .review-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 /* review-cards:end */
+
+/* Review filter (components/sections/ReviewFilter.tsx): one marketplace at a
+   time. "More reviews" opens by itself while a filter is on. */
+[data-review-filter]:not([data-review-filter="all"]) .reviews-more > summary {
+  display: none;
+}
+/* While filtered, the opening cards and the rest flow as one grid. */
+[data-review-filter]:not([data-review-filter="all"]) .review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+[data-review-filter]:not([data-review-filter="all"]) .review-grid .review-list,
+[data-review-filter]:not([data-review-filter="all"]) .reviews-more,
+[data-review-filter]:not([data-review-filter="all"]) .reviews-more::details-content {
+  display: contents;
+}
+[data-review-filter="upwork"] .review-slot:not([data-platform="upwork"]),
+[data-review-filter="fiverr"] .review-slot:not([data-platform="fiverr"]),
+[data-review-filter="freelancer"] .review-slot:not([data-platform="freelancer"]),
+[data-review-filter="mostaql"] .review-slot:not([data-platform="mostaql"]),
+[data-review-filter="khamsat"] .review-slot:not([data-platform="khamsat"]) {
+  display: none;
+}
 
 /* Client map. The finished geometry renders before JavaScript. */
 [data-map-filter="all"] .map-country {
@@ -849,26 +906,36 @@
   }
 }
 
-/* The gallery keeps zero row gap because each closed detail plane is a
-   zero-height grid item. Its tile slot supplies the vertical space. */
-.gallery-tile {
-  transition: border-color 180ms var(--ease-fast), background-color 180ms var(--ease-fast);
+/* ---------------------------------------------------------------------------
+   Work explorer (components/sections/ProjectExplorer.tsx). Every project's
+   panel is in the served HTML. With scripting, only the chosen one shows;
+   without it, they all stand open one under another, so nothing is out of
+   reach. The panel takes its project's colour; `data-ink` says whether its
+   text is light or dark.
+--------------------------------------------------------------------------- */
+@media (scripting: enabled) {
+  .explorer-panel:not([data-active="true"]) {
+    display: none;
+  }
 }
-
-.gallery-tile:hover {
-  border-color: var(--color-line-strong);
+.explorer-face {
+  --panel-fg: #ffffff;
+  --panel-fg2: rgb(255 255 255 / 0.86);
+  --panel-soft: rgb(255 255 255 / 0.12);
+  --panel-line: rgb(255 255 255 / 0.36);
+  background-color: var(--panel-bg);
+  color: var(--panel-fg);
 }
-
-/* Decoration only: the toggle is the button stretched over the card. Once
-   rotated, the icon gets its own stacking context and would sit above that
-   stretched button and swallow the tap, so it never takes pointer events. */
-.gallery-tile__plus {
-  pointer-events: none;
+.explorer-face[data-ink="dark"] {
+  --panel-fg: #14192b;
+  --panel-fg2: rgb(20 25 43 / 0.76);
+  --panel-soft: rgb(20 25 43 / 0.06);
+  --panel-line: rgb(20 25 43 / 0.28);
+  /* A light panel sits on a light band: a hairline keeps its edge. */
+  box-shadow: inset 0 0 0 1px var(--color-line);
 }
-
-.gallery-tile[data-open="true"] .gallery-tile__plus,
-.feature-panel[data-open="true"] .gallery-tile__plus {
-  transform: rotate(45deg);
+.explorer-face :focus-visible {
+  outline-color: var(--panel-fg);
 }
 
 .perimeter {
