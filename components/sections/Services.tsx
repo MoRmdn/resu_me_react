@@ -2,7 +2,6 @@ import { stagger } from "@/lib/motion";
 import type { LocaleProps } from "@/content/locale";
 import { getCopy, ui } from "@/content/copy-i18n";
 import { getProfile } from "@/content/profile-i18n";
-import { sectionNumber } from "@/content/site";
 import { findService } from "@/content/services-i18n";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -35,7 +34,7 @@ export function Services({ locale = "en" }: LocaleProps) {
     <Section id="services" tone="ink-800">
       <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-16">
         <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow index={sectionNumber("services")}>{servicesCopy.eyebrow}</Eyebrow>
+          <Eyebrow>{servicesCopy.eyebrow}</Eyebrow>
           <h2 className="mt-4 text-display-l">{servicesCopy.headline}</h2>
           <p className="mt-5 max-w-[36ch] text-body text-bone-70">{servicesCopy.blurb}</p>
           <a

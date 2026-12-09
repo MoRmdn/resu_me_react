@@ -250,10 +250,12 @@
   background-color: var(--color-line);
 }
 
+/** The section label: mono, small and quiet (components/ui/Eyebrow.tsx). */
 @utility eyebrow {
-  font-size: var(--text-eyebrow);
-  line-height: var(--text-eyebrow--line-height);
-  font-weight: var(--text-eyebrow--font-weight);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
 }
 
 /** Metadata numerals are always mono with tabular figures so they cannot jitter. */
@@ -271,8 +273,8 @@
 
   html {
     scroll-behavior: smooth;
-    /* Clear the fixed header when jumping to an anchor. */
-    scroll-padding-top: 96px;
+    /* Clear the sticky 64px header when jumping to an anchor. */
+    scroll-padding-top: 80px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -869,33 +871,13 @@
   transform: rotate(45deg);
 }
 
-/* The nav island's section links slide open from the toggle. Without
-   scripting they stand open, because nothing could open them. */
-.island-links {
-  max-width: 0;
-  opacity: 0;
-  transition:
-    max-width 420ms var(--ease-base),
-    opacity 240ms var(--ease-fast);
-}
-.island-links[data-open="true"] {
-  max-width: 760px;
-  opacity: 1;
-}
-@media (scripting: none) {
-  .island-links {
-    max-width: none;
-    opacity: 1;
-  }
-}
-
 .perimeter {
   width: calc(100% - 1px);
   height: calc(100% - 1px);
 }
 
 .hero-headline {
-  font-size: clamp(2.25rem, 4.4vw, 3.75rem); /* 36 → 60 */
+  font-size: clamp(2rem, 4.4vw, 3.75rem); /* 32 → 60 */
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.03em;
@@ -907,7 +889,7 @@ html[lang="ar"] body { font-family: var(--font-sans); }
 html[lang="ar"] .font-mono { font-family: var(--font-readex-arabic), var(--font-jetbrains-mono), monospace; letter-spacing: 0; }
 html[lang="ar"] :is(h1, h2, h3, h4) { line-height: 1.4; letter-spacing: 0; font-weight: 500; }
 html[lang="ar"] .hero-headline {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.875rem, 4vw, 3.25rem);
   line-height: 1.3;
 }
 html[lang="ar"] .review-card__quote { line-height: 1.85; }
@@ -916,281 +898,49 @@ html[dir="rtl"] .review-card__repeat { margin-left: 0; margin-inline-start: 8px;
 bdi, code { unicode-bidi: isolate; }
 
 /* ---------------------------------------------------------------------------
-   Hero scroll story (components/sections/Hero.tsx).
-
-   The base rules below are the finished page: the intro, one phone beside the
-   three projects, then the ledger strip. That is what crawlers, print, reduced
-   motion and browsers without scroll-driven animations get.
-
-   Where `animation-timeline: view()` is supported, the track becomes four
-   screens tall and its stage pins for three of them. Every effect reads one
-   named view timeline, `--hero-story`, over the track's `contain` range, so a
-   keyframe percentage is a share of those three screens:
-      0–18%   the intro lifts away and the phone rises to the middle
-     17–43%   first project      45–71%  second      73–100%  third
-   The phone's resting place needs no measuring: the lift moves by its own
-   height less the phone and the gap (`-100% + gap + phone`), which leaves the
-   phone one gap under the top padding whatever the intro's height.
+   Hero scene (components/sections/Hero.tsx). One decorative photograph, tinted
+   saffron at author time (scripts/make-hero-scene.mjs) and screen-blended over
+   the indigo ground, so its black drops out and only the glow remains. Two
+   fades keep the headline and the brief on calm, flat ground. It mirrors in
+   Arabic, where the text sits on the other side. Phones get none: there the
+   headline spans the width.
 --------------------------------------------------------------------------- */
-.hero-story__shot:not(:first-child) {
-  display: none;
+.hero-scene {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 480px;
+  overflow: hidden;
+  pointer-events: none;
 }
-.hero-story__shot > picture {
-  display: block;
+.hero-scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  mix-blend-mode: screen;
+  opacity: 0.9;
 }
-.hero-story__dots {
-  display: none;
+.hero-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--color-ink-900) 0%, var(--color-ink-900) 28%, transparent 60%),
+    linear-gradient(to top, var(--color-ink-900) 0%, transparent 45%);
 }
-.hero-story__figure {
-  font-size: clamp(2.75rem, 5vw, 4rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  margin-bottom: 0.35rem;
+[dir="rtl"] .hero-scene img {
+  transform: scaleX(-1);
 }
-
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .hero-story {
-      --story-top: 112px;
-      --story-gap: 24px;
-      --story-pad: 20px;
-      --phone-h: min(440px, 42svh);
-      --phone-w: calc((var(--phone-h) - 16px) * 0.4614 + 16px);
-      --story-dx: 0px;
-      --story-dy: 24px;
-      timeline-scope: --hero-story;
-    }
-
-    .hero-story__track {
-      height: 400svh;
-      view-timeline: --hero-story block;
-      /* The default inset is the page's scroll-padding (96px, for anchors
-         under the nav), which would start the story before any scrolling. */
-      view-timeline-inset: 0px;
-    }
-    .hero-story__stage {
-      position: sticky;
-      top: 0;
-      display: block;
-      height: 100svh;
-      overflow: clip;
-      padding-top: var(--story-top);
-      padding-bottom: 0;
-    }
-    .hero-story .hero-headline {
-      max-width: 15em;
-      font-size: clamp(2.25rem, 4.6vw, 4rem);
-    }
-    html[lang="ar"] .hero-story .hero-headline {
-      font-size: clamp(2rem, 4vw, 3.5rem);
-    }
-
-    /* The intro and the phone lift as one; the intro fades on the way. */
-    .hero-story__lift {
-      display: block;
-      animation: hero-story-lift linear both;
-      animation-timeline: --hero-story;
-      animation-range: contain 0% contain 18%;
-    }
-    .hero-story__intro {
-      animation: hero-story-out linear both;
-      animation-timeline: --hero-story;
-      animation-range: contain 0% contain 11%;
-    }
-
-    .hero-story__phone {
-      width: var(--phone-w);
-      height: var(--phone-h);
-      margin: var(--story-gap) auto 0;
-    }
-    .hero-story__device {
-      box-sizing: border-box;
-      height: 100%;
-      border-radius: calc(var(--phone-w) * 0.14);
-    }
-    .hero-story__screen {
-      aspect-ratio: auto;
-      height: 100%;
-      border-radius: calc(var(--phone-w) * 0.14 - 8px);
-    }
-    .hero-story__shot:not(:first-child) {
-      display: block;
-      animation: hero-story-in linear both;
-      animation-timeline: --hero-story;
-    }
-    .hero-story__shot:nth-child(2) { animation-range: contain 40% contain 46%; }
-    .hero-story__shot:nth-child(3) { animation-range: contain 68% contain 74%; }
-
-    /* Each project's line and result take turns beside (or under) the phone. */
-    .hero-story__chapters {
-      margin: 0;
-      border: 0;
-    }
-    .hero-story__chapter {
-      position: absolute;
-      inset-inline: var(--story-pad);
-      top: calc(var(--story-top) + var(--story-gap) + var(--phone-h) + 20px);
-      display: block;
-      padding: 0;
-      border: 0;
-    }
-    .hero-story__lede,
-    .hero-story__result {
-      --from-x: var(--story-dx);
-      animation: hero-story-chapter linear both;
-      animation-timeline: --hero-story;
-    }
-    .hero-story__result {
-      --from-x: calc(var(--story-dx) * -1);
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--color-line-strong);
-    }
-    .hero-story__chapter:nth-child(1) > * { animation-range: contain 17% contain 43%; }
-    .hero-story__chapter:nth-child(2) > * { animation-range: contain 45% contain 71%; }
-    .hero-story__chapter:nth-child(3) > * {
-      animation-name: hero-story-chapter-last;
-      animation-range: contain 73% contain 100%;
-    }
-
-    /* Which project is showing. Copper is free here: the hero's WhatsApp
-       button has already lifted out of view. */
-    .hero-story__dots {
-      position: absolute;
-      inset-inline: 0;
-      bottom: 20px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      animation: hero-story-in linear both;
-      animation-timeline: --hero-story;
-      animation-range: contain 14% contain 20%;
-    }
-    .hero-story__dots > span {
-      width: 32px;
-      height: 3px;
-      border-radius: var(--radius-pill);
-      background-color: var(--color-line-strong);
-      animation: hero-story-dot linear both;
-      animation-timeline: --hero-story;
-    }
-    .hero-story__dots > span:nth-child(1) { animation-range: contain 17% contain 43%; }
-    .hero-story__dots > span:nth-child(2) { animation-range: contain 45% contain 71%; }
-    .hero-story__dots > span:nth-child(3) {
-      animation-name: hero-story-dot-last;
-      animation-range: contain 73% contain 100%;
-    }
-
-    /* A short phone shows the project's name and result, not its line. */
-    @media (max-width: 1039px) and (max-height: 760px) {
-      .hero-story__line { display: none; }
-    }
-
-    @media (min-width: 900px) {
-      .hero-story {
-        --story-top: 128px;
-        --story-pad: 32px;
-      }
-    }
-
-    @media (min-width: 1040px) {
-      .hero-story {
-        --story-top: 120px;
-        --story-gap: 40px;
-        --phone-h: min(640px, calc(100svh - var(--story-top) - var(--story-gap) - 72px));
-        --story-dx: -40px;
-        --story-dy: 0px;
-      }
-      [dir="rtl"] .hero-story {
-        --story-dx: 40px;
-      }
-
-      .hero-story__chapter {
-        top: calc(var(--story-top) + var(--story-gap) + var(--phone-h) * 0.18);
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) var(--phone-w) minmax(0, 1fr);
-        column-gap: 64px;
-        align-items: start;
-      }
-      .hero-story__lede { grid-column: 1; }
-      .hero-story__result {
-        grid-column: 3;
-        align-self: start;
-        margin-top: 0;
-        padding-top: 20px;
-        font-size: clamp(1.375rem, 2vw, 1.875rem);
-        line-height: 1.2;
-      }
-      .hero-story__name {
-        font-size: clamp(3rem, 5vw, 4.5rem);
-        line-height: 1;
-        letter-spacing: -0.045em;
-      }
-      .hero-story__line { font-size: var(--text-body-l); }
-      .hero-story__figure { font-size: clamp(4.5rem, 7.5vw, 7rem); }
-
-      /* The ledger rests on the first screen, two cells either side of the
-         rising phone, then scrolls off with the page as the stage pins. */
-      .hero-story__ledger {
-        position: absolute;
-        inset-inline: 0;
-        top: 100svh;
-        z-index: 1;
-        translate: 0 calc(-100% - 32px);
-        padding-top: 0;
-        padding-bottom: 0;
-        animation: hero-story-out linear both;
-        animation-timeline: --hero-story;
-        animation-range: contain 0% contain 10%;
-      }
-      .hero-story__ledger dl {
-        grid-template-columns: 1fr 1fr calc(var(--phone-w) + 40px) 1fr 1fr;
-        gap: 0;
-        background: none;
-        border-block: 0;
-      }
-      .hero-story__ledger dl > div {
-        border-block: 1px solid var(--color-line);
-        padding-inline: 14px 10px;
-      }
-      .hero-story__ledger dl > div:nth-child(odd) {
-        padding-inline-start: 0;
-        border-inline-end: 1px solid var(--color-line);
-      }
-      .hero-story__ledger dl > div:nth-child(3) { grid-column: 4; }
-    }
+[dir="rtl"] .hero-scene::after {
+  background:
+    linear-gradient(to left, var(--color-ink-900) 0%, var(--color-ink-900) 28%, transparent 60%),
+    linear-gradient(to top, var(--color-ink-900) 0%, transparent 45%);
+}
+@media (max-width: 899px) {
+  .hero-scene {
+    display: none;
   }
-}
-
-@keyframes hero-story-lift {
-  to { transform: translateY(calc(-100% + var(--story-gap) + var(--phone-h))); }
-}
-@keyframes hero-story-out {
-  to { opacity: 0; visibility: hidden; }
-}
-@keyframes hero-story-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes hero-story-chapter {
-  0% { opacity: 0; visibility: hidden; translate: var(--from-x) var(--story-dy); }
-  23%, 77% { opacity: 1; visibility: visible; translate: 0 0; }
-  100% { opacity: 0; visibility: hidden; translate: var(--from-x) calc(var(--story-dy) * -0.7); }
-}
-@keyframes hero-story-chapter-last {
-  0% { opacity: 0; visibility: hidden; translate: var(--from-x) var(--story-dy); }
-  22%, 100% { opacity: 1; visibility: visible; translate: 0 0; }
-}
-@keyframes hero-story-dot {
-  0%, 100% { background-color: var(--color-line-strong); }
-  23%, 77% { background-color: var(--color-accent); }
-}
-@keyframes hero-story-dot-last {
-  0% { background-color: var(--color-line-strong); }
-  22%, 100% { background-color: var(--color-accent); }
-}
-html[lang="ar"] .hero-story__result {
-  font-weight: 500;
-  line-height: 1.6;
 }

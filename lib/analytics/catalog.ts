@@ -75,7 +75,7 @@ export const PARAMS = {
   nav_location: {
     label: "Navigation location",
     description:
-      "Which navigation surface held the link that was clicked: the homepage nav island, mobile menu or section rail; the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice.",
+      "Which navigation surface held the link that was clicked: the homepage header or its mobile menu (section_rail was the wide-screen rail, removed in the Gulf dusk redesign); the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice.",
     type: "string",
     values: [
       "header",
@@ -94,16 +94,9 @@ export const PARAMS = {
   },
   menu_action: {
     label: "Menu action",
-    description: "Whether the navigation menu (the island's links, or the sheet on a phone) was opened or closed.",
+    description: "Whether the navigation menu (the sheet under the homepage header on a phone or tablet) was opened or closed.",
     type: "string",
     values: ["open", "close"],
-  },
-  cta_id: {
-    label: "CTA",
-    description:
-      "Which call-to-action button was clicked. hero_see_work is the hero's See the work button. nav_hire_me was the nav island's Hire me button while it scrolled to the Contact section; it is now a WhatsApp link and reports contact_channel_click with the nav placement.",
-    type: "string",
-    values: ["hero_see_work"],
   },
   landing_hash: {
     label: "Landing anchor",
@@ -300,7 +293,7 @@ export const PARAMS = {
   channel_placement: {
     label: "Contact placement",
     description:
-      "Where the contact link was clicked: the homepage hero, its nav island (the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them.",
+      "Where the contact link was clicked: the homepage hero (the brief's send button), its header (nav: the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them.",
     type: "string",
     values: ["hero", "nav", "services", "projects", "reviews", "contact_grid", "page_header", "case_study", "service_page"],
   },
@@ -439,14 +432,8 @@ export const EVENTS = {
   nav_menu_toggle: {
     group: "Navigation",
     description: "Shows how often visitors open the section menu, and how they leave it.",
-    trigger: "The nav island's section menu opening or closing.",
+    trigger: "The homepage header's section menu opening or closing.",
     params: ["menu_action", "toggle_method"],
-  },
-  cta_click: {
-    group: "Navigation",
-    description: "Shows how many visitors choose to look at the work before getting in touch.",
-    trigger: "A click on the hero's See the work button.",
-    params: ["cta_id", "link_text"],
   },
   deep_link_landing: {
     group: "Navigation",
@@ -630,10 +617,19 @@ export const EVENTS = {
     group: "Conversions",
     description: "A visitor reaching out. This is the main goal of the site.",
     trigger:
-      "A click on a contact channel in the Contact grid, or on WhatsApp in the hero, the nav island, the Services section, or the header or body of a case study or service page.",
+      "A click on a contact channel in the Contact grid, or on WhatsApp in the hero (the brief's send button, with the chosen need as service_id), the homepage header, the Services section, or the header or body of a case study or service page.",
     params: ["channel_id", "channel_label", "channel_placement"],
     optional: ["service_id"],
     keyEvent: true,
+  },
+  brief_option_select: {
+    group: "Conversions",
+    description:
+      "Shows what visitors came to have built before they write: which need they tap in the hero brief (sent as service_id) and where it should run, and how often a brief is shaped but never sent.",
+    trigger:
+      "A tap on one of the hero brief's options: a need (A new app, Fix my app, Web dashboard, A hard feature) or a platform (Mobile, Web, Both). link_text is the option's English label on both languages.",
+    params: ["link_text"],
+    optional: ["service_id"],
   },
   service_proof_click: {
     group: "Conversions",

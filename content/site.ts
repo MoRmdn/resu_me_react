@@ -126,13 +126,13 @@ export const metrics = {
  * proof (work, then reviews), who does the work, and how to get in touch.
  *
  * This array is the one source of that order. `PortfolioPage` renders the
- * sections from it, the nav island, sheet and rail list it, and each section's
- * Ledger number comes from `sectionNumber`. To move a section, move its line.
+ * sections from it and the mobile menu lists them all; the header lists the
+ * ones flagged `header`. To move a section, move its line.
  */
 export const navSections = [
-  { id: "services", label: "Services" },
-  { id: "projects", label: "Projects" },
-  { id: "reviews", label: "Reviews" },
+  { id: "services", label: "Services", header: true },
+  { id: "projects", label: "Work", header: true },
+  { id: "reviews", label: "Reviews", header: true },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
@@ -140,9 +140,6 @@ export const navSections = [
 ] as const;
 
 export type SectionId = (typeof navSections)[number]["id"];
-
-/** A section's Ledger number, 1-based: its place in `navSections`. */
-export const sectionNumber = (id: SectionId) => navSections.findIndex((s) => s.id === id) + 1;
 
 export const education = [
   "B.Sc. Computer Science, major in Bioinformatics — Mansoura University, 2021 (final-year project graded A+)",

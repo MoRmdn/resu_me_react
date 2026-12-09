@@ -1,4 +1,5 @@
 import * as en from "./copy";
+import type { BriefNeedId, BriefPlatformId } from "./copy";
 import type { Locale } from "./locale";
 import { reviewTotal, reviewPlatforms } from "./reviews";
 import { clientCountries } from "./clients";
@@ -102,25 +103,45 @@ const ar: typeof en = {
     place: "المنصورة، مصر",
     status: "متاح لمشاريع جديدة",
     role: "مهندس برمجيات",
-    headline: ["أبني تطبيقات جوال ولوحات تحكم وأنظمة داخلية تضع العربية أولًا"],
-    intro: `أنا محمد رمضان. خمس سنوات في بناء منتجات الهاتف والويب للشركات، و${reviewTotal} تقييمًا وعملًا منجزًا من العملاء عبر ${reviewPlatforms.length} منصات.`,
+    localTime: "{time} في المنصورة",
+    headline: ["فكرة تطبيقك، أبنيه وأنشره على المتاجر"],
+    intro: "أنا محمد رمضان. أبني تطبيقات الجوال ولوحات التحكم والأنظمة الداخلية للشركات، بالعربية والإنجليزية، من تحديد نطاق العمل حتى النشر على App Store وGoogle Play.",
+    introShort: "تطبيقات جوال ولوحات تحكم وأنظمة داخلية للشركات، بالعربية والإنجليزية",
     primaryCta: { ...en.hero.primaryCta, label: "راسلني على واتساب" },
-    secondaryCta: { ...en.hero.secondaryCta, label: "استعرض الأعمال" },
     resumeCta: { ...en.hero.resumeCta, label: "تنزيل السيرة الذاتية (بالإنجليزية)" },
-    ledger: {
-      reviews: "تقييمات وأعمال",
-      reviewsValue: `${reviewTotal} عبر ${reviewPlatforms.length} منصات`,
-      clients: "العملاء في",
-      clientsValue: `${clientCountries.length} دولة`,
-      topCountry: "أكثر العملاء من",
-      since: "أُطلق التطبيقات منذ",
+    brief: {
+      title: "ماذا تحتاج؟",
+      hint: "نقرتان، بلا نموذج",
+      platformLabel: "أين سيعمل؟",
+      messageLabel: "رسالتك الأولى",
+      messageNote: "جاهزة للإرسال، ويمكنك تعديلها في واتساب",
+      send: "أرسلها على واتساب",
+      proofLabel: "أنجزت مثله",
+      greeting: "مرحبًا محمد، وصلت إليك عبر موقعك.",
+      needs: [
+        { id: "new_app" as BriefNeedId, label: "تطبيق جديد", sentence: "أريد بناء تطبيق جديد." },
+        { id: "existing_app" as BriefNeedId, label: "إصلاح تطبيقي", sentence: "لدي تطبيق قائم يحتاج إلى إصلاح أو تطوير." },
+        { id: "web" as BriefNeedId, label: "لوحة تحكم ويب", sentence: "أحتاج إلى تطبيق ويب أو لوحة تحكم." },
+        { id: "hard_parts" as BriefNeedId, label: "ميزة صعبة", sentence: "أحتاج مساعدة في الدفع أو العربية أو العمل دون اتصال." },
+      ],
+      platforms: [
+        { id: "mobile" as BriefPlatformId, label: "الجوال", sentence: "التطبيق للآيفون والأندرويد." },
+        { id: "web" as BriefPlatformId, label: "الويب", sentence: "المشروع على الويب." },
+        { id: "both" as BriefPlatformId, label: "كلاهما", sentence: "للآيفون والأندرويد والويب." },
+      ],
+      proofs: {
+        new_app: { slug: "lpermis", line: "من أول تصميم معماري حتى النشر على المتاجر" },
+        existing_app: { slug: "saad", line: "أعدت بناءه على الخادم الذي كان لديه" },
+        web: { slug: "naas", line: "أكثر من 20 دورًا للمستخدمين على منصة واحدة" },
+        hard_parts: { slug: "ayco", line: "تقارير PDF عربية موقعة، حتى 500 جهاز في الدفعة" },
+      },
     },
-    figureCaption: "شاشات من ثلاثة تطبيقات منشورة",
-    promos: [
-      { ...en.hero.promos[0], alt: "صورة متجر Lpermis: شاشة الحجز تحت عنوان عربي" },
-      { ...en.hero.promos[1], alt: "الشاشة الرئيسية لتطبيق AYCO بعنوان تقارير صيانة بلا ورق" },
-      { ...en.hero.promos[2], alt: "صورة متجر مطبب: دليل المستشفيات تحت عنوان عربي" },
-    ],
+    stats: {
+      reviews: "تقييمًا وعملًا منجزًا",
+      marketplaces: "منصات، من Upwork إلى خمسات",
+      countries: "دولة للعملاء، أكثرهم في {country}",
+      since: "أول تطبيق منشور",
+    },
   },
   about: {
     ...en.about,

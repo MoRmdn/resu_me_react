@@ -4,7 +4,6 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 import { FeaturedPanel } from "@/components/sections/FeaturedPanel";
 import { ProjectGallery } from "@/components/sections/ProjectGallery";
 import { getProjects } from "@/content/projects-i18n";
-import { sectionNumber } from "@/content/site";
 import { ReviewCard } from "@/components/ui/ReviewCard";
 import { SectionContact } from "@/components/ui/SectionContact";
 import { selectedReviews } from "@/content/reviews";
@@ -15,7 +14,6 @@ export function Projects({ locale = "en" }: LocaleProps) {
   return (
     <Section id="projects" tone="ink-900">
       <SectionHeader
-        index={sectionNumber("projects")}
         eyebrow={projectsCopy.eyebrow}
         headline={projectsCopy.headline}
         note={projectsCopy.countLabel(orderedProjects.length)}

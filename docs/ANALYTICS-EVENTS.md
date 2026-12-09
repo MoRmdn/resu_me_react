@@ -20,17 +20,9 @@ Shows which parts of the page visitors jump to deliberately.
 
 Shows how often visitors open the section menu, and how they leave it.
 
-- **Fires on:** The nav island's section menu opening or closing.
+- **Fires on:** The homepage header's section menu opening or closing.
 - **Sentence:** Section menu: {menu_action} via {toggle_method}
 - **Params:** `menu_action`, `toggle_method`
-
-### `cta_click`
-
-Shows how many visitors choose to look at the work before getting in touch.
-
-- **Fires on:** A click on the hero's See the work button.
-- **Sentence:** Clicked the {link_text} button
-- **Params:** `cta_id`, `link_text`
 
 ### `deep_link_landing`
 
@@ -257,9 +249,18 @@ Shows which client countries visitors look for, often their own.
 
 A visitor reaching out. This is the main goal of the site.
 
-- **Fires on:** A click on a contact channel in the Contact grid, or on WhatsApp in the hero, the nav island, the Services section, or the header or body of a case study or service page.
+- **Fires on:** A click on a contact channel in the Contact grid, or on WhatsApp in the hero (the brief's send button, with the chosen need as service_id), the homepage header, the Services section, or the header or body of a case study or service page.
 - **Sentence:** Reached out via {channel_label} from the {channel_placement}
 - **Params:** `channel_id`, `channel_label`, `channel_placement`
+- **Optional:** `service_id`
+
+### `brief_option_select`
+
+Shows what visitors came to have built before they write: which need they tap in the hero brief (sent as service_id) and where it should run, and how often a brief is shaped but never sent.
+
+- **Fires on:** A tap on one of the hero brief's options: a need (A new app, Fix my app, Web dashboard, A hard feature) or a platform (Mobile, Web, Both). link_text is the option's English label on both languages.
+- **Sentence:** Picked {link_text} in the hero brief
+- **Params:** `link_text`
 - **Optional:** `service_id`
 
 ### `service_proof_click`
@@ -375,9 +376,8 @@ Shows how visitors answer the notice, which explains gaps in European data.
 | `link_target` | string |  | The in-page section or page a navigation link goes to, such as projects. |
 | `link_text` | string |  | The visible label of the link or button that was clicked. |
 | `link_url` | string |  | The full address of the external page the visitor was sent to. |
-| `nav_location` | string | header, mobile_menu, section_rail, footer, skip_link, privacy_page, consent_notice, page_header, breadcrumb, services_section, service_page, case_study_page | Which navigation surface held the link that was clicked: the homepage nav island, mobile menu or section rail; the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice. |
-| `menu_action` | string | open, close | Whether the navigation menu (the island's links, or the sheet on a phone) was opened or closed. |
-| `cta_id` | string | hero_see_work | Which call-to-action button was clicked. hero_see_work is the hero's See the work button. nav_hire_me was the nav island's Hire me button while it scrolled to the Contact section; it is now a WhatsApp link and reports contact_channel_click with the nav placement. |
+| `nav_location` | string | header, mobile_menu, section_rail, footer, skip_link, privacy_page, consent_notice, page_header, breadcrumb, services_section, service_page, case_study_page | Which navigation surface held the link that was clicked: the homepage header or its mobile menu (section_rail was the wide-screen rail, removed in the Gulf dusk redesign); the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice. |
+| `menu_action` | string | open, close | Whether the navigation menu (the sheet under the homepage header on a phone or tablet) was opened or closed. |
 | `landing_hash` | string |  | The in-page anchor the visitor arrived on from outside, such as lpermis, without the hash. |
 | `dwell_seconds` | number |  | Seconds the visitor stayed stopped on a project, section or experience in one stop. Idle time and hidden tabs are excluded. |
 | `scroll_percent` | number |  | The scroll depth milestone reached: 25, 50, 75 or 100 percent of the page. |
@@ -409,7 +409,7 @@ Shows how visitors answer the notice, which explains gaps in European data.
 | `view_trigger` | string | hover, click | How the country was looked at: by resting on it, or by clicking its row. |
 | `channel_id` | string |  | The contact channel the visitor chose, such as whatsapp. |
 | `channel_label` | string |  | The display name of the contact channel, such as WhatsApp. |
-| `channel_placement` | string | hero, nav, services, projects, reviews, contact_grid, page_header, case_study, service_page | Where the contact link was clicked: the homepage hero, its nav island (the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them. |
+| `channel_placement` | string | hero, nav, services, projects, reviews, contact_grid, page_header, case_study, service_page | Where the contact link was clicked: the homepage hero (the brief's send button), its header (nav: the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them. |
 | `service_id` | string | new_app, existing_app, store_release, firebase, payments, arabic_offline, ui_ux, maintenance, code_review, website, web, company_system, hosting, seo, speed, booking_app, healthcare_app, education_app, hard_parts | Which service the visitor acted on, in the Services section or on a service page. Apps: new_app, existing_app, store_release, firebase, payments, arabic_offline, ui_ux, maintenance, code_review. Web: website, web, company_system, hosting, seo, speed. By kind of app: booking_app, healthcare_app, education_app. hard_parts was the combined payments, Arabic and offline offer before it was split. Shows which kind of work brings enquiries, so the offers can be reordered or rewritten by demand. |
 | `social_label` | string |  | The social profile that was opened, such as LinkedIn. |
 | `file_name` | string |  | The name of the file that was downloaded. |
@@ -438,9 +438,8 @@ reports until they are registered, and registering is not retroactive.
 | Event description | `event_description` | A readable sentence saying what the visitor did, such as 'Opened details for Lpermis Pro'. Added to every event automatically. |
 | Section | `section_id` | The band of the page the event happened in. On the homepage: hero, about, experience, projects, skills, reviews, services or contact. On a case study or service page, the id of that page's band, such as case-study, decisions, included, proof or faq. Also navigation, footer or privacy. Read it with the page path to tell the pages apart. |
 | Link target | `link_target` | The in-page section or page a navigation link goes to, such as projects. |
-| Navigation location | `nav_location` | Which navigation surface held the link that was clicked: the homepage nav island, mobile menu or section rail; the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice. |
-| Menu action | `menu_action` | Whether the navigation menu (the island's links, or the sheet on a phone) was opened or closed. |
-| CTA | `cta_id` | Which call-to-action button was clicked. hero_see_work is the hero's See the work button. nav_hire_me was the nav island's Hire me button while it scrolled to the Contact section; it is now a WhatsApp link and reports contact_channel_click with the nav placement. |
+| Navigation location | `nav_location` | Which navigation surface held the link that was clicked: the homepage header or its mobile menu (section_rail was the wide-screen rail, removed in the Gulf dusk redesign); the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice. |
+| Menu action | `menu_action` | Whether the navigation menu (the sheet under the homepage header on a phone or tablet) was opened or closed. |
 | Landing anchor | `landing_hash` | The in-page anchor the visitor arrived on from outside, such as lpermis, without the hash. |
 | Scroll percent | `scroll_percent` | The scroll depth milestone reached: 25, 50, 75 or 100 percent of the page. |
 | Max scroll percent | `max_scroll_percent` | The deepest point of the page reached during the page load, as a percentage. |
@@ -470,7 +469,7 @@ reports until they are registered, and registering is not retroactive.
 | Country view trigger | `view_trigger` | How the country was looked at: by resting on it, or by clicking its row. |
 | Contact channel | `channel_id` | The contact channel the visitor chose, such as whatsapp. |
 | Contact channel name | `channel_label` | The display name of the contact channel, such as WhatsApp. |
-| Contact placement | `channel_placement` | Where the contact link was clicked: the homepage hero, its nav island (the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them. |
+| Contact placement | `channel_placement` | Where the contact link was clicked: the homepage hero (the brief's send button), its header (nav: the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them. |
 | Service | `service_id` | Which service the visitor acted on, in the Services section or on a service page. Apps: new_app, existing_app, store_release, firebase, payments, arabic_offline, ui_ux, maintenance, code_review. Web: website, web, company_system, hosting, seo, speed. By kind of app: booking_app, healthcare_app, education_app. hard_parts was the combined payments, Arabic and offline offer before it was split. Shows which kind of work brings enquiries, so the offers can be reordered or rewritten by demand. |
 | Social profile | `social_label` | The social profile that was opened, such as LinkedIn. |
 | Element tag | `element_tag` | The HTML tag of the element that was clicked, such as img or p. |

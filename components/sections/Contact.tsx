@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-import { contact, sectionNumber, socials } from "@/content/site";
+import { contact, socials } from "@/content/site";
 import { getProfile } from "@/content/profile-i18n";
 import { trackAttrs } from "@/lib/analytics/attrs";
 import { cn } from "@/lib/cn";
@@ -34,7 +34,7 @@ export function Contact({ locale = "en" }: LocaleProps) {
           the channels card takes the second column beside the other two. */}
       <div className="grid gap-y-14 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-0">
         <div data-reveal className="lg:col-start-1 lg:row-start-1">
-          <Eyebrow index={sectionNumber("contact")}>{contactCopy.eyebrow}</Eyebrow>
+          <Eyebrow>{contactCopy.eyebrow}</Eyebrow>
           <h2 className="mt-4 text-display-xl">
             <span className="block">{contactCopy.headline[0]}</span>
             <span className="block">{contactCopy.headline[1]}</span>
