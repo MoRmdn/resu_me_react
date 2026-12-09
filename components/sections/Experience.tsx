@@ -11,7 +11,6 @@ import { getExperiences } from "@/content/profile-i18n";
 import { attentionAttrs, experienceParams, trackAttrs } from "@/lib/analytics/attrs";
 import { cn } from "@/lib/cn";
 import { useHydrated } from "@/lib/useHydrated";
-import { sectionNumber } from "@/content/site";
 
 /**
  * Collapsed panels stay in the DOM — that is what puts every achievement bullet
@@ -33,7 +32,6 @@ export function Experience({ locale = "en" }: LocaleProps) {
   return (
     <Section id="experience" tone="ink-800">
       <SectionHeader
-        index={sectionNumber("experience")}
         eyebrow={experienceCopy.eyebrow}
         headline={experienceCopy.headline}
         aside={<p className="max-w-[36ch] text-[0.875rem] text-bone-70">{experienceCopy.bandCaption}</p>}
@@ -96,7 +94,7 @@ export function Experience({ locale = "en" }: LocaleProps) {
                       <span
                         className={cn(
                           "timeline-bar absolute inset-y-0 rounded-pill transition-colors duration-fast ease-fast",
-                          isOpen ? "bg-copper" : "bg-bone group-hover:bg-bone-70",
+                          isOpen ? "bg-accent" : "bg-bone group-hover:bg-bone-70",
                         )}
                         style={{ left: `${bar.left * 100}%`, width: `${bar.width * 100}%` }}
                       />

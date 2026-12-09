@@ -71,20 +71,18 @@ export function WorkModels({
  * hairline marks where each step starts.
  */
 export function ProcessSteps({ locale }: { locale: Locale }) {
-  const { servicesCopy } = getCopy(locale);
+  const { servicesCopy, processCopy } = getCopy(locale);
   return (
-    <ol className="mt-5 grid gap-x-8 gap-y-8 border-line sm:grid-cols-2 lg:grid-cols-4 lg:border-t">
-      {servicesCopy.steps.map((step) => (
-        <li
-          key={step.title}
-          // One shared line across the row at four columns; below that, each
-          // step carries its own.
-          className="relative flex flex-col border-t border-line pt-6 before:absolute before:-top-px before:start-0 before:h-0.5 before:w-8 before:bg-bone before:content-[''] lg:border-t-0"
-        >
-          <p className="text-[1.0625rem] leading-snug font-semibold">{step.title}</p>
-          <p className="mt-2 max-w-[34ch] text-[0.9375rem] leading-relaxed text-bone-70">{step.body}</p>
-          <p className="mt-auto pt-4 text-caption">
-            <span className="text-bone-52">{servicesCopy.youGetLabel}: </span>
+    <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {servicesCopy.steps.map((step, i) => (
+        <li key={step.title} className="flex flex-col gap-2 border-t border-line-strong pt-5">
+          <span aria-hidden className="font-mono text-[0.75rem] leading-4 text-bone-52">
+            {processCopy.stepLabel(i + 1)}
+          </span>
+          <p className="text-h3">{step.title}</p>
+          <p className="max-w-[34ch] text-bone-70">{step.body}</p>
+          <p className="mt-auto pt-2 text-[0.875rem] leading-5">
+            <span className="block font-mono text-[0.75rem] leading-4 text-bone-52">{servicesCopy.youGetLabel}</span>
             <span className="text-bone">{step.deliverable}</span>
           </p>
         </li>

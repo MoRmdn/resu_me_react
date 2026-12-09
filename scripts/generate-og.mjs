@@ -8,11 +8,11 @@
 import { readFileSync } from "node:fs";
 import sharp from "sharp";
 
-const INK = "#0A0A0C";
-const INK_700 = "#16161B";
-const BONE = "#F2EEE7";
-const COPPER = "#F2762E";
-const LINE = "rgba(242,238,231,0.10)";
+const INK = "#0B0D17";
+const INK_700 = "#161A2D";
+const BONE = "#EEF0F7";
+const COPPER = "#F5B13D"; // the saffron accent (name kept for the script's own uses)
+const LINE = "rgba(238,240,247,0.10)";
 
 // The same totals the hero shows: reviewTotal and clientCountries.length.
 const reviewsSource = readFileSync("content/reviews.ts", "utf8");
@@ -22,9 +22,9 @@ const platforms = platformCounts.length;
 const countries = JSON.parse(readFileSync("content/clients.json", "utf8")).countries.length;
 if (!reviews || !platforms || !countries) throw new Error("Could not read the totals from content/");
 
-const LATIN = "Archivo, Helvetica, Arial, sans-serif";
+const LATIN = "Readex Pro, Helvetica, Arial, sans-serif";
 const MONO = "JetBrains Mono, Menlo, monospace";
-const ARABIC = "IBM Plex Sans Arabic, Geeza Pro, Arial, sans-serif";
+const ARABIC = "Readex Pro, Geeza Pro, Arial, sans-serif";
 
 const mark = (x, y, scale) => `
   <g transform="translate(${x},${y}) scale(${scale})" stroke-width="4.4"

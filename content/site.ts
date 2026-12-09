@@ -14,8 +14,8 @@ export const site = {
     "Mohamed Ramadan (MoRmdn) builds Arabic-first mobile apps, dashboards and internal systems for businesses: five years of cross-platform work in Flutter, from the first scope to the App Store and Google Play.",
   /** How the brand is spelled across the profiles, for `alternateName`. */
   alternateNames: ["MoRmdn", "mormdn", "محمد رمضان"],
-  designCodename: "Obsidian & Copper",
-  designVersion: "v2.1",
+  designCodename: "Gulf dusk",
+  designVersion: "v4.0",
 
   /**
    * When the page's content last actually changed. Feeds both the sitemap's
@@ -126,23 +126,21 @@ export const metrics = {
  * proof (work, then reviews), who does the work, and how to get in touch.
  *
  * This array is the one source of that order. `PortfolioPage` renders the
- * sections from it, the nav island, sheet and rail list it, and each section's
- * Ledger number comes from `sectionNumber`. To move a section, move its line.
+ * sections from it and the mobile menu lists them all; the header lists the
+ * ones flagged `header`. To move a section, move its line.
  */
 export const navSections = [
-  { id: "services", label: "Services" },
-  { id: "projects", label: "Projects" },
-  { id: "reviews", label: "Reviews" },
+  { id: "services", label: "Services", header: true },
+  { id: "projects", label: "Work", header: true },
+  { id: "reviews", label: "Reviews", header: true },
+  { id: "process", label: "How it works", header: true },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
+  { id: "faq", label: "Questions", header: true },
   { id: "contact", label: "Contact" },
 ] as const;
 
 export type SectionId = (typeof navSections)[number]["id"];
-
-/** A section's Ledger number, 1-based: its place in `navSections`. */
-export const sectionNumber = (id: SectionId) => navSections.findIndex((s) => s.id === id) + 1;
 
 export const education = [
   "B.Sc. Computer Science, major in Bioinformatics — Mansoura University, 2021 (final-year project graded A+)",

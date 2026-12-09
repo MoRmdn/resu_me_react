@@ -8,45 +8,76 @@ import { clientCountries } from "./clients";
 import { reviewPlatforms, reviews, reviewTotal } from "./reviews";
 import { contact, metrics, site } from "./site";
 
+/** The brief's needs are Services offer ids, so analytics can send them as `service_id`. */
+export type BriefNeedId = "new_app" | "existing_app" | "web" | "hard_parts";
+export type BriefPlatformId = "mobile" | "web" | "both";
+
 export const hero = {
   place: String(site.location),
   status: "Taking new projects",
   role: "Software engineer",
-  // Names the three things a business asks for, in the words of the Services
-  // offers. Plain websites are not claimed here until they are an offer.
-  // What is built comes first, because that is the word a visitor scans for.
-  headline: ["Mobile apps, dashboards and internal systems, built Arabic‑first"],
-  // The proof a client can check: the marketplace totals, not the employer count.
-  intro: `I'm ${site.name}. ${metrics.yearsExperience} years building mobile and web products for businesses, with ${reviewTotal} reviews and completed jobs from clients on ${reviewPlatforms.length} marketplaces.`,
-  // Ledger leads with the conversation, because WhatsApp is the stated
-  // first-choice channel; the work is the quieter second action. The label
-  // names the channel, and Hero.tsx prefills contactCopy.whatsappMessage.
+  /** Mansoura's time beside the status, filled in by the browser: "14:32 in Mansoura". */
+  localTime: "{time} in Mansoura",
+  // What a client came for, in their words: their idea, built and in the
+  // stores. The kinds of work are named in the intro and the brief.
+  headline: ["Your mobile app idea, built and published"],
+  // Counted proof lives in the strip under the brief, so the intro says what
+  // is built, for whom and how far.
+  intro: `I'm ${site.name}. I build mobile apps, dashboards and internal systems for businesses, in Arabic and English, from the first scope to the App Store and Google Play.`,
+  /** The phone's version: the brief's send button must stay on a 360x640 first screen. */
+  introShort: "Mobile apps, dashboards and internal systems for businesses, in Arabic and English",
+  // The label names the channel; the hero's own send button carries the brief.
   primaryCta: { label: "Message me on WhatsApp", href: "https://wa.me/201281100168" },
-  secondaryCta: { label: "See the work", href: "#projects" },
   resumeCta: { label: "Download CV", href: contact.resumeUrl },
   /**
-   * The ledger strip under the hero: what clients say and where they are.
-   * Every value is derived from reviews.ts and clients.json; Hero.tsx works out
-   * the first year and the country with the most clients. It carries no
-   * employer and no client total: clients.json counts a client once per site.
+   * The brief: two taps that write the visitor's first WhatsApp message.
+   * Need ids are the Services offer ids, so analytics can send them as
+   * `service_id`. The message opens with the site's line, so an enquiry from
+   * here can be told apart from a marketplace one. The text is the visitor's
+   * to edit and send, and never goes to analytics.
    */
-  ledger: {
-    reviews: "Reviews and jobs",
-    reviewsValue: `${reviewTotal} on ${reviewPlatforms.length} marketplaces`,
-    clients: "Clients in",
-    clientsValue: `${clientCountries.length} countries`,
-    topCountry: "Most clients in",
-    since: "Shipping since",
+  brief: {
+    title: "What do you need?",
+    hint: "Two taps, no form",
+    platformLabel: "Where should it run?",
+    messageLabel: "Your first message",
+    messageNote: "Ready to send, you can edit it in WhatsApp",
+    send: "Send it on WhatsApp",
+    proofLabel: "Done before",
+    greeting: "Hi Mohamed, I found you through your website.",
+    needs: [
+      { id: "new_app" as BriefNeedId, label: "A new app", sentence: "I'd like to build a new app." },
+      { id: "existing_app" as BriefNeedId, label: "Fix my app", sentence: "I have an existing app that needs work." },
+      { id: "web" as BriefNeedId, label: "Web dashboard", sentence: "I need a web app or dashboard." },
+      { id: "hard_parts" as BriefNeedId, label: "A hard feature", sentence: "I need help with payments, Arabic or offline support." },
+    ],
+    platforms: [
+      { id: "mobile" as BriefPlatformId, label: "Mobile", sentence: "It's for iPhone and Android." },
+      { id: "web" as BriefPlatformId, label: "Web", sentence: "It's for the web." },
+      { id: "both" as BriefPlatformId, label: "Both", sentence: "It's for iPhone, Android and the web." },
+    ],
+    /** A project that did that kind of work, shown beside the brief. */
+    proofs: <Record<BriefNeedId, { slug: string; line: string }>>{
+      new_app: { slug: "lpermis", line: "Built from the first architecture to the store release" },
+      existing_app: { slug: "saad", line: "Rebuilt on the back end it already had" },
+      web: { slug: "naas", line: "20+ user roles on one platform" },
+      hard_parts: { slug: "ayco", line: "Signed Arabic PDF reports, up to 500 devices a batch" },
+    },
   },
-  figureCaption: "Screens from three shipped apps",
-  /** The three promos in the hero figure, by project slug. */
-  promos: [
-    { slug: "lpermis", file: "lpermis-promo", width: 1200, height: 2601, alt: "Lpermis store promo, a booking screen under an Arabic headline" },
-    // AYCO is private: its home screen stands in for store art. Only the home,
-    // batch and settings screens are safe to show (no client data).
-    { slug: "ayco", file: "ayco-screen-1", width: 1200, height: 2600, alt: "AYCO home screen, headlined paperless maintenance reports" },
-    { slug: "mutabbib", file: "mutabbib-promo", width: 1200, height: 2601, alt: "Mutabbib store promo, a hospital directory under an Arabic headline" },
-  ],
+  /**
+   * The strip under the brief: what clients say and where they are. Every
+   * figure is derived from reviews.ts, clients.json and experience.ts; Hero.tsx
+   * works out the first year and the country with the most clients. It carries
+   * no employer and no client total: clients.json counts a client once per site.
+   */
+  stats: {
+    reviews: "reviews and completed jobs",
+    marketplaces: `marketplaces, from ${reviewPlatforms[0].label} to ${reviewPlatforms[reviewPlatforms.length - 1].label}`,
+    countries: "client countries, most in {country}",
+    since: "first app shipped",
+  },
+  /** The scene behind the first screen. Decorative: it carries no words. */
+  scene: { file: "night-desk", width: 1280, height: 720 },
 };
 
 /**
@@ -66,6 +97,8 @@ export const metaCopy = {
 
 export const about = {
   eyebrow: "About",
+  /** Over the compact list of tools in About (the Skills section's content). */
+  skillsLabel: "What I work with",
   headline: ["Computer science degree,", "mobile obsession"],
   lede: "I build cross-platform apps that behave like native ones — fast to open, smooth under the thumb, and honest about state.",
   body: [
@@ -97,9 +130,15 @@ export const experienceCopy = {
 };
 
 export const projectsCopy = {
-  eyebrow: "Projects",
-  headline: "Selected apps and products",
+  eyebrow: "Work",
+  headline: "Work that shipped",
+  /** Under the title: how much there is, and how to read it. */
+  intro: (count: number) =>
+    `${count} projects, for clients from Morocco to Saudi Arabia. Pick one to see what it does and what came of it.`,
   countLabel: (count: number) => `${count} selected projects`,
+  /** The heading over the explorer's list, for screen readers. */
+  listLabel: "Projects",
+  resultLabel: "Result",
   storyLabels: {
     problem: "The problem",
     responsibility: "My responsibility",
@@ -146,6 +185,9 @@ export const reviewsCopy = {
   blurb:
     "Reviews and jobs across freelance marketplaces. Original quotes are copied word for word, typos included. Translations are labelled and originals remain available.",
   scoreLabel: "5.0",
+  /** The chips over the cards: which marketplace's reviews to read. */
+  filterLabel: "Show reviews from",
+  allLabel: "All",
   note: `${reviews.length} of them, picked by me. The full lists are one click away on each platform.`,
   pauseLabel: "Pause",
   playLabel: "Play",
@@ -317,6 +359,57 @@ export const servicesCopy = {
  * are in case-studies.ts. No Ledger numbers on these pages: numbering belongs
  * to the homepage section eyebrows alone.
  */
+/** How it works: the four steps of `servicesCopy.steps`, as a section of their own. */
+export const processCopy = {
+  eyebrow: "How it works",
+  headline: "Four steps, and you know what you get at each",
+  stepLabel: (n: number) => `Step ${n}`,
+};
+
+/**
+ * Questions clients ask before a project starts, each answered from facts
+ * stated elsewhere on the site (the offers, the steps, the ways to work).
+ * Ids, not positions, bind the Arabic. The same list feeds the FAQPage
+ * structured data and llms.txt.
+ */
+export type FaqId = "start" | "stores" | "source" | "existing" | "pay" | "arabic";
+export const faqCopy = {
+  eyebrow: "Questions",
+  headline: "What clients ask before we start",
+  items: [
+    {
+      id: "start" as FaqId,
+      q: "How do we start?",
+      a: "Send me the idea, or the problem you have now, with whatever requirements you already know. I reply within a day with a plan and a realistic estimate.",
+    },
+    {
+      id: "stores" as FaqId,
+      q: "Will my app be on both the App Store and Google Play?",
+      a: "Yes. It is one Flutter codebase for Android and iOS, and I prepare the listings and publish to both stores.",
+    },
+    {
+      id: "source" as FaqId,
+      q: "Do I get the source code?",
+      a: "Yes. At release you get the published apps and the full source code.",
+    },
+    {
+      id: "existing" as FaqId,
+      q: "Can you work on an app someone else built?",
+      a: "Yes. I work with what is there rather than starting over: bug and crash fixes, Flutter and package upgrades, and new features on the existing back end.",
+    },
+    {
+      id: "pay" as FaqId,
+      q: "How do I pay?",
+      a: "Three ways: a fixed-scope project at an agreed price, delivered in milestones; a contract by the hour, with payment held in escrow on Upwork or Freelancer; or a seat on your team, full-time or part-time.",
+    },
+    {
+      id: "arabic" as FaqId,
+      q: "Do you build in Arabic?",
+      a: "Yes. Arabic is my first language. Apps ship in Arabic and English, with right-to-left layouts and Arabic PDFs.",
+    },
+  ],
+};
+
 export const caseStudyCopy = {
   eyebrow: "Case study",
   homeLabel: "Home",
@@ -438,7 +531,8 @@ export const privacyCopy = {
       items: [
         "Pages opened, the links and buttons clicked, and how far down the page you scroll.",
         "How long you stop on each project, section and role, and which projects you open.",
-        "Language choices and opening more reviews or their original text.",
+        "Language choices, opening more reviews or their original text, and which marketplace you filter the reviews by.",
+        "Which options you tap in the brief at the top of the page (what you need and where it should run). The message it writes is never sent to analytics.",
         "Page speed and script errors, so problems can be found and fixed.",
         "General facts Google Analytics reports: approximate location by city, device type, browser, language and the site that sent you.",
       ],

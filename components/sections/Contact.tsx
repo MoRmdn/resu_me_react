@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-import { contact, sectionNumber, socials } from "@/content/site";
+import { contact, socials } from "@/content/site";
 import { getProfile } from "@/content/profile-i18n";
 import { trackAttrs } from "@/lib/analytics/attrs";
 import { cn } from "@/lib/cn";
@@ -20,7 +20,7 @@ import { stagger } from "@/lib/motion";
  *
  * The ink band: Contact and the footer keep the dark palette in both themes
  * (the `band` class), the ledger's closing page. WhatsApp, as the first
- * channel, holds this viewport's single copper fill.
+ * channel, holds this viewport's single accent fill.
  */
 export function Contact({ locale = "en" }: LocaleProps) {
   const { contactCopy } = getCopy(locale);
@@ -34,7 +34,7 @@ export function Contact({ locale = "en" }: LocaleProps) {
           the channels card takes the second column beside the other two. */}
       <div className="grid gap-y-14 lg:grid-cols-[5fr_7fr] lg:grid-rows-[auto_1fr] lg:gap-x-20 lg:gap-y-0">
         <div data-reveal className="lg:col-start-1 lg:row-start-1">
-          <Eyebrow index={sectionNumber("contact")}>{contactCopy.eyebrow}</Eyebrow>
+          <Eyebrow>{contactCopy.eyebrow}</Eyebrow>
           <h2 className="mt-4 text-display-xl">
             <span className="block">{contactCopy.headline[0]}</span>
             <span className="block">{contactCopy.headline[1]}</span>
@@ -115,7 +115,7 @@ function ChannelCard({ channel, locale = "en" }: { channel: Channel } & LocalePr
     <div
       className={cn(
         "group relative flex h-full flex-col gap-2 p-5 transition-colors duration-fast ease-fast",
-        isPrimary ? "bg-copper text-on-copper" : "hover:bg-ink-600",
+        isPrimary ? "bg-accent text-on-accent" : "hover:bg-ink-600",
       )}
     >
       <div className="flex items-center justify-between gap-2">
@@ -131,14 +131,14 @@ function ChannelCard({ channel, locale = "en" }: { channel: Channel } & LocalePr
             channel_placement: "contact_grid",
           })}
         >
-          <span className={isPrimary ? "text-on-copper" : "text-bone-52"}>{channel.label}</span>
+          <span className={isPrimary ? "text-on-accent" : "text-bone-52"}>{channel.label}</span>
           {isExternal && <span className="sr-only">{copy.external}</span>}
         </a>
         <span
           aria-hidden
           className={cn(
             "shrink-0 text-[0.75rem] transition-transform duration-fast ease-fast group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5",
-            isPrimary ? "text-on-copper/70" : "text-bone-28",
+            isPrimary ? "text-on-accent/70" : "text-bone-28",
           )}
         >
           {isExternal ? "↗" : "→"}
@@ -148,7 +148,7 @@ function ChannelCard({ channel, locale = "en" }: { channel: Channel } & LocalePr
       <p
         className={cn(
           "font-mono text-[0.8125rem] break-all",
-          isPrimary ? "text-on-copper" : "text-bone",
+          isPrimary ? "text-on-accent" : "text-bone",
         )}
       >
         <bdi dir="ltr">{channel.handle}</bdi>
@@ -156,7 +156,7 @@ function ChannelCard({ channel, locale = "en" }: { channel: Channel } & LocalePr
 
       {/* The note follows the handle in every cell; only the copy button is
           pushed to the foot, so notes stay on a common baseline across the row. */}
-      <p className={cn("text-[0.75rem]", isPrimary ? "text-on-copper/70" : "text-bone-52")}>
+      <p className={cn("text-[0.75rem]", isPrimary ? "text-on-accent/70" : "text-bone-52")}>
         {channel.note}
       </p>
 

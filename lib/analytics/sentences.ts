@@ -9,13 +9,14 @@ import type { EventName } from "./catalog";
  * once filled in: GA cuts a parameter value there.
  */
 export const SENTENCES: Record<EventName, string> = {
+  brief_option_select: "Picked {link_text} in the hero brief",
   language_switch: "Switched the portfolio to {target_locale}",
+  review_filter: "Filtered the reviews to {platform_id}",
   reviews_expand: "{toggle_action} the additional reviews",
   review_original_toggle: "{toggle_action} the original review wording",
   nav_link_click: "Clicked {link_text} in the {nav_location}",
   nav_menu_toggle: "Section menu: {menu_action} via {toggle_method}",
   theme_toggle: "Switched the theme to {theme_choice}",
-  cta_click: "Clicked the {link_text} button",
   deep_link_landing: "Arrived directly on #{landing_hash}",
 
   section_view: "Stopped on the {section_id} section",
@@ -48,7 +49,7 @@ export const SENTENCES: Record<EventName, string> = {
   contact_channel_click: "Reached out via {channel_label} from the {channel_placement}",
   service_proof_click: "Went to {link_text} from the {service_id} offer",
   service_page_click: "Opened the {service_id} service page from the {nav_location}",
-  faq_toggle: "{toggle_action} a {service_id} question: {link_text}",
+  faq_toggle: "{toggle_action} the question: {link_text}",
   contact_email_copy: "Copied the email address",
   resume_download: "Downloaded the CV ({file_name})",
   social_profile_click: "Opened the {social_label} profile",

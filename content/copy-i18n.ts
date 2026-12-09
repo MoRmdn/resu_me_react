@@ -1,4 +1,5 @@
 import * as en from "./copy";
+import type { BriefNeedId, BriefPlatformId, FaqId } from "./copy";
 import type { Locale } from "./locale";
 import { reviewTotal, reviewPlatforms } from "./reviews";
 import { clientCountries } from "./clients";
@@ -87,6 +88,34 @@ export const ui = {
   },
 };
 
+/** The questions in Arabic, keyed by id: reordering the English cannot mislabel one. */
+const faqAr: Record<FaqId, { q: string; a: string }> = {
+  start: {
+    q: "كيف نبدأ؟",
+    a: "أرسل لي الفكرة، أو المشكلة التي تواجهها الآن، مع ما تعرفه من متطلبات. أرد خلال يوم بخطة وتقدير واقعي.",
+  },
+  stores: {
+    q: "هل سيكون تطبيقي على App Store وGoogle Play معًا؟",
+    a: "نعم. كود Flutter واحد لأندرويد وiOS، وأجهّز صفحات المتجر وأنشر التطبيق على المتجرين.",
+  },
+  source: {
+    q: "هل أستلم الكود المصدري؟",
+    a: "نعم. عند الإطلاق تستلم التطبيقات المنشورة والكود المصدري كاملًا.",
+  },
+  existing: {
+    q: "هل تعمل على تطبيق بناه شخص آخر؟",
+    a: "نعم. أعمل على ما هو موجود بدل البدء من الصفر: إصلاح الأخطاء والأعطال، وتحديث Flutter والحزم، وإضافة ميزات جديدة على الخادم الحالي.",
+  },
+  pay: {
+    q: "كيف أدفع؟",
+    a: "بثلاث طرق: مشروع محدد النطاق بسعر متفق عليه يُسلَّم على مراحل، أو عقد بالساعة والدفع محفوظ في ضمان Upwork أو Freelancer، أو مقعد في فريقك بدوام كامل أو جزئي.",
+  },
+  arabic: {
+    q: "هل تبني التطبيقات بالعربية؟",
+    a: "نعم. العربية لغتي الأم. تخرج التطبيقات بالعربية والإنجليزية، مع واجهات من اليمين إلى اليسار وملفات PDF عربية.",
+  },
+};
+
 const ar: typeof en = {
   ...en,
   metaCopy: {
@@ -102,29 +131,50 @@ const ar: typeof en = {
     place: "المنصورة، مصر",
     status: "متاح لمشاريع جديدة",
     role: "مهندس برمجيات",
-    headline: ["أبني تطبيقات جوال ولوحات تحكم وأنظمة داخلية تضع العربية أولًا"],
-    intro: `أنا محمد رمضان. خمس سنوات في بناء منتجات الهاتف والويب للشركات، و${reviewTotal} تقييمًا وعملًا منجزًا من العملاء عبر ${reviewPlatforms.length} منصات.`,
+    localTime: "{time} في المنصورة",
+    headline: ["فكرة تطبيقك، أبنيه وأنشره على المتاجر"],
+    intro: "أنا محمد رمضان. أبني تطبيقات الجوال ولوحات التحكم والأنظمة الداخلية للشركات، بالعربية والإنجليزية، من تحديد نطاق العمل حتى النشر على App Store وGoogle Play.",
+    introShort: "تطبيقات جوال ولوحات تحكم وأنظمة داخلية للشركات، بالعربية والإنجليزية",
     primaryCta: { ...en.hero.primaryCta, label: "راسلني على واتساب" },
-    secondaryCta: { ...en.hero.secondaryCta, label: "استعرض الأعمال" },
     resumeCta: { ...en.hero.resumeCta, label: "تنزيل السيرة الذاتية (بالإنجليزية)" },
-    ledger: {
-      reviews: "تقييمات وأعمال",
-      reviewsValue: `${reviewTotal} عبر ${reviewPlatforms.length} منصات`,
-      clients: "العملاء في",
-      clientsValue: `${clientCountries.length} دولة`,
-      topCountry: "أكثر العملاء من",
-      since: "أُطلق التطبيقات منذ",
+    brief: {
+      title: "ماذا تحتاج؟",
+      hint: "نقرتان، بلا نموذج",
+      platformLabel: "أين سيعمل؟",
+      messageLabel: "رسالتك الأولى",
+      messageNote: "جاهزة للإرسال، ويمكنك تعديلها في واتساب",
+      send: "أرسلها على واتساب",
+      proofLabel: "أنجزت مثله",
+      greeting: "مرحبًا محمد، وصلت إليك عبر موقعك.",
+      needs: [
+        { id: "new_app" as BriefNeedId, label: "تطبيق جديد", sentence: "أريد بناء تطبيق جديد." },
+        { id: "existing_app" as BriefNeedId, label: "إصلاح تطبيقي", sentence: "لدي تطبيق قائم يحتاج إلى إصلاح أو تطوير." },
+        { id: "web" as BriefNeedId, label: "لوحة تحكم ويب", sentence: "أحتاج إلى تطبيق ويب أو لوحة تحكم." },
+        { id: "hard_parts" as BriefNeedId, label: "ميزة صعبة", sentence: "أحتاج مساعدة في الدفع أو العربية أو العمل دون اتصال." },
+      ],
+      platforms: [
+        { id: "mobile" as BriefPlatformId, label: "الجوال", sentence: "التطبيق للآيفون والأندرويد." },
+        { id: "web" as BriefPlatformId, label: "الويب", sentence: "المشروع على الويب." },
+        { id: "both" as BriefPlatformId, label: "كلاهما", sentence: "للآيفون والأندرويد والويب." },
+      ],
+      proofs: {
+        new_app: { slug: "lpermis", line: "من أول تصميم معماري حتى النشر على المتاجر" },
+        existing_app: { slug: "saad", line: "أعدت بناءه على الخادم الذي كان لديه" },
+        web: { slug: "naas", line: "أكثر من 20 دورًا للمستخدمين على منصة واحدة" },
+        hard_parts: { slug: "ayco", line: "تقارير PDF عربية موقعة، حتى 500 جهاز في الدفعة" },
+      },
     },
-    figureCaption: "شاشات من ثلاثة تطبيقات منشورة",
-    promos: [
-      { ...en.hero.promos[0], alt: "صورة متجر Lpermis: شاشة الحجز تحت عنوان عربي" },
-      { ...en.hero.promos[1], alt: "الشاشة الرئيسية لتطبيق AYCO بعنوان تقارير صيانة بلا ورق" },
-      { ...en.hero.promos[2], alt: "صورة متجر مطبب: دليل المستشفيات تحت عنوان عربي" },
-    ],
+    stats: {
+      reviews: "تقييمًا وعملًا منجزًا",
+      marketplaces: "منصات، من Upwork إلى خمسات",
+      countries: "دولة للعملاء، أكثرهم في {country}",
+      since: "أول تطبيق منشور",
+    },
   },
   about: {
     ...en.about,
     eyebrow: "نبذة عني",
+    skillsLabel: "ما أعمل به",
     headline: ["درست علوم الحاسب،", "ووجدت شغفي في بناء التطبيقات"],
     lede: "أبني تطبيقات متعددة المنصات تمنح المستخدم تجربة طبيعية: تشغيل سريع، وتفاعل سلس، وحالة واضحة في كل خطوة.",
     body: [
@@ -157,9 +207,12 @@ const ar: typeof en = {
   },
   projectsCopy: {
     ...en.projectsCopy,
-    eyebrow: "المشاريع",
-    headline: "تطبيقات ومنتجات مختارة",
+    eyebrow: "الأعمال",
+    headline: "أعمال وصلت إلى الناس",
+    intro: (n) => `${n} مشروعًا لعملاء من المغرب حتى السعودية. اختر مشروعًا لترى ما يفعله وما حققه.`,
     countLabel: (n) => `${n} مشروعًا مختارًا`,
+    listLabel: "المشاريع",
+    resultLabel: "النتيجة",
     privateLabel: "مشروع خاص لعميل · دون رابط عام",
     websiteLabel: "زيارة الموقع",
     sourceLabel: "الكود المصدري",
@@ -197,6 +250,8 @@ const ar: typeof en = {
   },
   reviewsCopy: {
     ...en.reviewsCopy,
+    filterLabel: "اعرض تقييمات",
+    allLabel: "الكل",
     eyebrow: "التقييمات",
     headline: `${reviewTotal} تقييمًا وعملًا`,
     blurb:
@@ -327,6 +382,16 @@ const ar: typeof en = {
       },
     ],
   },
+  processCopy: {
+    eyebrow: "طريقة العمل",
+    headline: "أربع خطوات، وتعرف ما تستلمه في كل منها",
+    stepLabel: (n: number) => `الخطوة ${n}`,
+  },
+  faqCopy: {
+    eyebrow: "الأسئلة",
+    headline: "ما يسأله العملاء قبل أن نبدأ",
+    items: en.faqCopy.items.map((item) => ({ ...item, ...faqAr[item.id] })),
+  },
   caseStudyCopy: {
     eyebrow: "دراسة حالة",
     homeLabel: "الرئيسية",
@@ -430,7 +495,8 @@ const ar: typeof en = {
         items: [
           "الصفحات المفتوحة، والروابط والأزرار التي تضغط عليها، ومدى التمرير في الصفحة.",
           "مدة التوقف عند كل مشروع وقسم ووظيفة، والتفاصيل التي تفتحها.",
-          "اختيار لغة الموقع وفتح المزيد من التقييمات أو نصوصها الأصلية.",
+          "اختيار لغة الموقع، وفتح المزيد من التقييمات أو نصوصها الأصلية، والمنصة التي تختار عرض تقييماتها.",
+          "الخيارات التي تنقر عليها في نموذج الطلب أعلى الصفحة (ما تحتاجه وأين سيعمل). الرسالة التي يكتبها لا تُرسل أبدًا إلى أدوات التحليل.",
           "سرعة الصفحة وأخطاء البرمجيات للمساعدة في إصلاح المشكلات.",
           "معلومات عامة يقدمها Google Analytics: الموقع التقريبي على مستوى المدينة، ونوع الجهاز والمتصفح واللغة والموقع الذي أحالك.",
         ],

@@ -70,15 +70,18 @@ w();
 w("## Hero");
 w();
 w(`- Location: **${copy.hero.place}**`);
-w("- Headline (the CTA carries the copper accent):");
+w("- Headline (the brief's send button carries the saffron accent):");
 copy.hero.headline.forEach((l, i) => w(`  ${i + 1}. ${l}`));
 w(`- Intro: ${copy.hero.intro}`);
-w(
-  `- CTAs: **${copy.hero.primaryCta.label}** (primary) · ${copy.hero.secondaryCta.label} (secondary)`,
-);
-w("- Ledger strip:");
-w(`  - ${copy.hero.ledger.reviews}: ${copy.hero.ledger.reviewsValue} · ${copy.hero.ledger.clients}: ${copy.hero.ledger.clientsValue} · ${copy.hero.ledger.topCountry} · ${copy.hero.ledger.since}`);
-w(`- Figure: ${copy.hero.figureCaption} (${copy.hero.promos.map((p) => p.slug).join(", ")})`);
+w(`- Intro on phones: ${copy.hero.introShort}`);
+w(`- Brief: **${copy.hero.brief.title}** (${copy.hero.brief.hint})`);
+w(`  - Needs: ${copy.hero.brief.needs.map((n) => n.label).join(" · ")}`);
+w(`  - ${copy.hero.brief.platformLabel} ${copy.hero.brief.platforms.map((p) => p.label).join(" · ")}`);
+w(`  - Message: "${copy.hero.brief.greeting} …" · button **${copy.hero.brief.send}**`);
+w(`  - ${copy.hero.brief.proofLabel}: ${Object.values(copy.hero.brief.proofs).map((p) => `${p.slug} (${p.line})`).join(" · ")}`);
+w("- Numbers strip:");
+w(`  - <reviews> ${copy.hero.stats.reviews} · <marketplaces> ${copy.hero.stats.marketplaces} · <countries> ${copy.hero.stats.countries} · <first year> ${copy.hero.stats.since}`);
+w(`- Scene: ${copy.hero.scene.file} (decorative, behind the first screen)`);
 w();
 w("---");
 w();

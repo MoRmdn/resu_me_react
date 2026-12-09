@@ -12,8 +12,10 @@ The reason for the port: Flutter Web paints text into a `<canvas>`, so the page
 was invisible to search engines, screen readers and Cmd+F. **Anything that puts
 content back out of reach of a crawler defeats the point of this repo.**
 
-Design direction: **Ledger** (light) and **Obsidian** (dark), one copper accent
-in both. The default theme mode is **auto**: it follows the system setting. `design/` is the authority for anything
+Design direction: **Gulf dusk** (December 2026): indigo-tinted paper in light
+mode, deep indigo in dark mode and on the `.band` (hero, header, Contact,
+footer), one saffron accent. Readex Pro for text in both languages, JetBrains
+Mono for figures and labels. The default theme mode is **auto**: it follows the system setting. `design/` is the authority for anything
 visual — read `design/DESIGN-SYSTEM.md` before touching UI.
 
 ---
@@ -78,8 +80,9 @@ CI is `.github/workflows/firebase-deploy.yml`: PRs get a 7-day preview channel,
 ## Architecture
 
 Server components by default. `"use client"` only where something genuinely
-needs the browser: `Nav`, `Experience`, `FeaturedPanel`, `ProjectGallery`, `Contact`,
-`Footer`, the consent and language controls, `ClientMapExplorer` and `CaseStudyFilm`. No state library and no client router: links between pages are plain anchors (`lib/paths.ts`).
+needs the browser: `Nav`, `BriefBuilder`, `LocalTime`, `ProjectExplorer`,
+`ReviewFilter`, `Experience`, `Contact`, `Footer`, the consent and language
+controls, `ClientMapExplorer` and `CaseStudyFilm`. No state library and no client router: links between pages are plain anchors (`lib/paths.ts`).
 
 ```
 app/
@@ -158,6 +161,10 @@ change that adds or changes something a visitor can interact with.
   events send a hash.
 - Never call `gtag` or `dataLayer` directly outside `lib/analytics/gtag.ts`, and
   never add another analytics tool or tag.
+- **The catalog is at GA's limit of 50 event-scoped custom dimensions.**
+  `npm run analytics:docs -- --check` fails on a 51st. A new event reuses
+  existing params (`link_text` is built in and free; a new value in a closed
+  `values` list adds nothing); a new param means retiring one first.
 - If what is collected changes, update `privacyCopy` in `content/copy.ts`.
 - New parameters must be registered in GA, or they do not appear in reports. If
   you cannot register them, say so in your final report and name them.
@@ -168,24 +175,32 @@ change that adds or changes something a visitor can interact with.
 
 - **No raw hex in components.** Every colour is a token in `app/globals.css`.
   Need a new shade? Add it there first.
-- **One copper accent per viewport.** If two things are copper, one is wrong.
+- **One saffron accent per viewport.** If two things are accent, one is wrong.
+  On the first screen it is the brief's send button. Project colours
+  (`--color-project-*`) and marketplace colours (`--color-brand-*`) are
+  identity, not accent, and only ever mark their own project or platform.
 - **Elevation is hairlines and offsets, not blur.** Use the `elevation-*`
   utilities.
 - **Token names are roles, and every token has a light and a dark value.**
   `ink-*` are the ground planes (paper in light, ink in dark) and `bone*` is
   the foreground. Light values live in `@theme`, dark ones under
   `:root[data-theme="dark"]` and the `prefers-color-scheme` fallback in
-  `app/globals.css`. A new token needs both. `.band` (Contact, footer) applies
-  the dark values in both themes.
+  `app/globals.css`. A new token needs both. `.band` (header, hero, Contact,
+  footer) applies the dark values in both themes. The accent tokens are
+  `accent`, `accent-bright`, `accent-dim`, `accent-wash` and `on-accent`.
 - **`--color-bone-52` is the contrast floor for text** in both themes: ink at
-  0.66 on paper, bone at 0.52 on ink, each the lowest alpha that clears 4.5:1
-  on every ground of its theme. `bone-38` and below are decoration only —
+  0.62 on paper, bone at 0.52 on indigo, each the lowest alpha that clears
+  4.5:1 on every ground of its theme. `bone-38` and below are decoration only —
   dividers, watermarks. Never put a word a reader needs in one of them, and
-  mark them `aria-hidden` when they render as text. Copper on a fill takes
-  `text-on-copper`, never `text-ink-900`.
-- **Ledger numbering (`01–07`) is the page's one signature.** It marks the
-  section eyebrows (`<Eyebrow index>`), the section rail and the menu sheet.
-  Do not number anything else.
+  mark them `aria-hidden` when they render as text. The accent on a fill takes
+  `text-on-accent`, never `text-ink-900`.
+- **Nothing is section-numbered.** The Ledger numbering (`01–07`) went with the
+  Gulf dusk redesign: section eyebrows are quiet mono labels (`<Eyebrow>`).
+  The only numbers are counted facts and "Step 1–4" in How it works.
+- **Tailwind only emits theme variables that a utility uses.** A colour read
+  only through `var()` built in a template string (the project colours) lives
+  in a plain `:root` block in `globals.css`, not in `@theme`, or it never
+  reaches the page.
 - **Every animation needs a `prefers-reduced-motion` fallback**, and it must
   degrade to the finished state, never a half-played one.
 - Fonts are `next/font/local` files committed in `app/fonts/`. Do not add a
@@ -212,12 +227,15 @@ visually, but CSS cannot undo that attribute, so no-JS links would remain
 unfocusable and outside the accessibility tree. Do not swap this for
 conditional rendering — it would strip the content from the page source.
 
-**The gallery's `row-gap` must stay 0.** Each detail plane is a grid item of its
-own, and `grid-flow-dense` lets the tiles backfill the row it would have broken.
-A closed plane is a zero-height row, so any row gap would show as a stack of
-empty gaps. The space between rows is `pb-4` on the tile's slot. The first tile
-spans two columns, which only fills the grid at seven tiles: move the span if the
-count changes.
+**The work explorer keeps every panel in the HTML.** `ProjectExplorer` lists all
+twelve projects beside one panel in that app's colour. Every panel is rendered;
+`.explorer-panel` hides the unchosen ones only under `@media (scripting:
+enabled)`, so crawlers and no-JS visitors get all twelve, open. Never switch it
+to conditional rendering. A `#slug` address (a "Seen in" link, a shared URL)
+chooses that project and scrolls to it. The long story, the client review and
+the application id sit in each panel's native "Project details" disclosure. A
+new project needs a `--color-project-<slug>` in the `:root` block (white text
+must reach 4.5:1, or add the slug to `LIGHT_PANELS` for ink text).
 
 **Keep the review export wall paint-contained.** Its animated max-content track
 can widen the document unless the rows clip and use `contain: paint`. The site
@@ -252,44 +270,36 @@ whole page again as plain text at their own URLs. `firebase.json` sends them
 disallowed URL is never fetched, so the directive would never be read.
 
 **Nothing in a hero is hidden at first paint.** `.rise-lcp` (headline, intro,
-both buttons) and `.enter` (status line, the phone, ledger strip) are both
-transform-only: an 8px rise, opaque from the first frame, with `.enter` adding
-a 40ms stagger. So the headline is eligible for LCP as soon as it paints, a way
-to get in touch is on screen before any animation runs, and the entrance is
-over 640ms after first paint. Do not give either class an opacity keyframe or a
-longer delay: `.enter` used to fade in over 1.4s, which kept the status line
-and the promos off the first paint and was the page's last visual change. Only
-the first screen in the hero's phone loads eagerly; the other two are lazy,
-because they only show once the story scrolls (and never in the fallback).
+the brief) and `.enter` (status line, numbers strip) are both transform-only:
+an 8px rise, opaque from the first frame, with `.enter` adding a 40ms stagger.
+So the headline is eligible for LCP as soon as it paints, the brief's send
+button is on screen before any animation runs, and the entrance is over 640ms
+after first paint. Do not give either class an opacity keyframe or a longer
+delay: `.enter` used to fade in over 1.4s and was the page's last visual
+change.
 
-**The hero is a scroll story, and it is CSS only.** `Hero.tsx` is a server
-component; `.hero-story` in `globals.css` does the rest. Its base rules are the
-finished page (intro, one phone beside the three projects, ledger strip), which
-is what crawlers, print, reduced motion and browsers without scroll-driven
-animations (Firefox today) get. Only inside
-`@supports (animation-timeline: view())` and `prefers-reduced-motion:
-no-preference` does the track become `400svh` with a sticky stage. Traps:
+**The hero is one screen on the indigo band, with a tool in it.** `Hero.tsx` is a
+server component: status with Mansoura's live time (`LocalTime`, empty in the
+served HTML), the headline, the intro, the brief (`BriefBuilder`) and the
+numbers strip. It has no scroll effect; the scroll story was removed in
+December 2026 and Mohamed does not want one back. Traps:
 
-- Every effect reads one view timeline, `--hero-story`, on the track's
-  `contain` range, so keyframe ranges are shares of three screens of scrolling
-  (0–18% lift, then one project per third). Change the track height and every
-  range shifts with it.
-- `view-timeline-inset: 0px` is required. The default inset is the page's
-  `scroll-padding-top` (96px, for anchors under the nav), which started the
-  story before any scrolling and left the intro 30% faded at the top.
-- The phone's resting place is never measured: the lift translates by
-  `-100% + gap + phone`, its own height less the phone, so the phone lands one
-  gap under the top padding whatever the intro's height. Keep the phone's
-  height exact (`--phone-h`) or it lands off.
-- The ledger sits outside the track (on a phone it follows the story in flow),
-  so the section carries `timeline-scope: --hero-story` for its desktop fade.
-- The chapters are `hero.promos`, in that order, with each project's
-  `category`, `country`, `description` and `achievement` from `content/`. An
-  achievement that opens on a figure ("25% increase…") sets the figure large;
-  any other is set as written. Arabic results use weight 500: Plex Arabic has
-  no 600.
-- No load animation may outlast the 640ms above: a 1.2s rise for the phone was
-  tried in design and dropped for that reason.
+- The brief writes the visitor's first WhatsApp message from two taps: a need
+  (`hero.brief.needs`, ids that are Services offer ids, sent as `service_id`)
+  and a platform. The message opens with the site's line (`brief.greeting`).
+  Its server render is the default choice with a working link.
+- The send button must stay on a 360x640 first screen in both languages
+  (December 2026: 566px in English, 518px in Arabic). Below `sm` the intro is
+  `introShort`, the platform question and the "Done before" proof step aside,
+  and the button comes before the message preview. Measure after changing the
+  headline, intro or brief.
+- The scene behind the text (`night-desk`, a phone glowing on a desk) is
+  decorative, `aria-hidden`, hidden below `md`, and mirrored in Arabic. It is
+  tinted saffron at author time by `scripts/make-hero-scene.mjs` from the
+  greyscale master in `assets/hero-scene/` and screen-blended over the band.
+  The files are 4–9 KB, under Chrome's low-content threshold for LCP. Do not
+  add a CSS filter or blend a second colour at runtime.
+- No load animation may outlast the 640ms above.
 
 **The pages below the homepage are a closed set.** `assertClosedSet` in
 `lib/closed-set.ts` runs from `app/sitemap.ts` on every build and fails it when
@@ -335,14 +345,16 @@ case-study heroes put their WhatsApp button and the review total under
 `.rise-lcp`, not `.enter`, for the same reason as the homepage hero.
 
 **The homepage is ordered for a client, and the order has one source.**
-`navSections` in `content/site.ts` is the order: Services, Projects, Reviews,
-then About, Experience and Skills (who does the work), then Contact.
-`PortfolioPage` maps over it, the nav island, sheet and rail list it, and every
-section takes its Ledger number from `sectionNumber(id)`. To move a section,
-move its line there and re-check that the `ink-900` / `ink-800` grounds still
-alternate. Never hard-code an `index`. Do not put a CV band (About, Experience,
-Skills, credentials) above the reviews, and do not bring back the framework
-strip under the hero: neither answers what a client came to ask.
+`navSections` in `content/site.ts` is the order: Services, Work, Reviews, How
+it works, then About and Experience (who does the work), Questions, then
+Contact. `PortfolioPage` maps over it, the mobile menu lists it all, and the
+header lists the entries flagged `header`. To move a section, move its line
+there and re-check that the `ink-900` / `ink-800` grounds still alternate. Do
+not put a CV band (About, Experience, credentials) above the reviews, and do
+not bring back the framework strip under the hero: neither answers what a
+client came to ask. The Skills section was dropped in December 2026; its
+groups are a compact list inside About, and every skill is still in the
+structured data and `llms.txt`.
 
 **Arabic labels are keyed by id, never by array position.** `getProfile("ar")`
 looks section labels and channel notes up in `Record`s typed on the English
@@ -357,29 +369,28 @@ before reordering it.
 site once said 10% in four places. A number must match the CV everywhere it
 appears, About and the service pages included.
 
-**The hero speaks to a client, not a recruiter.** The headline names what is
-built, the intro and the ledger strip carry marketplace proof (reviews and
-jobs, client countries, the country with the most clients, first year), all
-derived from `content/reviews.ts`, `content/clients.json` and
+**The hero speaks to a client, not a recruiter.** The headline is the client's
+idea, built and published; the numbers strip carries marketplace proof
+(reviews and jobs, marketplaces, client countries with the top one, first
+year), all derived from `content/reviews.ts`, `content/clients.json` and
 `content/experience.ts`. Employers, the current role and the client total stay
 out of it: `clients.json` counts a client once per site, so a total would
-double-count. The primary button must still be on the first screen of a
-360x640 phone in both languages; measure it after changing the headline or
-intro.
+double-count.
 
 **Every WhatsApp and email link is prefilled.** No link opens an empty chat: a
 message that arrives with the site's first line is the only way to tell a site
 enquiry from a marketplace one. Offers, service pages and case studies carry
-their own `message`; everything else (hero, nav island, Contact grid, ways of
-working) uses `contactCopy.whatsappMessage` and `contactCopy.emailSubject`
+their own `message`, and the hero brief writes one from the visitor's choices;
+everything else (header, Contact grid, ways of working) uses `contactCopy.whatsappMessage` and `contactCopy.emailSubject`
 through `channelHref` in `lib/paths.ts`. `content/site.ts` keeps the bare
 URLs, because the structured data lists them as `sameAs`. The text is the
 visitor's to edit and send, and never goes to analytics.
 
-**The nav island's button is a WhatsApp link, and the language switch shows at
-every width.** Someone who reads Arabic first and lands on `/` must not have to
-open a menu to find `/ar/`. On a narrow phone the section label truncates
-before anything else gives way, and the `n/7` counter shows from `sm`.
+**The header's language switch shows at every width.** Someone who reads Arabic
+first and lands on `/` must not have to open a menu to find `/ar/`. Below `sm`
+the header's WhatsApp button steps aside (the brief's send button is on the
+same screen); below `lg` the section links and the theme toggle move into the
+menu sheet.
 
 **The theme is set before first paint.** `themeScript` in `lib/theme.ts` runs
 inline, first in `<body>` (`components/DocumentShell.tsx`). It reads
@@ -390,10 +401,10 @@ follows an OS theme change live. The nav toggle cycles auto → light → dark;
 choosing auto removes the key. Do not move the theme into React state that
 renders on the server: the HTML would ship one theme and flash to the other.
 
-**The Archivo file is instanced, not the Google original.** It carries only
-`wght 400–600` and `wdth 100–118` (Ledger's display width). A heavier weight or
-another width means regenerating it with fontTools `varLib.instancer` from the
-Google Fonts variable file; nothing outside that range renders.
+**Readex Pro ships as two unmodified Google Fonts subsets** (`app/fonts/`, see
+`SOURCES.md`): Latin, preloaded, and Arabic, behind it with a written-out
+unicode-range so Latin pages never fetch it. Both are variable, `wght
+160–700`. It has no width axis: nothing is set wide any more.
 
 **Scroll reveals hide nothing until JavaScript says so.** `[data-reveal]`
 elements are only hidden under `html.reveal-on`, which
@@ -406,9 +417,9 @@ shows the line colour. Reveal the grid. Staggers use `stagger(i)` from
 the hidden state and every element below the fold fades out, unseen, the
 moment `reveal-on` lands: more than forty transitions at once during load.
 
-**The nav island writes its progress ring outside React.** The ring is a CSS
-variable set in a rAF scroll callback. Its links stay in the served HTML and,
-without scripting, stand open (`.island-links` under `@media (scripting: none)`).
+**The header writes its scrolled state outside React.** Its hairline appears once
+the page scrolls: a `data-scrolled` attribute set in a rAF scroll callback, so
+scrolling never re-renders React.
 
 **Scroll-spy observer entries are changes, not a snapshot.** Keep a set of all
 intersecting sections across callbacks and choose from it after both entries
@@ -496,8 +507,7 @@ again in the outcomes grid, so a figure is worded once (AYCO's is `>75%`, the
 client team's estimate, never a bare `75%`). `heroScreen` puts one of the
 project's screens beside the summary, and the credits (`facts`) then run full
 width under the hero. `flow` gives the screen strip a heading and one label per
-screen; the labels are not numbered, because Ledger numbers belong to the
-homepage. The WhatsApp button must stay on the first screen of a 360x640 phone
+screen; the labels are not numbered. The WhatsApp button must stay on the first screen of a 360x640 phone
 in both languages: measure it after changing the headline, summary or result.
 
 **The land is an image on purpose, used as a CSS mask.** `public/images/world-land.svg` is 50 KB of
@@ -509,7 +519,9 @@ it in `bone-10`, so the file's own fill colour never shows and the land
 follows the theme.
 
 **The map renders its finished geometry on the server.** Only filter and hover
-state change in `ClientMapExplorer`.
+state change in `ClientMapExplorer`. It sits at the end of About ("where my
+clients are"), and its intro animation runs once on `data-revealed`, wherever
+the map is placed.
 
 **`.review-card` is deliberately not Tailwind.** Everything between the
 `review-cards:start` and `:end` markers in `globals.css` is lifted into the
@@ -526,18 +538,23 @@ deployment replace them within a day, but long enough that a returning visitor
 does not pay a revalidation request per image. Hosting purges its own
 CDN on every deploy, so only browser caches can lag.
 
-**Reviews use a static grid.** Six selected reviews appear first; the rest stay in
-server-rendered HTML inside a native disclosure. Translations are labelled and
+**Reviews use a static grid, filtered by CSS.** Six selected reviews appear first;
+the rest stay in server-rendered HTML inside a native disclosure. The
+marketplace chips (`ReviewFilter`) set one `data-review-filter` attribute and
+CSS hides the other platforms' cards, so every review stays in the HTML; while
+a filter is on, both lists flow as one grid. Each card carries its
+marketplace's mark large and faint in the corner (`.review-card__watermark`). Translations are labelled and
 originals remain accessible. A quote appears once on the homepage: a review that
 is about one project on the page is named by that project's `reviewId`
 (`content/projects.ts`), shown inside its details under "Client review", and left
 out of the Reviews list. Only Lpermis has one. `assertClosedSet` fails the build
 if such a review does not exist, belongs to a project that is not featured, or
-is also one of the six opening reviews. There is no separate testimonial block.
+is also one of the six opening reviews. The explorer hands it to that project's
+panel. There is no separate testimonial block.
 The export still deduplicates by review ID. Do not reintroduce cloned review tracks.
 
-**A control's label says what it does.** The toggle on a project card reads
-"Project details" and opens the story in place. The link on a Services offer
+**A control's label says what it does.** The disclosure under a project panel
+reads "Project details" and opens the story in place. The link on a Services offer
 reads "Full service page" and leaves the homepage. Both used to say "Details".
 "Show the other N reviews" carries the count. Do not give two controls that
 behave differently the same label.
@@ -545,21 +562,14 @@ behave differently the same label.
 **Projects and Reviews each end with a WhatsApp link** (`SectionContact`,
 placements `projects` and `reviews`). Without them the page had no contact
 link in its flow between Services and Contact. They are bordered, never
-copper. In Contact, the channels card comes before the availability line and
+accent. In Contact, the channels card comes before the availability line and
 the social links in the page source, so a phone, a keyboard and a screen
 reader all reach WhatsApp first.
 
-**Opened project panels have a scroll margin and a way out at the foot.** The
-gallery plane has a Close control at its top and its foot. The nav island's
-`n/7` counter stays hidden below `sm`: at 360px it truncates "Experience".
-
-**A project card says each fact once.** A private card names "Private client"
-in one line, not two. A card with store buttons has no "Store links provided"
-line above them. A card with a ledger (AYCO) shows the ledger on its face and
-the outcome sentence once, inside the details. When a story's result repeats
-the outcome word for word, `ProjectDetail` prints only the one on the face.
-The wide gallery tile shows its description and outcome at every width,
-because its detail plane leaves both out.
+**A project panel says each fact once.** Its face carries the description, the
+result and the stack, so `ProjectDetail` is told (`descriptionOnFace`,
+`outcomeOnFace`, `techOnFace`) and leaves them out of the details. A panel with
+store links has no availability line; one without names its status once.
 
 **Locale is explicit.** English is `/`, Arabic is `/ar/`, with matching privacy
 pages. Root layouts render `lang` and `dir` before JavaScript. Copy lives under

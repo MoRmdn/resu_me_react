@@ -30,8 +30,8 @@ function layoutOf(review: Review) {
  * rather than utilities, so it can be copied into another project along with
  * that block. `npm run export:reviews` does exactly that.
  *
- * The hover (lift, brand hairline, stars filling in sequence) is CSS only: the
- * card is a server component, and thirty of them never need a re-render.
+ * The marketplace's mark is set twice: small at the top as the source, and
+ * large and faint in the corner (`.review-card__watermark`, aria-hidden).
  */
 export function ReviewCard({ review, locale = "en" }: { review: Review; locale?: Locale }) {
   const copy = reviewUi[locale];
@@ -51,6 +51,9 @@ export function ReviewCard({ review, locale = "en" }: { review: Review; locale?:
       data-platform={review.platform}
       data-layout={layoutOf(review)}
     >
+      <span aria-hidden className="review-card__watermark">
+        <PlatformMark platform={review.platform} label={platform.label} />
+      </span>
       <header className="review-card__top">
         <PlatformMark
           platform={review.platform}

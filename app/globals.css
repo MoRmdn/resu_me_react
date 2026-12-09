@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Obsidian & Copper — design tokens.
+   Gulf dusk — design tokens.
 
    design/DESIGN-SYSTEM.md is the authority. House rule carried over from the
    Flutter app: NO RAW HEX IN COMPONENTS. Need a new shade? Add it here first.
@@ -12,50 +12,53 @@
 
 @theme {
   /* -- Grounds and foreground ---------------------------------------------
-     Ledger. The names are roles, not colours: `ink-*` are the ground planes
-     (page, alternate band, card, raised) and `bone*` is the foreground ramp.
-     These are the light values; the dark values are below the @theme block
-     and switch on <html data-theme="dark"> (or the system setting without JS). */
-  --color-ink-900: #f5f5f2; /* page: ruled paper */
-  --color-ink-800: #e8e9e4; /* alternate band */
+     Gulf dusk. The names are roles, not colours: `ink-*` are the ground
+     planes (page, alternate band, card, raised) and `bone*` is the foreground
+     ramp. These are the light values: quiet, indigo-tinted paper. The dark
+     values (deep indigo) are below the @theme block and switch on
+     <html data-theme="dark">, the system setting without JS, and `.band`. */
+  --color-ink-900: #f6f7fa; /* page */
+  --color-ink-800: #eceef4; /* alternate band */
   --color-ink-700: #ffffff; /* sheet / card */
-  --color-ink-600: #eeeee9; /* raised surface, input fill */
+  --color-ink-600: #e3e6ee; /* raised surface, input fill */
 
-  --color-bone: #16181c;
-  --color-bone-70: rgb(22 24 28 / 0.78);
-  --color-bone-62: rgb(22 24 28 / 0.72);
+  --color-bone: #11162a;
+  --color-bone-70: rgb(17 22 42 / 0.78);
+  --color-bone-62: rgb(17 22 42 / 0.72);
   /* The contrast floor: the lowest alpha that clears 4.5:1 on every ground of
-     the active theme (0.66 on paper, 0.52 on ink). Any text a reader needs
-     sits at this step or above. */
-  --color-bone-52: rgb(22 24 28 / 0.66);
+     the active theme (0.62 on paper, 0.52 on indigo). Any text a reader
+     needs sits at this step or above. */
+  --color-bone-52: rgb(17 22 42 / 0.62);
   /* Below the contrast floor: decoration only — dividers, watermarks, the
      card index. Never put a word a reader needs in one of these. */
-  --color-bone-38: rgb(22 24 28 / 0.4);
-  --color-bone-28: rgb(22 24 28 / 0.28);
-  --color-bone-18: rgb(22 24 28 / 0.18);
-  --color-bone-10: rgb(22 24 28 / 0.1);
-  --color-bone-06: rgb(22 24 28 / 0.05);
-  --color-line: rgb(22 24 28 / 0.1);
-  --color-line-strong: rgb(22 24 28 / 0.18);
+  --color-bone-38: rgb(17 22 42 / 0.4);
+  --color-bone-28: rgb(17 22 42 / 0.28);
+  --color-bone-18: rgb(17 22 42 / 0.18);
+  --color-bone-10: rgb(17 22 42 / 0.1);
+  --color-bone-06: rgb(17 22 42 / 0.05);
+  --color-line: rgb(17 22 42 / 0.1);
+  --color-line-strong: rgb(17 22 42 / 0.22);
 
-  /* -- Copper: the one accent. Darker on paper so it holds 4.5:1 as text. -- */
-  --color-copper: #a3460f;
-  --color-copper-bright: #8c3c0c; /* hover */
-  --color-copper-dim: #7a340a; /* pressed */
-  --color-copper-wash: rgb(163 70 15 / 0.1);
-  --color-on-copper: #ffffff; /* text on a copper fill */
+  /* -- Accent: saffron, the one accent. On paper it darkens to a brown that
+     holds 4.5:1 as text (5.2:1 on the alternate band); on indigo it is the
+     bright saffron of the hero's send button. ----------------------------- */
+  --color-accent: #8f5600;
+  --color-accent-bright: #7a4900; /* hover */
+  --color-accent-dim: #663d00; /* pressed */
+  --color-accent-wash: rgb(143 86 0 / 0.1);
+  --color-on-accent: #ffffff; /* text on an accent fill */
 
   /* -- Status ------------------------------------------------------------ */
-  --color-jade: #0b655a; /* available, success, live */
+  --color-jade: #116a36; /* available, success, live */
   --color-rose: #b42318; /* error */
   --color-amber: #9a5b00; /* warning */
 
-  /* Shadow tint for the few things that float (the nav island, tooltips). */
-  --color-shadow: rgb(22 24 28 / 0.14);
+  /* Shadow tint for the few things that float (the header, tooltips). */
+  --color-shadow: rgb(17 22 42 / 0.12);
 
-  /* The phone frame around the hero's app screens. Dark in both themes, one
-     step above the ground in Obsidian so the frame still reads. */
-  --color-device: #16181c;
+  /* The phone frame around app screens. Dark in both themes, one step above
+     the ground on indigo so the frame still reads. */
+  --color-device: #11162a;
 
   /* -- Marketplaces: identity, like the logo, so exempt from the accent tiers.
      Only ever on a platform's own mark and the card that quotes it. -------- */
@@ -67,33 +70,33 @@
 
   /* -- Type -------------------------------------------------------------- */
   --font-sans:
-    var(--font-archivo), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+    var(--font-readex), var(--font-readex-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --text-display-xl: clamp(2.5rem, 6vw, 5.5rem); /* 40 → 88, the contact title */
-  --text-display-xl--line-height: 0.98;
-  --text-display-xl--letter-spacing: -0.045em;
+  --text-display-xl: clamp(2rem, 3.4vw, 2.75rem); /* 32 → 44, the contact title */
+  --text-display-xl--line-height: 1.08;
+  --text-display-xl--letter-spacing: -0.02em;
   --text-display-xl--font-weight: 500;
 
-  --text-display-l: clamp(2rem, 4vw, 3.375rem); /* 32 → 54, the section title */
-  --text-display-l--line-height: 1.02;
-  --text-display-l--letter-spacing: -0.035em;
+  --text-display-l: clamp(1.75rem, 2.4vw, 2rem); /* 28 → 32, the section title */
+  --text-display-l--line-height: 1.15;
+  --text-display-l--letter-spacing: -0.01em;
   --text-display-l--font-weight: 500;
 
   --text-h1: clamp(1.875rem, 3.4vw, 2.75rem); /* 30 → 44 */
-  --text-h1--line-height: 1.05;
-  --text-h1--letter-spacing: -0.03em;
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
   --text-h1--font-weight: 500;
 
   --text-h2: clamp(1.5rem, 2.4vw, 1.875rem); /* 24 → 30 */
   --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -0.015em;
-  --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 500;
 
   --text-h3: clamp(1.1875rem, 1.7vw, 1.3125rem); /* 19 → 21 */
   --text-h3--line-height: 1.25;
-  --text-h3--letter-spacing: -0.01em;
-  --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: 0;
+  --text-h3--font-weight: 500;
 
   --text-body-l: clamp(1.0625rem, 1.3vw, 1.125rem); /* 17 → 18 */
   --text-body-l--line-height: 1.6;
@@ -110,8 +113,8 @@
 
   --text-metric: clamp(2.25rem, 4vw, 2.875rem); /* 36 → 46 */
   --text-metric--line-height: 1;
-  --text-metric--letter-spacing: -0.03em;
-  --text-metric--font-weight: 600;
+  --text-metric--letter-spacing: -0.02em;
+  --text-metric--font-weight: 500;
 
   /* -- Shape ------------------------------------------------------------- */
   --radius-sm: 6px; /* tags, inputs */
@@ -139,7 +142,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Obsidian: the dark theme, and the ink band (Contact, Footer) in both themes.
+   Indigo: the dark theme, and the band (hero, Contact, Footer) in both themes.
    The pre-paint script in DocumentShell sets data-theme before first paint;
    without JavaScript the system setting decides.
 --------------------------------------------------------------------------- */
@@ -148,66 +151,87 @@
 }
 :root[data-theme="dark"],
 .band {
-  --color-ink-900: #100e0d;
-  --color-ink-800: #171412;
-  --color-ink-700: #201c19;
-  --color-ink-600: #292420;
-  --color-bone: #f2eee7;
-  --color-bone-70: rgb(242 238 231 / 0.7);
-  --color-bone-62: rgb(242 238 231 / 0.62);
-  --color-bone-52: rgb(242 238 231 / 0.52);
-  --color-bone-38: rgb(242 238 231 / 0.38);
-  --color-bone-28: rgb(242 238 231 / 0.28);
-  --color-bone-18: rgb(242 238 231 / 0.18);
-  --color-bone-10: rgb(242 238 231 / 0.1);
-  --color-bone-06: rgb(242 238 231 / 0.06);
-  --color-line: rgb(242 238 231 / 0.1);
-  --color-line-strong: rgb(242 238 231 / 0.2);
-  --color-copper: #f2762e;
-  --color-copper-bright: #ff8a45;
-  --color-copper-dim: #c86023;
-  --color-copper-wash: rgb(242 118 46 / 0.12);
-  --color-on-copper: #100e0d;
-  --color-jade: #3fd8c0;
+  --color-ink-900: #0b0d17;
+  --color-ink-800: #121526;
+  --color-ink-700: #161a2d;
+  --color-ink-600: #1b1f33;
+  --color-bone: #eef0f7;
+  --color-bone-70: rgb(238 240 247 / 0.72);
+  --color-bone-62: rgb(238 240 247 / 0.64);
+  --color-bone-52: rgb(238 240 247 / 0.52);
+  --color-bone-38: rgb(238 240 247 / 0.38);
+  --color-bone-28: rgb(238 240 247 / 0.28);
+  --color-bone-18: rgb(238 240 247 / 0.18);
+  --color-bone-10: rgb(238 240 247 / 0.1);
+  --color-bone-06: rgb(238 240 247 / 0.06);
+  --color-line: rgb(238 240 247 / 0.1);
+  --color-line-strong: rgb(238 240 247 / 0.22);
+  --color-accent: #f5b13d;
+  --color-accent-bright: #ffc25c;
+  --color-accent-dim: #d99a2b;
+  --color-accent-wash: rgb(245 177 61 / 0.12);
+  --color-on-accent: #2a1a00;
+  --color-jade: #4cc38a;
   --color-rose: #ff6b6b;
-  --color-amber: #f59e0b;
-  --color-shadow: rgb(0 0 0 / 0.55);
-  --color-device: #312b26;
+  --color-amber: #f5b13d;
+  --color-shadow: rgb(0 0 0 / 0.5);
+  --color-device: #262b45;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --color-ink-900: #100e0d;
-    --color-ink-800: #171412;
-    --color-ink-700: #201c19;
-    --color-ink-600: #292420;
-    --color-bone: #f2eee7;
-    --color-bone-70: rgb(242 238 231 / 0.7);
-    --color-bone-62: rgb(242 238 231 / 0.62);
-    --color-bone-52: rgb(242 238 231 / 0.52);
-    --color-bone-38: rgb(242 238 231 / 0.38);
-    --color-bone-28: rgb(242 238 231 / 0.28);
-    --color-bone-18: rgb(242 238 231 / 0.18);
-    --color-bone-10: rgb(242 238 231 / 0.1);
-    --color-bone-06: rgb(242 238 231 / 0.06);
-    --color-line: rgb(242 238 231 / 0.1);
-    --color-line-strong: rgb(242 238 231 / 0.2);
-    --color-copper: #f2762e;
-    --color-copper-bright: #ff8a45;
-    --color-copper-dim: #c86023;
-    --color-copper-wash: rgb(242 118 46 / 0.12);
-    --color-on-copper: #100e0d;
-    --color-jade: #3fd8c0;
+    --color-ink-900: #0b0d17;
+    --color-ink-800: #121526;
+    --color-ink-700: #161a2d;
+    --color-ink-600: #1b1f33;
+    --color-bone: #eef0f7;
+    --color-bone-70: rgb(238 240 247 / 0.72);
+    --color-bone-62: rgb(238 240 247 / 0.64);
+    --color-bone-52: rgb(238 240 247 / 0.52);
+    --color-bone-38: rgb(238 240 247 / 0.38);
+    --color-bone-28: rgb(238 240 247 / 0.28);
+    --color-bone-18: rgb(238 240 247 / 0.18);
+    --color-bone-10: rgb(238 240 247 / 0.1);
+    --color-bone-06: rgb(238 240 247 / 0.06);
+    --color-line: rgb(238 240 247 / 0.1);
+    --color-line-strong: rgb(238 240 247 / 0.22);
+    --color-accent: #f5b13d;
+    --color-accent-bright: #ffc25c;
+    --color-accent-dim: #d99a2b;
+    --color-accent-wash: rgb(245 177 61 / 0.12);
+    --color-on-accent: #2a1a00;
+    --color-jade: #4cc38a;
     --color-rose: #ff6b6b;
-    --color-amber: #f59e0b;
-    --color-shadow: rgb(0 0 0 / 0.55);
-    --color-device: #312b26;
+    --color-amber: #f5b13d;
+    --color-shadow: rgb(0 0 0 / 0.5);
+    --color-device: #262b45;
     color-scheme: dark;
+  }
 }
-}
-/* The band stays ink in dark mode too; one step up so it still reads apart. */
+/* The band stays indigo in dark mode too; one step up so it still reads apart. */
 :root[data-theme="dark"] .band {
-  --color-ink-900: #171412;
+  --color-ink-900: #0f1222;
+}
+
+/* Projects: each app's own colour taken from its store art. Like the
+   marketplace colours, identity rather than accent, and only ever the ground
+   of that project's panel in the work explorer. Dark ones carry white text
+   (4.5:1 or better); Saber Yamen and O'Permis are light and carry ink.
+   Plain custom properties, not @theme: Tailwind only emits theme variables a
+   utility uses, and these are read through var() alone. */
+:root {
+  --color-project-ayco: #22383a;
+  --color-project-saad: #4527a3;
+  --color-project-lpermis: #0b5be0;
+  --color-project-saber-yamen: #eef1f7;
+  --color-project-mutabbib: #1b747c;
+  --color-project-naas: #cf2b30;
+  --color-project-lpermis-pro: #b53a1d;
+  --color-project-arcit-ai: #a4502d;
+  --color-project-dental-dinar: #1f333b;
+  --color-project-freedoc: #2a10a8;
+  --color-project-opermis: #edeffa;
+  --color-project-js-quest: #4237d8;
 }
 
 @theme static {
@@ -243,19 +267,15 @@
   background-color: var(--color-line);
 }
 
+/** The section label: mono, small and quiet (components/ui/Eyebrow.tsx). */
 @utility eyebrow {
-  font-size: var(--text-eyebrow);
-  line-height: var(--text-eyebrow--line-height);
-  font-weight: var(--text-eyebrow--font-weight);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
 }
 
 /** Metadata numerals are always mono with tabular figures so they cannot jitter. */
-/** Ledger's display voice: Archivo widened to 118. Latin only — Arabic has no
-    width axis and resets tracking in the html[lang="ar"] rules at the end. */
-@utility wide {
-  font-variation-settings: "wdth" 118;
-}
-
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -270,8 +290,8 @@
 
   html {
     scroll-behavior: smooth;
-    /* Clear the fixed header when jumping to an anchor. */
-    scroll-padding-top: 96px;
+    /* Clear the sticky 64px header when jumping to an anchor. */
+    scroll-padding-top: 80px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -286,13 +306,13 @@
   }
 
   ::selection {
-    background-color: var(--color-copper);
-    color: var(--color-on-copper);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   /* The focus ring DESIGN-SYSTEM.md specced but the Flutter app never built. */
   :focus-visible {
-    outline: 2px solid var(--color-copper);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -301,13 +321,6 @@
     display: none !important;
   }
 
-  /* Wide is the display voice: page and section titles only. Card and
-     project names (h3) stay at the normal width, where they read as names
-     rather than as squashed headlines. */
-  h1,
-  h2 {
-    font-variation-settings: "wdth" 118;
-  }
   h1,
   h2,
   h3 {
@@ -385,6 +398,22 @@
 
 .review-card[data-layout="wide"] {
   width: min(84vw, 520px);
+}
+
+/* The marketplace's mark, large and faint in the corner behind the words. */
+.review-card__watermark {
+  position: absolute;
+  inset-inline-end: -16px;
+  bottom: -16px;
+  color: var(--review-brand);
+  opacity: 0.16;
+  pointer-events: none;
+}
+.review-card__watermark svg {
+  display: block;
+  width: auto;
+  max-width: 220px;
+  height: 96px;
 }
 
 .review-card__top {
@@ -533,6 +562,30 @@
 }
 /* review-cards:end */
 
+/* Review filter (components/sections/ReviewFilter.tsx): one marketplace at a
+   time. "More reviews" opens by itself while a filter is on. */
+[data-review-filter]:not([data-review-filter="all"]) .reviews-more > summary {
+  display: none;
+}
+/* While filtered, the opening cards and the rest flow as one grid. */
+[data-review-filter]:not([data-review-filter="all"]) .review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+[data-review-filter]:not([data-review-filter="all"]) .review-grid .review-list,
+[data-review-filter]:not([data-review-filter="all"]) .reviews-more,
+[data-review-filter]:not([data-review-filter="all"]) .reviews-more::details-content {
+  display: contents;
+}
+[data-review-filter="upwork"] .review-slot:not([data-platform="upwork"]),
+[data-review-filter="fiverr"] .review-slot:not([data-platform="fiverr"]),
+[data-review-filter="freelancer"] .review-slot:not([data-platform="freelancer"]),
+[data-review-filter="mostaql"] .review-slot:not([data-platform="mostaql"]),
+[data-review-filter="khamsat"] .review-slot:not([data-platform="khamsat"]) {
+  display: none;
+}
+
 /* Client map. The finished geometry renders before JavaScript. */
 [data-map-filter="all"] .map-country {
   --w: var(--w-all, 0);
@@ -559,9 +612,9 @@
 }
 
 .map-country {
-  fill: var(--color-copper);
+  fill: var(--color-accent);
   fill-opacity: var(--w, 0);
-  stroke: var(--color-copper);
+  stroke: var(--color-accent);
   stroke-opacity: 0.32;
   stroke-width: 0.5;
   vector-effect: non-scaling-stroke;
@@ -572,7 +625,7 @@
 
 .map-arc {
   fill: none;
-  stroke: var(--color-copper);
+  stroke: var(--color-accent);
   stroke-opacity: 0.38;
   stroke-width: 1;
   stroke-linecap: round;
@@ -728,7 +781,7 @@
 .map-row__bar {
   display: block;
   height: 2px;
-  background-color: var(--color-copper);
+  background-color: var(--color-accent);
   opacity: 0.38;
   transform: scaleX(var(--bar, 1));
   transform-origin: left;
@@ -853,46 +906,36 @@
   }
 }
 
-/* The gallery keeps zero row gap because each closed detail plane is a
-   zero-height grid item. Its tile slot supplies the vertical space. */
-.gallery-tile {
-  transition: border-color 180ms var(--ease-fast), background-color 180ms var(--ease-fast);
-}
-
-.gallery-tile:hover {
-  border-color: var(--color-line-strong);
-}
-
-/* Decoration only: the toggle is the button stretched over the card. Once
-   rotated, the icon gets its own stacking context and would sit above that
-   stretched button and swallow the tap, so it never takes pointer events. */
-.gallery-tile__plus {
-  pointer-events: none;
-}
-
-.gallery-tile[data-open="true"] .gallery-tile__plus,
-.feature-panel[data-open="true"] .gallery-tile__plus {
-  transform: rotate(45deg);
-}
-
-/* The nav island's section links slide open from the toggle. Without
-   scripting they stand open, because nothing could open them. */
-.island-links {
-  max-width: 0;
-  opacity: 0;
-  transition:
-    max-width 420ms var(--ease-base),
-    opacity 240ms var(--ease-fast);
-}
-.island-links[data-open="true"] {
-  max-width: 760px;
-  opacity: 1;
-}
-@media (scripting: none) {
-  .island-links {
-    max-width: none;
-    opacity: 1;
+/* ---------------------------------------------------------------------------
+   Work explorer (components/sections/ProjectExplorer.tsx). Every project's
+   panel is in the served HTML. With scripting, only the chosen one shows;
+   without it, they all stand open one under another, so nothing is out of
+   reach. The panel takes its project's colour; `data-ink` says whether its
+   text is light or dark.
+--------------------------------------------------------------------------- */
+@media (scripting: enabled) {
+  .explorer-panel:not([data-active="true"]) {
+    display: none;
   }
+}
+.explorer-face {
+  --panel-fg: #ffffff;
+  --panel-fg2: rgb(255 255 255 / 0.86);
+  --panel-soft: rgb(255 255 255 / 0.12);
+  --panel-line: rgb(255 255 255 / 0.36);
+  background-color: var(--panel-bg);
+  color: var(--panel-fg);
+}
+.explorer-face[data-ink="dark"] {
+  --panel-fg: #14192b;
+  --panel-fg2: rgb(20 25 43 / 0.76);
+  --panel-soft: rgb(20 25 43 / 0.06);
+  --panel-line: rgb(20 25 43 / 0.28);
+  /* A light panel sits on a light band: a hairline keeps its edge. */
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.explorer-face :focus-visible {
+  outline-color: var(--panel-fg);
 }
 
 .perimeter {
@@ -901,21 +944,20 @@
 }
 
 .hero-headline {
-  font-size: clamp(2.625rem, 6vw, 5.5rem); /* 42 → 88 */
+  font-size: clamp(2rem, 4.4vw, 3.75rem); /* 32 → 60 */
   font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  font-variation-settings: "wdth" 118;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 /* Arabic is a complete document direction, not a transform of the artwork. */
-html[lang="ar"] { --font-sans: var(--font-plex-arabic), var(--font-archivo), sans-serif; }
+html[lang="ar"] { --font-sans: var(--font-readex-arabic), var(--font-readex), sans-serif; }
 html[lang="ar"] body { font-family: var(--font-sans); }
-html[lang="ar"] .font-mono { font-family: var(--font-plex-arabic), var(--font-jetbrains-mono), monospace; letter-spacing: 0; }
+html[lang="ar"] .font-mono { font-family: var(--font-readex-arabic), var(--font-jetbrains-mono), monospace; letter-spacing: 0; }
 html[lang="ar"] :is(h1, h2, h3, h4) { line-height: 1.4; letter-spacing: 0; font-weight: 500; }
 html[lang="ar"] .hero-headline {
-  font-size: clamp(2.5rem, 5vw, 5rem);
-  line-height: 1.17;
+  font-size: clamp(1.875rem, 4vw, 3.25rem);
+  line-height: 1.3;
 }
 html[lang="ar"] .review-card__quote { line-height: 1.85; }
 html[dir="rtl"] .map-row__bar { transform-origin: right; }
@@ -923,282 +965,49 @@ html[dir="rtl"] .review-card__repeat { margin-left: 0; margin-inline-start: 8px;
 bdi, code { unicode-bidi: isolate; }
 
 /* ---------------------------------------------------------------------------
-   Hero scroll story (components/sections/Hero.tsx).
-
-   The base rules below are the finished page: the intro, one phone beside the
-   three projects, then the ledger strip. That is what crawlers, print, reduced
-   motion and browsers without scroll-driven animations get.
-
-   Where `animation-timeline: view()` is supported, the track becomes four
-   screens tall and its stage pins for three of them. Every effect reads one
-   named view timeline, `--hero-story`, over the track's `contain` range, so a
-   keyframe percentage is a share of those three screens:
-      0–18%   the intro lifts away and the phone rises to the middle
-     17–43%   first project      45–71%  second      73–100%  third
-   The phone's resting place needs no measuring: the lift moves by its own
-   height less the phone and the gap (`-100% + gap + phone`), which leaves the
-   phone one gap under the top padding whatever the intro's height.
+   Hero scene (components/sections/Hero.tsx). One decorative photograph, tinted
+   saffron at author time (scripts/make-hero-scene.mjs) and screen-blended over
+   the indigo ground, so its black drops out and only the glow remains. Two
+   fades keep the headline and the brief on calm, flat ground. It mirrors in
+   Arabic, where the text sits on the other side. Phones get none: there the
+   headline spans the width.
 --------------------------------------------------------------------------- */
-.hero-story__shot:not(:first-child) {
-  display: none;
+.hero-scene {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 480px;
+  overflow: hidden;
+  pointer-events: none;
 }
-.hero-story__shot > picture {
-  display: block;
+.hero-scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  mix-blend-mode: screen;
+  opacity: 0.9;
 }
-.hero-story__dots {
-  display: none;
+.hero-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--color-ink-900) 0%, var(--color-ink-900) 28%, transparent 60%),
+    linear-gradient(to top, var(--color-ink-900) 0%, transparent 45%);
 }
-.hero-story__figure {
-  font-size: clamp(2.75rem, 5vw, 4rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  margin-bottom: 0.35rem;
+[dir="rtl"] .hero-scene img {
+  transform: scaleX(-1);
 }
-
-@supports (animation-timeline: view()) {
-  @media screen and (prefers-reduced-motion: no-preference) {
-    .hero-story {
-      --story-top: 112px;
-      --story-gap: 24px;
-      --story-pad: 20px;
-      --phone-h: min(440px, 42svh);
-      --phone-w: calc((var(--phone-h) - 16px) * 0.4614 + 16px);
-      --story-dx: 0px;
-      --story-dy: 24px;
-      timeline-scope: --hero-story;
-    }
-
-    .hero-story__track {
-      height: 400svh;
-      view-timeline: --hero-story block;
-      /* The default inset is the page's scroll-padding (96px, for anchors
-         under the nav), which would start the story before any scrolling. */
-      view-timeline-inset: 0px;
-    }
-    .hero-story__stage {
-      position: sticky;
-      top: 0;
-      display: block;
-      height: 100svh;
-      overflow: clip;
-      padding-top: var(--story-top);
-      padding-bottom: 0;
-    }
-    .hero-story .hero-headline {
-      max-width: 15em;
-      font-size: clamp(2.25rem, 4.6vw, 4rem);
-    }
-    html[lang="ar"] .hero-story .hero-headline {
-      font-size: clamp(2rem, 4vw, 3.5rem);
-    }
-
-    /* The intro and the phone lift as one; the intro fades on the way. */
-    .hero-story__lift {
-      display: block;
-      animation: hero-story-lift linear both;
-      animation-timeline: --hero-story;
-      animation-range: contain 0% contain 18%;
-    }
-    .hero-story__intro {
-      animation: hero-story-out linear both;
-      animation-timeline: --hero-story;
-      animation-range: contain 0% contain 11%;
-    }
-
-    .hero-story__phone {
-      width: var(--phone-w);
-      height: var(--phone-h);
-      margin: var(--story-gap) auto 0;
-    }
-    .hero-story__device {
-      box-sizing: border-box;
-      height: 100%;
-      border-radius: calc(var(--phone-w) * 0.14);
-    }
-    .hero-story__screen {
-      aspect-ratio: auto;
-      height: 100%;
-      border-radius: calc(var(--phone-w) * 0.14 - 8px);
-    }
-    .hero-story__shot:not(:first-child) {
-      display: block;
-      animation: hero-story-in linear both;
-      animation-timeline: --hero-story;
-    }
-    .hero-story__shot:nth-child(2) { animation-range: contain 40% contain 46%; }
-    .hero-story__shot:nth-child(3) { animation-range: contain 68% contain 74%; }
-
-    /* Each project's line and result take turns beside (or under) the phone. */
-    .hero-story__chapters {
-      margin: 0;
-      border: 0;
-    }
-    .hero-story__chapter {
-      position: absolute;
-      inset-inline: var(--story-pad);
-      top: calc(var(--story-top) + var(--story-gap) + var(--phone-h) + 20px);
-      display: block;
-      padding: 0;
-      border: 0;
-    }
-    .hero-story__lede,
-    .hero-story__result {
-      --from-x: var(--story-dx);
-      animation: hero-story-chapter linear both;
-      animation-timeline: --hero-story;
-    }
-    .hero-story__result {
-      --from-x: calc(var(--story-dx) * -1);
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--color-line-strong);
-    }
-    .hero-story__chapter:nth-child(1) > * { animation-range: contain 17% contain 43%; }
-    .hero-story__chapter:nth-child(2) > * { animation-range: contain 45% contain 71%; }
-    .hero-story__chapter:nth-child(3) > * {
-      animation-name: hero-story-chapter-last;
-      animation-range: contain 73% contain 100%;
-    }
-
-    /* Which project is showing. Copper is free here: the hero's WhatsApp
-       button has already lifted out of view. */
-    .hero-story__dots {
-      position: absolute;
-      inset-inline: 0;
-      bottom: 20px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      animation: hero-story-in linear both;
-      animation-timeline: --hero-story;
-      animation-range: contain 14% contain 20%;
-    }
-    .hero-story__dots > span {
-      width: 32px;
-      height: 3px;
-      border-radius: var(--radius-pill);
-      background-color: var(--color-line-strong);
-      animation: hero-story-dot linear both;
-      animation-timeline: --hero-story;
-    }
-    .hero-story__dots > span:nth-child(1) { animation-range: contain 17% contain 43%; }
-    .hero-story__dots > span:nth-child(2) { animation-range: contain 45% contain 71%; }
-    .hero-story__dots > span:nth-child(3) {
-      animation-name: hero-story-dot-last;
-      animation-range: contain 73% contain 100%;
-    }
-
-    /* A short phone shows the project's name and result, not its line. */
-    @media (max-width: 1039px) and (max-height: 760px) {
-      .hero-story__line { display: none; }
-    }
-
-    @media (min-width: 900px) {
-      .hero-story {
-        --story-top: 128px;
-        --story-pad: 32px;
-      }
-    }
-
-    @media (min-width: 1040px) {
-      .hero-story {
-        --story-top: 120px;
-        --story-gap: 40px;
-        --phone-h: min(640px, calc(100svh - var(--story-top) - var(--story-gap) - 72px));
-        --story-dx: -40px;
-        --story-dy: 0px;
-      }
-      [dir="rtl"] .hero-story {
-        --story-dx: 40px;
-      }
-
-      .hero-story__chapter {
-        top: calc(var(--story-top) + var(--story-gap) + var(--phone-h) * 0.18);
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) var(--phone-w) minmax(0, 1fr);
-        column-gap: 64px;
-        align-items: start;
-      }
-      .hero-story__lede { grid-column: 1; }
-      .hero-story__result {
-        grid-column: 3;
-        align-self: start;
-        margin-top: 0;
-        padding-top: 20px;
-        font-size: clamp(1.375rem, 2vw, 1.875rem);
-        line-height: 1.2;
-      }
-      .hero-story__name {
-        font-size: clamp(3rem, 5vw, 4.5rem);
-        line-height: 1;
-        letter-spacing: -0.045em;
-      }
-      .hero-story__line { font-size: var(--text-body-l); }
-      .hero-story__figure { font-size: clamp(4.5rem, 7.5vw, 7rem); }
-
-      /* The ledger rests on the first screen, two cells either side of the
-         rising phone, then scrolls off with the page as the stage pins. */
-      .hero-story__ledger {
-        position: absolute;
-        inset-inline: 0;
-        top: 100svh;
-        z-index: 1;
-        translate: 0 calc(-100% - 32px);
-        padding-top: 0;
-        padding-bottom: 0;
-        animation: hero-story-out linear both;
-        animation-timeline: --hero-story;
-        animation-range: contain 0% contain 10%;
-      }
-      .hero-story__ledger dl {
-        grid-template-columns: 1fr 1fr calc(var(--phone-w) + 40px) 1fr 1fr;
-        gap: 0;
-        background: none;
-        border-block: 0;
-      }
-      .hero-story__ledger dl > div {
-        border-block: 1px solid var(--color-line);
-        padding-inline: 14px 10px;
-      }
-      .hero-story__ledger dl > div:nth-child(odd) {
-        padding-inline-start: 0;
-        border-inline-end: 1px solid var(--color-line);
-      }
-      .hero-story__ledger dl > div:nth-child(3) { grid-column: 4; }
-    }
+[dir="rtl"] .hero-scene::after {
+  background:
+    linear-gradient(to left, var(--color-ink-900) 0%, var(--color-ink-900) 28%, transparent 60%),
+    linear-gradient(to top, var(--color-ink-900) 0%, transparent 45%);
+}
+@media (max-width: 899px) {
+  .hero-scene {
+    display: none;
   }
-}
-
-@keyframes hero-story-lift {
-  to { transform: translateY(calc(-100% + var(--story-gap) + var(--phone-h))); }
-}
-@keyframes hero-story-out {
-  to { opacity: 0; visibility: hidden; }
-}
-@keyframes hero-story-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes hero-story-chapter {
-  0% { opacity: 0; visibility: hidden; translate: var(--from-x) var(--story-dy); }
-  23%, 77% { opacity: 1; visibility: visible; translate: 0 0; }
-  100% { opacity: 0; visibility: hidden; translate: var(--from-x) calc(var(--story-dy) * -0.7); }
-}
-@keyframes hero-story-chapter-last {
-  0% { opacity: 0; visibility: hidden; translate: var(--from-x) var(--story-dy); }
-  22%, 100% { opacity: 1; visibility: visible; translate: 0 0; }
-}
-@keyframes hero-story-dot {
-  0%, 100% { background-color: var(--color-line-strong); }
-  23%, 77% { background-color: var(--color-copper); }
-}
-@keyframes hero-story-dot-last {
-  0% { background-color: var(--color-line-strong); }
-  22%, 100% { background-color: var(--color-copper); }
-}
-/* Plex Arabic ships 400 and 500 only: a 600 here would be a synthesised bold. */
-html[lang="ar"] .hero-story__result {
-  font-weight: 500;
-  line-height: 1.6;
 }
