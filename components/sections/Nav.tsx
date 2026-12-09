@@ -105,7 +105,7 @@ export function Nav({ locale = "en" }: LocaleProps) {
             <span
               ref={ring}
               aria-hidden
-              className="relative size-[18px] shrink-0 rounded-pill bg-[conic-gradient(var(--color-copper)_var(--progress,2%),var(--color-line-strong)_0)]"
+              className="relative size-[18px] shrink-0 rounded-pill bg-[conic-gradient(var(--color-accent)_var(--progress,2%),var(--color-line-strong)_0)]"
             >
               <span className="absolute inset-[3px] rounded-pill bg-ink-800" />
             </span>
@@ -204,7 +204,7 @@ export function Nav({ locale = "en" }: LocaleProps) {
                       nav_location: "mobile_menu",
                     })}
                   >
-                    <span className={cn("font-mono text-[0.75rem] tabular", active === link.id ? "text-copper" : "text-bone-52")}>
+                    <span className={cn("font-mono text-[0.75rem] tabular", active === link.id ? "text-accent" : "text-bone-52")}>
                       {index(i)}
                     </span>
                     {link.label}

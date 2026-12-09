@@ -96,7 +96,7 @@ export function Experience({ locale = "en" }: LocaleProps) {
                       <span
                         className={cn(
                           "timeline-bar absolute inset-y-0 rounded-pill transition-colors duration-fast ease-fast",
-                          isOpen ? "bg-copper" : "bg-bone group-hover:bg-bone-70",
+                          isOpen ? "bg-accent" : "bg-bone group-hover:bg-bone-70",
                         )}
                         style={{ left: `${bar.left * 100}%`, width: `${bar.width * 100}%` }}
                       />

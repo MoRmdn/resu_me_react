@@ -30,7 +30,7 @@ const toggleId = (slug: string) => `proj-toggle-${slug}`;
  * reader on their behalf would pull the page out from under them.
  *
  * A private project keeps its own marks inside the same layout: the frame is
- * dashed and the card carries zero copper at any tier, because copper marks the
+ * dashed and the card carries zero accent at any tier, because accent marks the
  * reachable and nothing here is reachable. A ledger stands in for the outcome.
  */
 export function FeaturedPanel({

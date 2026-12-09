@@ -92,7 +92,7 @@ export function About({ locale = "en" }: LocaleProps) {
         </div>
 
         <div>
-          <p data-reveal style={stagger(1)} className="wide max-w-[30ch] text-[clamp(1.375rem,2.4vw,1.875rem)] leading-[1.3] font-medium tracking-[-0.02em]">
+          <p data-reveal style={stagger(1)} className="max-w-[30ch] text-[clamp(1.375rem,2.4vw,1.875rem)] leading-[1.3] font-medium tracking-[-0.02em]">
             {about.lede}
           </p>
           {about.body.map((para, i) => (

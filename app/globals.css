@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Obsidian & Copper — design tokens.
+   Gulf dusk — design tokens.
 
    design/DESIGN-SYSTEM.md is the authority. House rule carried over from the
    Flutter app: NO RAW HEX IN COMPONENTS. Need a new shade? Add it here first.
@@ -12,50 +12,57 @@
 
 @theme {
   /* -- Grounds and foreground ---------------------------------------------
-     Ledger. The names are roles, not colours: `ink-*` are the ground planes
-     (page, alternate band, card, raised) and `bone*` is the foreground ramp.
-     These are the light values; the dark values are below the @theme block
-     and switch on <html data-theme="dark"> (or the system setting without JS). */
-  --color-ink-900: #f5f5f2; /* page: ruled paper */
-  --color-ink-800: #e8e9e4; /* alternate band */
+     Gulf dusk. The names are roles, not colours: `ink-*` are the ground
+     planes (page, alternate band, card, raised) and `bone*` is the foreground
+     ramp. These are the light values: quiet, indigo-tinted paper. The dark
+     values (deep indigo) are below the @theme block and switch on
+     <html data-theme="dark">, the system setting without JS, and `.band`. */
+  --color-ink-900: #f6f7fa; /* page */
+  --color-ink-800: #eceef4; /* alternate band */
   --color-ink-700: #ffffff; /* sheet / card */
-  --color-ink-600: #eeeee9; /* raised surface, input fill */
+  --color-ink-600: #e3e6ee; /* raised surface, input fill */
 
-  --color-bone: #16181c;
-  --color-bone-70: rgb(22 24 28 / 0.78);
-  --color-bone-62: rgb(22 24 28 / 0.72);
+  --color-bone: #11162a;
+  --color-bone-70: rgb(17 22 42 / 0.78);
+  --color-bone-62: rgb(17 22 42 / 0.72);
   /* The contrast floor: the lowest alpha that clears 4.5:1 on every ground of
-     the active theme (0.66 on paper, 0.52 on ink). Any text a reader needs
-     sits at this step or above. */
-  --color-bone-52: rgb(22 24 28 / 0.66);
+     the active theme (0.62 on paper, 0.52 on indigo). Any text a reader
+     needs sits at this step or above. */
+  --color-bone-52: rgb(17 22 42 / 0.62);
   /* Below the contrast floor: decoration only — dividers, watermarks, the
      card index. Never put a word a reader needs in one of these. */
-  --color-bone-38: rgb(22 24 28 / 0.4);
-  --color-bone-28: rgb(22 24 28 / 0.28);
-  --color-bone-18: rgb(22 24 28 / 0.18);
-  --color-bone-10: rgb(22 24 28 / 0.1);
-  --color-bone-06: rgb(22 24 28 / 0.05);
-  --color-line: rgb(22 24 28 / 0.1);
-  --color-line-strong: rgb(22 24 28 / 0.18);
+  --color-bone-38: rgb(17 22 42 / 0.4);
+  --color-bone-28: rgb(17 22 42 / 0.28);
+  --color-bone-18: rgb(17 22 42 / 0.18);
+  --color-bone-10: rgb(17 22 42 / 0.1);
+  --color-bone-06: rgb(17 22 42 / 0.05);
+  --color-line: rgb(17 22 42 / 0.1);
+  --color-line-strong: rgb(17 22 42 / 0.22);
 
-  /* -- Copper: the one accent. Darker on paper so it holds 4.5:1 as text. -- */
-  --color-copper: #a3460f;
-  --color-copper-bright: #8c3c0c; /* hover */
-  --color-copper-dim: #7a340a; /* pressed */
-  --color-copper-wash: rgb(163 70 15 / 0.1);
-  --color-on-copper: #ffffff; /* text on a copper fill */
+  /* -- Accent: saffron, the one accent. On paper it darkens to a brown that
+     holds 4.5:1 as text (5.2:1 on the alternate band); on indigo it is the
+     bright saffron of the hero's send button. ----------------------------- */
+  --color-accent: #8f5600;
+  --color-accent-bright: #7a4900; /* hover */
+  --color-accent-dim: #663d00; /* pressed */
+  --color-accent-wash: rgb(143 86 0 / 0.1);
+  --color-on-accent: #ffffff; /* text on an accent fill */
 
   /* -- Status ------------------------------------------------------------ */
-  --color-jade: #0b655a; /* available, success, live */
+  --color-jade: #116a36; /* available, success, live */
   --color-rose: #b42318; /* error */
   --color-amber: #9a5b00; /* warning */
 
-  /* Shadow tint for the few things that float (the nav island, tooltips). */
-  --color-shadow: rgb(22 24 28 / 0.14);
+  /* Shadow tint for the few things that float (the header, tooltips). */
+  --color-shadow: rgb(17 22 42 / 0.12);
 
-  /* The phone frame around the hero's app screens. Dark in both themes, one
-     step above the ground in Obsidian so the frame still reads. */
-  --color-device: #16181c;
+  /* The phone frame around app screens. Dark in both themes, one step above
+     the ground on indigo so the frame still reads. */
+  --color-device: #11162a;
+
+  /* The hero scene's tint: the photograph is greyscale and takes this colour,
+     so it belongs to the accent without being the accent. */
+  --color-scene: #f9d08a;
 
   /* -- Marketplaces: identity, like the logo, so exempt from the accent tiers.
      Only ever on a platform's own mark and the card that quotes it. -------- */
@@ -67,33 +74,33 @@
 
   /* -- Type -------------------------------------------------------------- */
   --font-sans:
-    var(--font-archivo), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+    var(--font-readex), var(--font-readex-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --text-display-xl: clamp(2.5rem, 6vw, 5.5rem); /* 40 → 88, the contact title */
-  --text-display-xl--line-height: 0.98;
-  --text-display-xl--letter-spacing: -0.045em;
+  --text-display-xl: clamp(2rem, 3.4vw, 2.75rem); /* 32 → 44, the contact title */
+  --text-display-xl--line-height: 1.08;
+  --text-display-xl--letter-spacing: -0.02em;
   --text-display-xl--font-weight: 500;
 
-  --text-display-l: clamp(2rem, 4vw, 3.375rem); /* 32 → 54, the section title */
-  --text-display-l--line-height: 1.02;
-  --text-display-l--letter-spacing: -0.035em;
+  --text-display-l: clamp(1.75rem, 2.4vw, 2rem); /* 28 → 32, the section title */
+  --text-display-l--line-height: 1.15;
+  --text-display-l--letter-spacing: -0.01em;
   --text-display-l--font-weight: 500;
 
   --text-h1: clamp(1.875rem, 3.4vw, 2.75rem); /* 30 → 44 */
-  --text-h1--line-height: 1.05;
-  --text-h1--letter-spacing: -0.03em;
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.02em;
   --text-h1--font-weight: 500;
 
   --text-h2: clamp(1.5rem, 2.4vw, 1.875rem); /* 24 → 30 */
   --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -0.015em;
-  --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 500;
 
   --text-h3: clamp(1.1875rem, 1.7vw, 1.3125rem); /* 19 → 21 */
   --text-h3--line-height: 1.25;
-  --text-h3--letter-spacing: -0.01em;
-  --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: 0;
+  --text-h3--font-weight: 500;
 
   --text-body-l: clamp(1.0625rem, 1.3vw, 1.125rem); /* 17 → 18 */
   --text-body-l--line-height: 1.6;
@@ -110,8 +117,8 @@
 
   --text-metric: clamp(2.25rem, 4vw, 2.875rem); /* 36 → 46 */
   --text-metric--line-height: 1;
-  --text-metric--letter-spacing: -0.03em;
-  --text-metric--font-weight: 600;
+  --text-metric--letter-spacing: -0.02em;
+  --text-metric--font-weight: 500;
 
   /* -- Shape ------------------------------------------------------------- */
   --radius-sm: 6px; /* tags, inputs */
@@ -139,7 +146,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Obsidian: the dark theme, and the ink band (Contact, Footer) in both themes.
+   Indigo: the dark theme, and the band (hero, Contact, Footer) in both themes.
    The pre-paint script in DocumentShell sets data-theme before first paint;
    without JavaScript the system setting decides.
 --------------------------------------------------------------------------- */
@@ -148,66 +155,66 @@
 }
 :root[data-theme="dark"],
 .band {
-  --color-ink-900: #100e0d;
-  --color-ink-800: #171412;
-  --color-ink-700: #201c19;
-  --color-ink-600: #292420;
-  --color-bone: #f2eee7;
-  --color-bone-70: rgb(242 238 231 / 0.7);
-  --color-bone-62: rgb(242 238 231 / 0.62);
-  --color-bone-52: rgb(242 238 231 / 0.52);
-  --color-bone-38: rgb(242 238 231 / 0.38);
-  --color-bone-28: rgb(242 238 231 / 0.28);
-  --color-bone-18: rgb(242 238 231 / 0.18);
-  --color-bone-10: rgb(242 238 231 / 0.1);
-  --color-bone-06: rgb(242 238 231 / 0.06);
-  --color-line: rgb(242 238 231 / 0.1);
-  --color-line-strong: rgb(242 238 231 / 0.2);
-  --color-copper: #f2762e;
-  --color-copper-bright: #ff8a45;
-  --color-copper-dim: #c86023;
-  --color-copper-wash: rgb(242 118 46 / 0.12);
-  --color-on-copper: #100e0d;
-  --color-jade: #3fd8c0;
+  --color-ink-900: #0b0d17;
+  --color-ink-800: #121526;
+  --color-ink-700: #161a2d;
+  --color-ink-600: #1b1f33;
+  --color-bone: #eef0f7;
+  --color-bone-70: rgb(238 240 247 / 0.72);
+  --color-bone-62: rgb(238 240 247 / 0.64);
+  --color-bone-52: rgb(238 240 247 / 0.52);
+  --color-bone-38: rgb(238 240 247 / 0.38);
+  --color-bone-28: rgb(238 240 247 / 0.28);
+  --color-bone-18: rgb(238 240 247 / 0.18);
+  --color-bone-10: rgb(238 240 247 / 0.1);
+  --color-bone-06: rgb(238 240 247 / 0.06);
+  --color-line: rgb(238 240 247 / 0.1);
+  --color-line-strong: rgb(238 240 247 / 0.22);
+  --color-accent: #f5b13d;
+  --color-accent-bright: #ffc25c;
+  --color-accent-dim: #d99a2b;
+  --color-accent-wash: rgb(245 177 61 / 0.12);
+  --color-on-accent: #2a1a00;
+  --color-jade: #4cc38a;
   --color-rose: #ff6b6b;
-  --color-amber: #f59e0b;
-  --color-shadow: rgb(0 0 0 / 0.55);
-  --color-device: #312b26;
+  --color-amber: #f5b13d;
+  --color-shadow: rgb(0 0 0 / 0.5);
+  --color-device: #262b45;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --color-ink-900: #100e0d;
-    --color-ink-800: #171412;
-    --color-ink-700: #201c19;
-    --color-ink-600: #292420;
-    --color-bone: #f2eee7;
-    --color-bone-70: rgb(242 238 231 / 0.7);
-    --color-bone-62: rgb(242 238 231 / 0.62);
-    --color-bone-52: rgb(242 238 231 / 0.52);
-    --color-bone-38: rgb(242 238 231 / 0.38);
-    --color-bone-28: rgb(242 238 231 / 0.28);
-    --color-bone-18: rgb(242 238 231 / 0.18);
-    --color-bone-10: rgb(242 238 231 / 0.1);
-    --color-bone-06: rgb(242 238 231 / 0.06);
-    --color-line: rgb(242 238 231 / 0.1);
-    --color-line-strong: rgb(242 238 231 / 0.2);
-    --color-copper: #f2762e;
-    --color-copper-bright: #ff8a45;
-    --color-copper-dim: #c86023;
-    --color-copper-wash: rgb(242 118 46 / 0.12);
-    --color-on-copper: #100e0d;
-    --color-jade: #3fd8c0;
+    --color-ink-900: #0b0d17;
+    --color-ink-800: #121526;
+    --color-ink-700: #161a2d;
+    --color-ink-600: #1b1f33;
+    --color-bone: #eef0f7;
+    --color-bone-70: rgb(238 240 247 / 0.72);
+    --color-bone-62: rgb(238 240 247 / 0.64);
+    --color-bone-52: rgb(238 240 247 / 0.52);
+    --color-bone-38: rgb(238 240 247 / 0.38);
+    --color-bone-28: rgb(238 240 247 / 0.28);
+    --color-bone-18: rgb(238 240 247 / 0.18);
+    --color-bone-10: rgb(238 240 247 / 0.1);
+    --color-bone-06: rgb(238 240 247 / 0.06);
+    --color-line: rgb(238 240 247 / 0.1);
+    --color-line-strong: rgb(238 240 247 / 0.22);
+    --color-accent: #f5b13d;
+    --color-accent-bright: #ffc25c;
+    --color-accent-dim: #d99a2b;
+    --color-accent-wash: rgb(245 177 61 / 0.12);
+    --color-on-accent: #2a1a00;
+    --color-jade: #4cc38a;
     --color-rose: #ff6b6b;
-    --color-amber: #f59e0b;
-    --color-shadow: rgb(0 0 0 / 0.55);
-    --color-device: #312b26;
+    --color-amber: #f5b13d;
+    --color-shadow: rgb(0 0 0 / 0.5);
+    --color-device: #262b45;
     color-scheme: dark;
+  }
 }
-}
-/* The band stays ink in dark mode too; one step up so it still reads apart. */
+/* The band stays indigo in dark mode too; one step up so it still reads apart. */
 :root[data-theme="dark"] .band {
-  --color-ink-900: #171412;
+  --color-ink-900: #0f1222;
 }
 
 @theme static {
@@ -250,12 +257,6 @@
 }
 
 /** Metadata numerals are always mono with tabular figures so they cannot jitter. */
-/** Ledger's display voice: Archivo widened to 118. Latin only — Arabic has no
-    width axis and resets tracking in the html[lang="ar"] rules at the end. */
-@utility wide {
-  font-variation-settings: "wdth" 118;
-}
-
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -286,13 +287,13 @@
   }
 
   ::selection {
-    background-color: var(--color-copper);
-    color: var(--color-on-copper);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   /* The focus ring DESIGN-SYSTEM.md specced but the Flutter app never built. */
   :focus-visible {
-    outline: 2px solid var(--color-copper);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -301,13 +302,6 @@
     display: none !important;
   }
 
-  /* Wide is the display voice: page and section titles only. Card and
-     project names (h3) stay at the normal width, where they read as names
-     rather than as squashed headlines. */
-  h1,
-  h2 {
-    font-variation-settings: "wdth" 118;
-  }
   h1,
   h2,
   h3 {
@@ -559,9 +553,9 @@
 }
 
 .map-country {
-  fill: var(--color-copper);
+  fill: var(--color-accent);
   fill-opacity: var(--w, 0);
-  stroke: var(--color-copper);
+  stroke: var(--color-accent);
   stroke-opacity: 0.32;
   stroke-width: 0.5;
   vector-effect: non-scaling-stroke;
@@ -572,7 +566,7 @@
 
 .map-arc {
   fill: none;
-  stroke: var(--color-copper);
+  stroke: var(--color-accent);
   stroke-opacity: 0.38;
   stroke-width: 1;
   stroke-linecap: round;
@@ -728,7 +722,7 @@
 .map-row__bar {
   display: block;
   height: 2px;
-  background-color: var(--color-copper);
+  background-color: var(--color-accent);
   opacity: 0.38;
   transform: scaleX(var(--bar, 1));
   transform-origin: left;
@@ -901,21 +895,20 @@
 }
 
 .hero-headline {
-  font-size: clamp(2.625rem, 6vw, 5.5rem); /* 42 → 88 */
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem); /* 36 → 60 */
   font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  font-variation-settings: "wdth" 118;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 /* Arabic is a complete document direction, not a transform of the artwork. */
-html[lang="ar"] { --font-sans: var(--font-plex-arabic), var(--font-archivo), sans-serif; }
+html[lang="ar"] { --font-sans: var(--font-readex-arabic), var(--font-readex), sans-serif; }
 html[lang="ar"] body { font-family: var(--font-sans); }
-html[lang="ar"] .font-mono { font-family: var(--font-plex-arabic), var(--font-jetbrains-mono), monospace; letter-spacing: 0; }
+html[lang="ar"] .font-mono { font-family: var(--font-readex-arabic), var(--font-jetbrains-mono), monospace; letter-spacing: 0; }
 html[lang="ar"] :is(h1, h2, h3, h4) { line-height: 1.4; letter-spacing: 0; font-weight: 500; }
 html[lang="ar"] .hero-headline {
-  font-size: clamp(2.5rem, 5vw, 5rem);
-  line-height: 1.17;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.3;
 }
 html[lang="ar"] .review-card__quote { line-height: 1.85; }
 html[dir="rtl"] .map-row__bar { transform-origin: right; }
@@ -1191,13 +1184,12 @@ bdi, code { unicode-bidi: isolate; }
 }
 @keyframes hero-story-dot {
   0%, 100% { background-color: var(--color-line-strong); }
-  23%, 77% { background-color: var(--color-copper); }
+  23%, 77% { background-color: var(--color-accent); }
 }
 @keyframes hero-story-dot-last {
   0% { background-color: var(--color-line-strong); }
-  22%, 100% { background-color: var(--color-copper); }
+  22%, 100% { background-color: var(--color-accent); }
 }
-/* Plex Arabic ships 400 and 500 only: a 600 here would be a synthesised bold. */
 html[lang="ar"] .hero-story__result {
   font-weight: 500;
   line-height: 1.6;

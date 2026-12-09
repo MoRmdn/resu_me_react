@@ -14,7 +14,7 @@ import { homePath, whatsappWith } from "@/lib/paths";
  *
  * The homepage's nav island is built around its section anchors, so these
  * pages get this plain bar instead. The WhatsApp link is a hairline button,
- * never copper: the page's own call to action holds the viewport's copper.
+ * never accent: the page's own call to action holds the viewport's accent.
  *
  * `id="top"` is what the footer's Back to top lands on.
  */

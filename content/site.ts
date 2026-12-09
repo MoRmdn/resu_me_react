@@ -14,8 +14,8 @@ export const site = {
     "Mohamed Ramadan (MoRmdn) builds Arabic-first mobile apps, dashboards and internal systems for businesses: five years of cross-platform work in Flutter, from the first scope to the App Store and Google Play.",
   /** How the brand is spelled across the profiles, for `alternateName`. */
   alternateNames: ["MoRmdn", "mormdn", "محمد رمضان"],
-  designCodename: "Obsidian & Copper",
-  designVersion: "v2.1",
+  designCodename: "Gulf dusk",
+  designVersion: "v4.0",
 
   /**
    * When the page's content last actually changed. Feeds both the sitemap's

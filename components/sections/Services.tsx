@@ -21,7 +21,7 @@ import { proofHref } from "@/lib/proof";
  * line already written for that offer. An offer with its own page links to it
  * from its title and its Details link.
  *
- * No copper here: the hero's WhatsApp button holds the copper fill and can
+ * No accent here: the hero's WhatsApp button holds the accent fill and can
  * share this viewport.
  */
 export function Services({ locale = "en" }: LocaleProps) {

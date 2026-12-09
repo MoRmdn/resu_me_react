@@ -77,7 +77,7 @@ export function Hero({ locale = "en" }: LocaleProps) {
                   href={whatsappWith(hero.primaryCta.href, contactCopy.whatsappMessage)}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex min-h-12 items-center gap-2.5 rounded-md bg-copper px-5 font-semibold text-on-copper transition-colors duration-fast ease-fast hover:bg-copper-bright active:bg-copper-dim"
+                  className="inline-flex min-h-12 items-center gap-2.5 rounded-md bg-accent px-5 font-semibold text-on-accent transition-colors duration-fast ease-fast hover:bg-accent-bright active:bg-accent-dim"
                   {...trackAttrs("contact_channel_click", {
                     channel_id: "whatsapp",
                     channel_label: hero.primaryCta.label,
@@ -136,7 +136,7 @@ export function Hero({ locale = "en" }: LocaleProps) {
                     {comma}
                     {project.country}
                   </p>
-                  <p className="hero-story__name mt-1.5 text-h1 wide">
+                  <p className="hero-story__name mt-1.5 text-h1">
                     <bdi>{name}</bdi>
                   </p>
                   <p className="hero-story__line mt-3 text-bone-70">{project.description}</p>

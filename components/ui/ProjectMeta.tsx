@@ -259,7 +259,7 @@ function ExternalLink({
       href={href}
       target="_blank"
       rel="noreferrer noopener"
-      className="inline-flex min-h-11 items-center gap-1.5 text-[0.84375rem] text-bone-70 transition-colors duration-fast ease-fast hover:text-copper"
+      className="inline-flex min-h-11 items-center gap-1.5 text-[0.84375rem] text-bone-70 transition-colors duration-fast ease-fast hover:text-accent"
       {...track}
     >
       {label} <span aria-hidden>&#8599;</span>
