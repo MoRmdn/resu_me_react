@@ -49,7 +49,7 @@ export const SENTENCES: Record<EventName, string> = {
   contact_channel_click: "Reached out via {channel_label} from the {channel_placement}",
   service_proof_click: "Went to {link_text} from the {service_id} offer",
   service_page_click: "Opened the {service_id} service page from the {nav_location}",
-  faq_toggle: "{toggle_action} a {service_id} question: {link_text}",
+  faq_toggle: "{toggle_action} the question: {link_text}",
   contact_email_copy: "Copied the email address",
   resume_download: "Downloaded the CV ({file_name})",
   social_profile_click: "Opened the {social_label} profile",

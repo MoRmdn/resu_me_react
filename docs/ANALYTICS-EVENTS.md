@@ -291,9 +291,10 @@ Shows which services visitors want to read about in full before getting in touch
 
 Shows the questions that stand between a visitor and getting in touch. link_text is the question as written on the page, never anything the visitor typed.
 
-- **Fires on:** A question in a service page's FAQ being opened or closed.
-- **Sentence:** {toggle_action} a {service_id} question: {link_text}
-- **Params:** `service_id`, `link_text`, `toggle_action`
+- **Fires on:** Opening or closing a question in the homepage Questions section, or in a service page's FAQ (with that page's service_id).
+- **Sentence:** {toggle_action} the question: {link_text}
+- **Params:** `link_text`, `toggle_action`
+- **Optional:** `service_id`
 
 ### `contact_email_copy` (key event)
 

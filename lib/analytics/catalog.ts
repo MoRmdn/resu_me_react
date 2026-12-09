@@ -658,8 +658,9 @@ export const EVENTS = {
     group: "Conversions",
     description:
       "Shows the questions that stand between a visitor and getting in touch. link_text is the question as written on the page, never anything the visitor typed.",
-    trigger: "A question in a service page's FAQ being opened or closed.",
-    params: ["service_id", "link_text", "toggle_action"],
+    trigger: "Opening or closing a question in the homepage Questions section, or in a service page's FAQ (with that page's service_id).",
+    params: ["link_text", "toggle_action"],
+    optional: ["service_id"],
   },
   contact_email_copy: {
     group: "Conversions",

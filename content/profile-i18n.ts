@@ -159,9 +159,10 @@ export function getProfile(locale: Locale) {
     services: "الخدمات",
     projects: "الأعمال",
     reviews: "التقييمات",
+    process: "طريقة العمل",
     about: "نبذة عني",
     experience: "الخبرة",
-    skills: "المهارات",
+    faq: "الأسئلة",
     contact: "التواصل",
   };
   const notes: Record<(typeof channels)[number]["id"], string> = {

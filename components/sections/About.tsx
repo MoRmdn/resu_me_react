@@ -4,17 +4,20 @@ import { getCopy, ui } from "@/content/copy-i18n";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-import { getProfile } from "@/content/profile-i18n";
+import { getProfile, getSkills } from "@/content/profile-i18n";
+import { ClientMap } from "@/components/sections/ClientMap";
 import { trackAttrs } from "@/lib/analytics/attrs";
 
 /**
- * Ledger 4/7 split: the record on the left (title, credentials, what is being
- * learned now), the story and the four figures on the right.
+ * Who does the work: the record on the left (title, credentials, what is being
+ * learned now), the story, the four figures and the tools on the right, then
+ * where the clients are, on the drawn map with its intro animation.
  */
 export function About({ locale = "en" }: LocaleProps) {
   const { about, learning } = getCopy(locale);
   const copy = ui[locale];
   const { education, learningNow } = getProfile(locale);
+  const skills = getSkills(locale);
   return (
     <Section id="about" tone="ink-900">
       <div className="grid gap-14 lg:grid-cols-[4fr_7fr] lg:gap-16">
@@ -110,8 +113,23 @@ export function About({ locale = "en" }: LocaleProps) {
               </div>
             ))}
           </dl>
+
+          {/* The tools, compact: the Skills section's content, kept on the page. */}
+          <div data-reveal style={stagger(5)} className="mt-11">
+            <h3 className="eyebrow text-bone-52">{about.skillsLabel}</h3>
+            <dl className="mt-3 border-t border-line">
+              {skills.map((group) => (
+                <div key={group.label} className="grid gap-x-6 gap-y-1 border-b border-line py-3 sm:grid-cols-[11rem_1fr]">
+                  <dt className="text-[0.875rem] leading-5 text-bone-52">{group.label}</dt>
+                  <dd className="text-[0.875rem] leading-5 text-bone-70">{group.items.join(locale === "ar" ? "، " : ", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
+
+      <ClientMap locale={locale} />
     </Section>
   );
 }

@@ -133,9 +133,10 @@ export const navSections = [
   { id: "services", label: "Services", header: true },
   { id: "projects", label: "Work", header: true },
   { id: "reviews", label: "Reviews", header: true },
+  { id: "process", label: "How it works", header: true },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
+  { id: "faq", label: "Questions", header: true },
   { id: "contact", label: "Contact" },
 ] as const;
 

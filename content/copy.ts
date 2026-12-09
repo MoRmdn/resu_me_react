@@ -97,6 +97,8 @@ export const metaCopy = {
 
 export const about = {
   eyebrow: "About",
+  /** Over the compact list of tools in About (the Skills section's content). */
+  skillsLabel: "What I work with",
   headline: ["Computer science degree,", "mobile obsession"],
   lede: "I build cross-platform apps that behave like native ones — fast to open, smooth under the thumb, and honest about state.",
   body: [
@@ -357,6 +359,57 @@ export const servicesCopy = {
  * are in case-studies.ts. No Ledger numbers on these pages: numbering belongs
  * to the homepage section eyebrows alone.
  */
+/** How it works: the four steps of `servicesCopy.steps`, as a section of their own. */
+export const processCopy = {
+  eyebrow: "How it works",
+  headline: "Four steps, and you know what you get at each",
+  stepLabel: (n: number) => `Step ${n}`,
+};
+
+/**
+ * Questions clients ask before a project starts, each answered from facts
+ * stated elsewhere on the site (the offers, the steps, the ways to work).
+ * Ids, not positions, bind the Arabic. The same list feeds the FAQPage
+ * structured data and llms.txt.
+ */
+export type FaqId = "start" | "stores" | "source" | "existing" | "pay" | "arabic";
+export const faqCopy = {
+  eyebrow: "Questions",
+  headline: "What clients ask before we start",
+  items: [
+    {
+      id: "start" as FaqId,
+      q: "How do we start?",
+      a: "Send me the idea, or the problem you have now, with whatever requirements you already know. I reply within a day with a plan and a realistic estimate.",
+    },
+    {
+      id: "stores" as FaqId,
+      q: "Will my app be on both the App Store and Google Play?",
+      a: "Yes. It is one Flutter codebase for Android and iOS, and I prepare the listings and publish to both stores.",
+    },
+    {
+      id: "source" as FaqId,
+      q: "Do I get the source code?",
+      a: "Yes. At release you get the published apps and the full source code.",
+    },
+    {
+      id: "existing" as FaqId,
+      q: "Can you work on an app someone else built?",
+      a: "Yes. I work with what is there rather than starting over: bug and crash fixes, Flutter and package upgrades, and new features on the existing back end.",
+    },
+    {
+      id: "pay" as FaqId,
+      q: "How do I pay?",
+      a: "Three ways: a fixed-scope project at an agreed price, delivered in milestones; a contract by the hour, with payment held in escrow on Upwork or Freelancer; or a seat on your team, full-time or part-time.",
+    },
+    {
+      id: "arabic" as FaqId,
+      q: "Do you build in Arabic?",
+      a: "Yes. Arabic is my first language. Apps ship in Arabic and English, with right-to-left layouts and Arabic PDFs.",
+    },
+  ],
+};
+
 export const caseStudyCopy = {
   eyebrow: "Case study",
   homeLabel: "Home",
@@ -478,7 +531,8 @@ export const privacyCopy = {
       items: [
         "Pages opened, the links and buttons clicked, and how far down the page you scroll.",
         "How long you stop on each project, section and role, and which projects you open.",
-        "Language choices and opening more reviews or their original text.",
+        "Language choices, opening more reviews or their original text, and which marketplace you filter the reviews by.",
+        "Which options you tap in the brief at the top of the page (what you need and where it should run). The message it writes is never sent to analytics.",
         "Page speed and script errors, so problems can be found and fixed.",
         "General facts Google Analytics reports: approximate location by city, device type, browser, language and the site that sent you.",
       ],

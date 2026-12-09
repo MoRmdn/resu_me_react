@@ -1,5 +1,4 @@
 import { stagger } from "@/lib/motion";
-import { ClientMap } from "@/components/sections/ClientMap";
 import { Section } from "@/components/ui/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ReviewCard } from "@/components/ui/ReviewCard";
@@ -121,8 +120,6 @@ export function Reviews({ locale = "en" }: LocaleProps) {
       </ReviewFilter>
       </div>
       <p className="mt-6 text-caption text-bone-52">{reviewsCopy.note}</p>
-
-      <ClientMap locale={locale} />
 
       <SectionContact locale={locale} placement="reviews" className="mt-12" />
     </Section>
