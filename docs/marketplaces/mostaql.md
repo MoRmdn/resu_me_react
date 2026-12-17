@@ -79,3 +79,42 @@ is the only way to add more. The user chose to delete two items instead:
 The user ticked the rights box and submitted NAAS (9 items). SAAD was then filled the same way
 (thumbnail `02-saad.png`, Arabic title and description, completion date 04/11/2026, the day its
 Play screenshots were captured) and left for the user to tick the box and submit, which makes 10.
+
+## AYCO item synced to the site, 2026-12-21
+
+The AYCO item (`/portfolio/3867642`) still described the first version: a PDF made on
+the phone and batches of up to 100 devices. The site (`content/projects.ts`, the case
+study) says the server builds the PDF and a batch covers up to 500. Three lines of the
+item's `details` were changed to match: the PDF line, the batch line, and "إنشاء PDF على
+الجهاز" in the stack line, now "بناء PDF على الخادم". Checked on the item's public page.
+
+- Edit form: `/portfolio/<id>/edit`. `details` is `#portfolio__details`; set it with the
+  native setter and fire `input` and `change`.
+- The rights tick-box is on the edit form too and is cleared on every load. It is the
+  user's statement: they tick it and save.
+- After a save the page returns to the same edit form with the box cleared again. The
+  only sign that it saved is the toast "تم التعديل على عملك بنجاح", so check the public page.
+- The portfolio now lists 11 items, with SAAD, NAAS and the carpet-store demo among them.
+
+## Bidding below a project's budget, checked 2026-12-22
+
+- A new bid cannot go under the project's minimum unless you have a past or current deal
+  with that client (`support.mostaql.com/proposal-tips`). The cost field shows no error
+  while typing a lower number; a refusal on submit is untested.
+- Once the client messages you, and before they hire, the bid itself can be lowered under
+  that minimum, down to $25: the messages page, "خيارات", then "تعديل العرض"
+  (`support.mostaql.com/tips-for-communicating-with-clients`). This is the route to use:
+  the client then accepts the real price. Say so in the bid, because the client first sees
+  the higher number.
+- Without a message, a bid can be edited only in the 10 minutes after posting.
+- "طلب تعديل قيمة الصفقة" (`mostaql.com/p/faq`) is for a deal already in progress, so the
+  client has paid the higher amount by then.
+- The terms (`mostaql.com/p/terms`) forbid discussing Mostaql's commission or paying
+  outside the site. Keep both out of every bid.
+
+## Attaching a file to a bid, 2026-12-22
+
+The bid form's file input is Dropzone's hidden one (`dz-hidden-input`, outside the form).
+`file_upload` on it works, but the attachments panel (`#bid-attachments`) stays collapsed,
+so the page looks as if nothing was attached. Open the panel and look for the file name and
+its green tick before you upload again, or the bid carries the file twice.

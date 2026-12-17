@@ -80,3 +80,17 @@
 - The profile page renders late. Wait a few seconds before reading text.
 - "Total jobs" counts in-progress jobs. The completed count is separate.
 - A profile edit is public the moment it is saved.
+
+## Bidding (2026-12-22)
+
+- An hourly post takes an hourly rate in the form, even when the client asks for a
+  fixed price. State the fixed price in the letter and offer a fixed-price
+  contract with milestones.
+- No email, phone, WhatsApp or link to a site that shows them before a contract
+  starts, in the letter or in an attachment. mormdn.com shows WhatsApp and email,
+  so it stays out of proposals.
+- The Arcit-AI portfolio cover on the live profile shows an app user's phone
+  number and email. Replace that screen (the source is `1-5.png` in the
+  `apps-screens/arcit` folder) with one that has no personal data.
+- Mutabbib is on Google Play only. Its App Store listing returned 404 on
+  2026-12-22, and `content/projects.ts` still links to it.

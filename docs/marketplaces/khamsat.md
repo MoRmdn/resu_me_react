@@ -18,6 +18,12 @@ reviews" and not "reviews".
 - Every service, paused ones included, is listed **only on
   `/user/m0rmdn/reviews`**, not on the services page.
 - Khamsat **answers scripted requests with a block**, so it needs a real browser.
+- Since December 2026 the reviews page sends a signed-out browser to the Hsoub login.
+  Use the browser where Mohamed is signed in (Brave), and press "المزيد من التقييمات"
+  until all the reviews are loaded (10 presses).
+- Counted on 2026-12-22: 258 reviews, 5.0 in all three ratings. 163 are for the CV
+  service, 7 for the D-U-N-S number service and 88 for programming, which matches the
+  site.
 - A buyer's country is on their profile.
 - Reviews are in Arabic: keep the original and add a labelled `translation`.
 - Update the four places in [README.md](README.md).

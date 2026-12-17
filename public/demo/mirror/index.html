@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3efe8">
+<title>مرآة · نموذج تجريبي لتطبيق أزياء</title>
+<meta name="description" content="نموذج تجريبي: تحليل صور الملابس على الجهاز نفسه.">
+<link rel="preload" href="fonts/plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://huggingface.co" crossorigin>
+<style>
+@font-face { font-family: "Plex Arabic"; src: url("fonts/plex-sans-arabic-400-arabic.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/plex-sans-arabic-500-arabic.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin-var.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+
+:root {
+  --bg: #f3efe8;
+  --card: #ffffff;
+  --ink: #17140f;
+  --muted: #5d554b;
+  --line: #e0d8cb;
+  --soft: #ebe5da;
+  --accent: #7b2d26;
+  --accent-wash: #f4e4df;
+  --ok: #1f6b3a;
+  --ok-wash: #e3f1e2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { font-synthesis: none; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Archivo", "Plex Arabic", system-ui, sans-serif;
+  background: var(--bg); color: var(--ink);
+  font-size: 16px; line-height: 1.7;
+  min-height: 100svh;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+bdi { unicode-bidi: isolate; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 14px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* header */
+.bar { position: sticky; top: 0; z-index: 20; background: rgb(243 239 232 / 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 10px; height: 58px; }
+.brand { font-size: 20px; font-weight: 500; display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.brand svg { width: 26px; height: 26px; flex: none; }
+.brand small { font-size: 11.5px; font-weight: 500; color: var(--accent); background: var(--accent-wash); padding: 1px 9px; border-radius: 99px; white-space: nowrap; }
+.pill { height: 38px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: 14px; font-weight: 500; }
+
+/* layout */
+.app { display: grid; gap: 14px; max-width: 720px; padding-top: 12px; padding-bottom: 28px; }
+@media (min-width: 900px) { .app { padding-top: 22px; } }
+
+/* side */
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); }
+.tabs button { height: 44px; border-radius: 10px; font-size: 14.5px; font-weight: 500; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 0 0 1px var(--line); }
+.tabs b { font-weight: 500; font-size: 12px; background: var(--ink); color: #fff; border-radius: 99px; padding: 0 7px; margin-inline-start: 4px; display: inline-block; line-height: 19px; }
+.panel { margin-top: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+
+.drop { display: grid; justify-items: center; gap: 4px; text-align: center; padding: 22px 16px; border: 1.5px dashed #cbbfae; border-radius: var(--radius); background: var(--card); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.drop:hover, .drop.over { border-color: var(--ink); background: #fffdfa; }
+.drop svg { width: 40px; height: 40px; margin-bottom: 4px; }
+.drop b { font-weight: 500; font-size: 16.5px; }
+.drop .muted { font-size: 13.5px; max-width: 36ch; }
+.drop .btn { margin-top: 8px; }
+.drop.compact { padding: 10px; }
+.drop.compact > svg, .drop.compact > b, .drop.compact > .muted { display: none; }
+.drop.compact .btn { margin-top: 0; width: 100%; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 500; font-size: 15.5px; }
+.btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+.model { margin-top: 10px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.model .dot { width: 8px; height: 8px; border-radius: 50%; background: #c8bba8; flex: none; }
+.model[data-state="ready"] .dot { background: var(--ok); }
+.model[data-state="error"] .dot { background: var(--accent); }
+.model[data-state="loading"] .dot { animation: pulse 1s ease-in-out infinite; background: #b08d57; }
+.bar-p { flex-basis: 100%; height: 4px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.bar-p i { display: block; height: 100%; width: 0; background: var(--ink); transition: width 0.2s; }
+@keyframes pulse { 50% { opacity: 0.3; } }
+
+.result { margin-top: 12px; }
+.r-head { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; }
+.r-head img { width: 112px; height: 112px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); }
+.r-head h2 { font-size: 26px; font-weight: 500; line-height: 1.3; }
+.r-head .label { font-size: 12.5px; color: var(--muted); }
+.conf { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.conf span:first-child { flex: 1; height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.conf span:first-child i { display: block; height: 100%; background: var(--ok); border-radius: 99px; transition: width 0.5s ease; }
+.alt { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.r-sec { margin-top: 14px; }
+.r-sec > p { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 5px; border: 1px solid var(--line); border-radius: 99px; font-size: 14px; background: var(--card); }
+[dir="rtl"] .sw { padding: 4px 5px 4px 12px; }
+.sw i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.14); flex: none; }
+.sw small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tags div { padding: 8px 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.tags dt { font-size: 12px; color: var(--muted); }
+.tags dd { font-size: 15px; font-weight: 500; }
+.fix { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.fix select { height: 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 0 10px; color: var(--ink); }
+.note { margin-top: 10px; font-size: 13px; padding: 8px 12px; border-radius: 10px; }
+.note.ok { color: var(--ok); background: var(--ok-wash); }
+.note.warn { color: var(--accent); background: var(--accent-wash); }
+.skel { display: inline-block; height: 1em; width: 6em; border-radius: 6px; background: linear-gradient(90deg, var(--soft), #f7f3ec, var(--soft)); background-size: 200% 100%; animation: sk 1.2s linear infinite; vertical-align: middle; }
+@keyframes sk { to { background-position: -200% 0; } }
+
+.wgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 560px) { .wgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.witem { position: relative; text-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.witem img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--soft); display: block; }
+.witem .meta { padding: 6px 8px 8px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.witem .meta i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.15); flex: none; }
+.witem[data-shown="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.witem .x { position: absolute; top: 4px; inset-inline-end: 4px; width: 32px; height: 32px; border-radius: 50%; background: rgb(255 255 255 / 0.9); border: 1px solid var(--line); font-size: 15px; line-height: 1; }
+.empty { padding: 26px 14px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); background: var(--card); }
+.wtools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13.5px; color: var(--muted); }
+
+details.about { margin-top: 14px; }
+details.about summary { cursor: pointer; font-weight: 500; font-size: 15px; padding: 10px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.about summary::after { content: "+"; font-size: 20px; color: var(--muted); }
+details.about[open] summary::after { content: "−"; }
+details.about ul { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+details.about li { padding-inline-start: 14px; position: relative; }
+details.about li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.75em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+details.about li b { color: var(--ink); font-weight: 500; }
+
+footer { padding: 18px 0 30px; font-size: 12.5px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="26" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11c2-2.4 6-2.4 8 0" fill="none" stroke="#7b2d26" stroke-width="2" stroke-linecap="round"/></svg>
+      <span data-t="brand">مرآة</span>
+      <small data-t="badge">نموذج تجريبي</small>
+    </div>
+    <button class="pill" id="lang" type="button" lang="en">EN</button>
+  </div>
+</header>
+
+<main class="wrap app">
+  <section class="side">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-analyze" aria-controls="p-analyze" aria-selected="true" data-t="tabAnalyze">حلّل قطعة</button>
+      <button role="tab" id="t-wardrobe" aria-controls="p-wardrobe" aria-selected="false" tabindex="-1"><span data-t="tabWardrobe">خزانتي</span><b id="count">0</b></button>
+    </div>
+
+    <div class="panel" id="p-analyze" role="tabpanel" aria-labelledby="t-analyze">
+      <label class="drop" id="drop">
+        <input class="sr" type="file" id="file" accept="image/*">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6l-4 3h-5a4 4 0 0 0-4 4v1l5 3v15h16V17l5-3v-1a4 4 0 0 0-4-4h-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="22" r="4.5" fill="none" stroke="#7b2d26" stroke-width="1.8"/></svg>
+        <b data-t="dropTitle">صوّر قطعة ملابس أو اختر صورة</b>
+        <span class="muted" data-t="dropSub">يتعرّف على النوع والألوان والنقشة والطابع والموسم. الصورة تُحلَّل على جهازك ولا تُرفع لأي خادم.</span>
+        <span class="btn" aria-hidden="true" data-t="dropBtn">اختر صورة</span>
+      </label>
+      <div class="model" id="model" data-state="idle" aria-live="polite">
+        <span class="dot"></span><span id="model-text"></span>
+        <span class="bar-p" id="model-bar" hidden><i></i></span>
+      </div>
+
+      <article class="card result" id="result" hidden aria-live="polite">
+        <div class="r-head">
+          <img id="r-img" alt="">
+          <div>
+            <p class="label" data-t="typeLabel">النوع</p>
+            <h2 id="r-type"><span class="skel"></span></h2>
+            <div class="conf" id="r-conf" hidden><span><i></i></span><span id="r-conf-text"></span></div>
+            <p class="alt" id="r-alt"></p>
+          </div>
+        </div>
+        <p class="note warn" id="r-other" hidden data-t="notClothing">لا تبدو هذه الصورة قطعة ملابس. جرّب صورة لقطعة واحدة على خلفية بسيطة، أو اختر النوع يدويًا.</p>
+        <div class="r-sec"><p data-t="colorsLabel">الألوان</p><div class="swatches" id="r-colors"></div></div>
+        <div class="r-sec">
+          <dl class="tags">
+            <div><dt data-t="patternLabel">النقشة</dt><dd id="r-pattern"><span class="skel"></span></dd></div>
+            <div><dt data-t="styleLabel">الطابع</dt><dd id="r-style"><span class="skel"></span></dd></div>
+            <div><dt data-t="seasonLabel">الموسم</dt><dd id="r-season"><span class="skel"></span></dd></div>
+          </dl>
+        </div>
+        <div class="r-sec fix">
+          <label for="r-fix" data-t="fixLabel">النوع غير صحيح؟</label>
+          <select id="r-fix"></select>
+        </div>
+        <p class="muted small" id="r-time" style="margin-top:8px"></p>
+      </article>
+    </div>
+
+    <div class="panel" id="p-wardrobe" role="tabpanel" aria-labelledby="t-wardrobe" hidden>
+      <div class="wtools" id="wtools" hidden><span data-t="wardrobeHint">اضغط على قطعة لتعرض تحليلها.</span></div>
+      <div class="wgrid" id="wgrid"></div>
+      <p class="empty" id="wempty" data-t="wardrobeEmpty">خزانتك فارغة. حلّل صورة قطعة لتظهر هنا.</p>
+    </div>
+
+    <details class="about">
+      <summary data-t="aboutTitle">ما الذي يثبته هذا النموذج؟</summary>
+      <ul>
+        <li data-t="about1"></li>
+        <li data-t="about2"></li>
+        <li data-t="about3"></li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<footer><div class="wrap" data-t="footer">نموذج تجريبي من إعداد محمد رمضان. لا يجمع أي بيانات، وما تحفظه يبقى في هذا المتصفح.</div></footer>
+
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------------------------------------------------------- copy */
+const T = {
+  ar: {
+    brand: "مرآة", badge: "نموذج تجريبي",
+    tabAnalyze: "حلّل قطعة", tabWardrobe: "خزانتي",
+    dropTitle: "صوّر قطعة ملابس أو اختر صورة",
+    dropSub: "يتعرّف على النوع والألوان والنقشة والطابع والموسم. الصورة تُحلَّل على جهازك ولا تُرفع لأي خادم.",
+    dropBtn: "اختر صورة", dropAgain: "حلّل صورة أخرى",
+    modelIdle: "نموذج التحليل يُحمَّل عند أول صورة.",
+    modelLoading: (p, mb) => `تجهيز نموذج التحليل على جهازك… ${p}%${mb ? ` من ${mb} م.ب` : ""}`,
+    modelReady: "نموذج التحليل جاهز على جهازك (MobileCLIP).",
+    modelError: "تعذّر تحميل نموذج التحليل. تحقق من الاتصال وأعد المحاولة.",
+    typeLabel: "النوع", colorsLabel: "الألوان", patternLabel: "النقشة", styleLabel: "الطابع", seasonLabel: "الموسم",
+    conf: (p) => `ثقة ${p}%`, alt: (s) => `أو: ${s}`,
+    notClothing: "لا تبدو هذه الصورة قطعة ملابس. جرّب صورة لقطعة واحدة على خلفية بسيطة، أو اختر النوع يدويًا.",
+    fixLabel: "النوع غير صحيح؟", fixKeep: "أبقِه كما هو",
+    time: (ms) => `حُلّلت في ${ms} ملي ثانية على جهازك، وأُضيفت إلى خزانتك.`,
+    wardrobeHint: "اضغط على قطعة لتعرض تحليلها.",
+    wardrobeEmpty: "خزانتك فارغة. حلّل صورة قطعة لتظهر هنا.",
+    remove: "احذف من الخزانة",
+    aboutTitle: "ما الذي يثبته هذا النموذج؟",
+    about1: "<b>تحليل الصور حقيقي:</b> نموذج رؤية (MobileCLIP) يعمل داخل المتصفح، والألوان تُستخرج من بكسلات الصورة نفسها. لا صور جاهزة ولا ردود مكتوبة مسبقًا.",
+    about2: "<b>الصورة لا تغادر جهازك:</b> النموذج يُحمَّل مرة واحدة ثم يعمل دون خادم، وما تحلّله يُحفظ في هذا المتصفح فقط.",
+    about3: "<b>في التطبيق:</b> التحليل عبر الخادم بنموذج أكبر يعيد بيانات منظمة. هذا نموذج سريع وليس التطبيق النهائي.",
+    footer: "نموذج تجريبي من إعداد محمد رمضان. لا يجمع أي بيانات، وما تحفظه يبقى في هذا المتصفح.",
+  },
+  en: {
+    brand: "Mirror", badge: "Demo",
+    tabAnalyze: "Analyze", tabWardrobe: "Wardrobe",
+    dropTitle: "Snap a garment or pick a photo",
+    dropSub: "Finds the type, colours, pattern, style and season. The photo is analyzed on your device and never uploaded.",
+    dropBtn: "Choose a photo", dropAgain: "Analyze another photo",
+    modelIdle: "The analysis model loads with your first photo.",
+    modelLoading: (p, mb) => `Preparing the analysis model on your device… ${p}%${mb ? ` of ${mb} MB` : ""}`,
+    modelReady: "Analysis model ready on your device (MobileCLIP).",
+    modelError: "The analysis model failed to load. Check the connection and try again.",
+    typeLabel: "Type", colorsLabel: "Colours", patternLabel: "Pattern", styleLabel: "Style", seasonLabel: "Season",
+    conf: (p) => `${p}% confident`, alt: (s) => `Or: ${s}`,
+    notClothing: "This doesn't look like a garment. Try one item on a plain background, or pick the type yourself.",
+    fixLabel: "Wrong type?", fixKeep: "Keep it",
+    time: (ms) => `Analyzed in ${ms} ms on your device and added to your wardrobe.`,
+    wardrobeHint: "Tap an item to see its analysis.",
+    wardrobeEmpty: "Your wardrobe is empty. Analyze a photo and it appears here.",
+    remove: "Remove from wardrobe",
+    aboutTitle: "What does this demo prove?",
+    about1: "<b>The photo analysis is real:</b> a vision model (MobileCLIP) runs in the browser, and the colours come from the photo's own pixels. No canned images or scripted answers.",
+    about2: "<b>The photo stays on your device:</b> the model downloads once and then runs with no server, and what you analyze is saved in this browser only.",
+    about3: "<b>In the app:</b> analysis runs on the server with a larger model that returns structured data. This is a quick demo, not the final app.",
+    footer: "A demo by Mohamed Ramadan. It collects no data; what you save stays in this browser.",
+  },
+};
+
+const TYPES = {
+  tshirt:   { ar: "تيشيرت", en: "T-shirt" },
+  polo:     { ar: "قميص بولو", en: "Polo shirt" },
+  shirt:    { ar: "قميص", en: "Shirt" },
+  blouse:   { ar: "بلوزة", en: "Blouse" },
+  sweater:  { ar: "كنزة صوف", en: "Sweater" },
+  hoodie:   { ar: "هودي", en: "Hoodie" },
+  jacket:   { ar: "جاكيت", en: "Jacket" },
+  blazer:   { ar: "بليزر", en: "Blazer" },
+  coat:     { ar: "معطف", en: "Coat" },
+  dress:    { ar: "فستان", en: "Dress" },
+  abaya:    { ar: "عباية", en: "Abaya" },
+  thobe:    { ar: "ثوب", en: "Thobe" },
+  jeans:    { ar: "جينز", en: "Jeans" },
+  trousers: { ar: "بنطلون", en: "Trousers" },
+  joggers:  { ar: "بنطلون رياضي", en: "Joggers" },
+  skirt:    { ar: "تنورة", en: "Skirt" },
+  shorts:   { ar: "شورت", en: "Shorts" },
+  shoes:    { ar: "حذاء", en: "Shoes" },
+  bag:      { ar: "حقيبة", en: "Bag" },
+};
+const PATTERNS = { solid: ["سادة", "Solid"], striped: ["مقلّمة", "Striped"], plaid: ["كاروهات", "Plaid"], floral: ["ورود", "Floral"], dots: ["منقّطة", "Polka dot"], graphic: ["مطبوعة", "Graphic"] };
+const STYLES = { casual: ["كاجوال", "Casual"], formal: ["رسمي", "Formal"], sport: ["رياضي", "Sporty"], traditional: ["تقليدي", "Traditional"], evening: ["سهرة", "Evening"] };
+const SEASONS = { summer: ["صيفي", "Summer"], winter: ["شتوي", "Winter"], mid: ["ربيع وخريف", "Spring/autumn"] };
+const PALETTE = [
+  ["#141414", "أسود", "Black"], ["#3a3a3c", "فحمي", "Charcoal"], ["#7d7d7d", "رمادي", "Grey"], ["#bdbdbd", "رمادي فاتح", "Light grey"],
+  ["#f5f5f2", "أبيض", "White"], ["#ece2cc", "كريمي", "Cream"], ["#d2bc94", "بيج", "Beige"], ["#b0844f", "جملي", "Camel"],
+  ["#6b4a2e", "بني", "Brown"], ["#3e2a1e", "بني غامق", "Dark brown"], ["#1d2840", "كحلي", "Navy"], ["#2f5ba8", "أزرق", "Blue"],
+  ["#8db2db", "أزرق فاتح", "Light blue"], ["#4d6c94", "أزرق جينز", "Denim blue"], ["#25777a", "أزرق مخضر", "Teal"], ["#2e7a47", "أخضر", "Green"],
+  ["#5e6434", "زيتي", "Olive"], ["#a99c6b", "كاكي", "Khaki"], ["#a9d6bf", "نعناعي", "Mint"], ["#e2c233", "أصفر", "Yellow"],
+  ["#c49a2c", "خردلي", "Mustard"], ["#df7a2e", "برتقالي", "Orange"], ["#c3312b", "أحمر", "Red"], ["#6c1f2b", "عنابي", "Burgundy"],
+  ["#e9a7b7", "وردي", "Pink"], ["#c1307b", "فوشي", "Fuchsia"], ["#6a3d8f", "بنفسجي", "Purple"], ["#b9a8d9", "لافندر", "Lavender"],
+];
+
+/* ---------------------------------------------------------------- state */
+const KEY = "mirror.demo.v1";
+const state = { lang: "ar", items: [] };
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+  if (s.lang === "ar" || s.lang === "en") state.lang = s.lang;
+  if (Array.isArray(s.items)) state.items = s.items;
+} catch {}
+const params = new URLSearchParams(location.search);
+if (params.get("lang") === "en" || params.get("lang") === "ar") state.lang = params.get("lang");
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { state.items = state.items.slice(-12); try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+}
+const t = (k) => T[state.lang][k];
+const L = (pair) => pair[state.lang === "ar" ? 0 : 1];
+const typeName = (id) => TYPES[id]?.[state.lang] ?? id;
+
+/* ---------------------------------------------------------------- photo analysis */
+const MODEL = "Xenova/mobileclip_s0";
+let clip = null, clipLoading = null;
+const modelEl = $("#model"), modelText = $("#model-text"), modelBar = $("#model-bar");
+let modelPct = 0, modelMb = 0;
+function setModel(s) {
+  modelEl.dataset.state = s;
+  modelText.textContent = s === "loading" ? t("modelLoading")(modelPct, modelMb) : s === "ready" ? t("modelReady") : s === "error" ? t("modelError") : t("modelIdle");
+  modelBar.hidden = s !== "loading";
+  modelBar.firstElementChild.style.width = modelPct + "%";
+}
+function b64f32(s) { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Float32Array(u.buffer); }
+
+function loadClip() {
+  if (clip) return Promise.resolve(clip);
+  return (clipLoading ??= (async () => {
+    modelPct = 0; setModel("loading");
+    const files = {};
+    const progress = (p) => {
+      if (p.status === "progress" && p.total) {
+        files[p.file] = [p.loaded, p.total];
+        let l = 0, tot = 0; for (const [a, b] of Object.values(files)) { l += a; tot += b; }
+        modelPct = Math.min(99, Math.round((l / tot) * 100)); modelMb = Math.round(tot / 1e6);
+        setModel("loading");
+      }
+    };
+    const tf = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+    tf.env.allowLocalModels = false;
+    const [labels, processor, model] = await Promise.all([
+      fetch("labels.json").then((r) => r.json()),
+      tf.AutoProcessor.from_pretrained(MODEL, { progress_callback: progress }),
+      tf.CLIPVisionModelWithProjection.from_pretrained(MODEL, { dtype: "fp32", device: "wasm", progress_callback: progress }),
+    ]);
+    for (const g of Object.values(labels.groups)) for (const c of g) c.f = b64f32(c.v);
+    clip = { tf, processor, model, labels };
+    setModel("ready");
+    return clip;
+  })().catch((e) => { clipLoading = null; console.error(e); setModel("error"); throw e; }));
+}
+
+function softmax(scores) {
+  const m = Math.max(...scores.map((s) => s[1]));
+  const ex = scores.map(([k, s]) => [k, Math.exp(s - m)]);
+  const z = ex.reduce((a, [, e]) => a + e, 0);
+  return ex.map(([k, e]) => [k, e / z]).sort((a, b) => b[1] - a[1]);
+}
+async function classify(square) {
+  const { tf, processor, model, labels } = await loadClip();
+  const t0 = performance.now();
+  const img = await tf.RawImage.fromCanvas(square);
+  const { image_embeds } = await model(await processor(img));
+  const e = image_embeds.normalize().data;
+  const logits = (g) => labels.groups[g].map((c) => { let d = 0; for (let i = 0; i < e.length; i++) d += e[i] * c.f[i]; return [c.id, 100 * d]; });
+  const type = logits("type"), other = logits("other");
+  const all = softmax([...type, ...other.map(([k, s]) => ["~" + k, s])]);
+  const pOther = all.filter(([k]) => k.startsWith("~")).reduce((a, [, p]) => a + p, 0);
+  return {
+    type: softmax(type), notClothing: pOther > 0.5,
+    // Most clothes are plain; without this nudge texture and folds read as "graphic".
+    pattern: softmax(logits("pattern").map(([k, s]) => [k, s + (k === "solid" ? 1.2 : k === "graphic" ? -0.8 : 0)]))[0][0], style: softmax(logits("style"))[0][0], season: softmax(logits("season"))[0][0],
+    ms: Math.max(1, Math.round(performance.now() - t0)),
+  };
+}
+
+/* ---------- colour: real pixels, background removed when it is plain */
+function toLab([r, g, b]) {
+  const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const R = f(r), G = f(g), B = f(b);
+  let X = (R * 0.4124 + G * 0.3576 + B * 0.1805) / 0.95047, Y = R * 0.2126 + G * 0.7152 + B * 0.0722, Z = (R * 0.0193 + G * 0.1192 + B * 0.9505) / 1.08883;
+  const h = (v) => (v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116);
+  X = h(X); Y = h(Y); Z = h(Z);
+  return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)];
+}
+const dE = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const rgbHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+const PAL_LAB = PALETTE.map(([h]) => toLab(hexRgb(h)));
+function colorName(hex) {
+  const l = toLab(hexRgb(hex)); let best = 0, bd = 1e9;
+  PAL_LAB.forEach((p, i) => { const d = dE(l, p); if (d < bd) { bd = d; best = i; } });
+  return PALETTE[best];
+}
+
+function analyzePixels(img) {
+  const S = 96, cv = document.createElement("canvas");
+  const k = S / Math.max(img.width, img.height);
+  cv.width = Math.max(1, Math.round(img.width * k)); cv.height = Math.max(1, Math.round(img.height * k));
+  const x = cv.getContext("2d", { willReadFrequently: true });
+  x.drawImage(img, 0, 0, cv.width, cv.height);
+  const { data, width: W, height: H } = x.getImageData(0, 0, cv.width, cv.height);
+  const px = (i) => [data[i * 4], data[i * 4 + 1], data[i * 4 + 2]];
+  const border = [];
+  for (let i = 0; i < W * H; i++) { const cx = i % W, cy = (i / W) | 0; if (cx < 3 || cy < 3 || cx >= W - 3 || cy >= H - 3) border.push(px(i)); }
+  const med = [0, 1, 2].map((c) => border.map((p) => p[c]).sort((a, b) => a - b)[border.length >> 1]);
+  const medLab = toLab(med);
+  const plain = border.filter((p) => dE(toLab(p), medLab) < 14).length / border.length > 0.6;
+  let fg = [], box = [W, H, 0, 0];
+  for (let i = 0; i < W * H; i++) {
+    const p = px(i), l = toLab(p);
+    if (plain && dE(l, medLab) < 16) continue;
+    const cx = i % W, cy = (i / W) | 0, r = Math.hypot(cx / W - 0.5, cy / H - 0.5);
+    if (!plain && r > 0.36) continue; // busy background: trust the middle of the frame
+    fg.push({ l, p, w: 1.4 - r * 1.6 });
+    box = [Math.min(box[0], cx), Math.min(box[1], cy), Math.max(box[2], cx), Math.max(box[3], cy)];
+  }
+  if (fg.length < W * H * 0.04) { fg = []; box = [0, 0, W - 1, H - 1]; for (let i = 0; i < W * H; i++) fg.push({ l: toLab(px(i)), p: px(i), w: 1 }); }
+  // k-means in Lab, seeded from the darkest, lightest and most distant pixels
+  const K = 5; const cents = [fg[0].l];
+  while (cents.length < K) { let far = null, fd = -1; for (let i = 0; i < fg.length; i += 3) { const d = Math.min(...cents.map((c) => dE(c, fg[i].l))); if (d > fd) { fd = d; far = fg[i].l; } } cents.push([...far]); }
+  let assign = new Array(fg.length).fill(0);
+  for (let it = 0; it < 10; it++) {
+    fg.forEach((f, i) => { let b = 0, bd = 1e9; cents.forEach((c, j) => { const d = dE(c, f.l); if (d < bd) { bd = d; b = j; } }); assign[i] = b; });
+    const sum = cents.map(() => [0, 0, 0, 0]);
+    fg.forEach((f, i) => { const s = sum[assign[i]]; s[0] += f.l[0] * f.w; s[1] += f.l[1] * f.w; s[2] += f.l[2] * f.w; s[3] += f.w; });
+    sum.forEach((s, j) => { if (s[3]) cents[j] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; });
+  }
+  const groups = cents.map(() => ({ w: 0, rgb: [0, 0, 0] }));
+  fg.forEach((f, i) => { const g = groups[assign[i]]; g.w += f.w; g.rgb[0] += f.p[0] * f.w; g.rgb[1] += f.p[1] * f.w; g.rgb[2] += f.p[2] * f.w; });
+  const total = groups.reduce((a, g) => a + g.w, 0);
+  let cl = groups.filter((g) => g.w).map((g, j) => ({ lab: cents[j], rgb: g.rgb.map((v) => v / g.w), share: g.w / total })).sort((a, b) => b.share - a.share);
+  const merged = [];
+  for (const c of cl) {
+    c.name = colorName(rgbHex(c.rgb))[0];
+    const m = merged.find((x) => dE(x.lab, c.lab) < 11 || x.name === c.name);
+    if (m) m.share += c.share; else merged.push(c);
+  }
+  const colors = merged.filter((c) => c.share >= 0.08).slice(0, 3).map((c) => ({ hex: rgbHex(c.rgb), share: c.share }));
+  return { colors, bg: rgbHex(med), plain, box: [box[0] / k, box[1] / k, (box[2] + 1) / k, (box[3] + 1) / k] };
+}
+
+// The model sees the whole garment: crop to it and pad to a square in the background colour.
+function squareFor(img, a) {
+  const S = 256, cv = document.createElement("canvas"); cv.width = cv.height = S;
+  const x = cv.getContext("2d"); x.fillStyle = a.plain ? a.bg : "#ffffff"; x.fillRect(0, 0, S, S);
+  let [x0, y0, x1, y1] = a.box; const pad = 0.06 * Math.max(img.width, img.height);
+  x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(img.width, x1 + pad); y1 = Math.min(img.height, y1 + pad);
+  const w = x1 - x0, h = y1 - y0, s = S / Math.max(w, h);
+  x.drawImage(img, x0, y0, w, h, (S - w * s) / 2, (S - h * s) / 2, w * s, h * s);
+  return cv;
+}
+function thumbFor(img) {
+  const S = 200, cv = document.createElement("canvas"); cv.width = cv.height = S;
+  const x = cv.getContext("2d"); const s = Math.max(S / img.width, S / img.height);
+  x.drawImage(img, (S - img.width * s) / 2, (S - img.height * s) / 2, img.width * s, img.height * s);
+  return cv.toDataURL("image/jpeg", 0.78);
+}
+function loadImage(file) {
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = u; });
+}
+
+/* ---------------------------------------------------------------- result UI */
+let current = null; // the item shown in the result card
+const R = { card: $("#result"), img: $("#r-img"), type: $("#r-type"), conf: $("#r-conf"), confText: $("#r-conf-text"), alt: $("#r-alt"), other: $("#r-other"), colors: $("#r-colors"), pattern: $("#r-pattern"), style: $("#r-style"), season: $("#r-season"), fix: $("#r-fix"), time: $("#r-time") };
+const skel = '<span class="skel"></span>', drop = $("#drop");
+const scrollMode = () => (reduce ? "auto" : "smooth");
+
+function renderSwatches(el, colors) {
+  el.innerHTML = "";
+  for (const c of colors) {
+    const n = colorName(c.hex);
+    const s = document.createElement("span"); s.className = "sw";
+    s.innerHTML = `<i style="background:${c.hex}"></i><span>${L([n[1], n[2]])}</span>${c.share ? `<small>${Math.round(c.share * 100)}%</small>` : ""}`;
+    el.append(s);
+  }
+}
+// Once a result is on screen the drop zone shrinks to one button.
+function setDrop(compact) {
+  drop.classList.toggle("compact", compact);
+  document.querySelector("[data-t=dropBtn]").textContent = t(compact ? "dropAgain" : "dropBtn");
+}
+function renderResult() {
+  const it = current; if (!it) return;
+  R.card.hidden = false;
+  R.img.src = it.thumb;
+  renderSwatches(R.colors, it.colors.map((hex, i) => ({ hex, share: it.shares?.[i] })));
+  setDrop(true);
+  if (!it.ready) { R.type.innerHTML = skel; [R.pattern, R.style, R.season].forEach((e) => (e.innerHTML = skel)); R.conf.hidden = true; R.alt.textContent = ""; R.other.hidden = true; R.time.textContent = ""; return; }
+  R.type.textContent = typeName(it.type);
+  R.conf.hidden = it.fixed;
+  R.conf.querySelector("i").style.width = Math.round(it.conf * 100) + "%";
+  R.confText.textContent = t("conf")(Math.round(it.conf * 100));
+  R.alt.textContent = it.fixed ? "" : t("alt")(it.alts.map(([k, p]) => `${typeName(k)} ${Math.round(p * 100)}%`).join(state.lang === "ar" ? "، " : ", "));
+  R.other.hidden = !it.notClothing || it.fixed;
+  R.pattern.textContent = L(PATTERNS[it.pattern]); R.style.textContent = L(STYLES[it.style]); R.season.textContent = L(SEASONS[it.season]);
+  R.time.textContent = it.ms ? t("time")(it.ms) : "";
+  R.fix.innerHTML = `<option value="">${t("fixKeep")}</option>` + Object.keys(TYPES).map((k) => `<option value="${k}">${typeName(k)}</option>`).join("");
+}
+R.fix.addEventListener("change", () => {
+  const v = R.fix.value; if (!v || !current) return;
+  current.type = v; current.fixed = true; current.notClothing = false;
+  save(); renderResult(); renderWardrobe();
+});
+
+async function handleFile(file) {
+  if (!file || !file.type.startsWith("image/")) return;
+  showTab("analyze");
+  const img = await loadImage(file);
+  const px = analyzePixels(img);
+  // the colours are known before the model answers: show them at once
+  current = { id: "i" + Date.now().toString(36), thumb: thumbFor(img), colors: px.colors.map((c) => c.hex), shares: px.colors.map((c) => Math.round(c.share * 100) / 100), ready: false };
+  renderResult();
+  R.card.scrollIntoView({ behavior: scrollMode(), block: "nearest" });
+  try {
+    const r = await classify(squareFor(img, px));
+    Object.assign(current, {
+      ready: true, type: r.type[0][0], conf: r.type[0][1], alts: r.type.slice(1, 3), notClothing: r.notClothing,
+      pattern: r.pattern, style: r.style, season: r.season, ms: r.ms,
+    });
+    state.items.push(current);
+    if (state.items.length > 24) state.items.shift();
+    save(); renderResult(); renderWardrobe();
+  } catch {
+    current = null; R.card.hidden = true; setDrop(false);
+  }
+}
+const fileIn = $("#file");
+fileIn.addEventListener("change", () => { handleFile(fileIn.files[0]); fileIn.value = ""; });
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); handleFile(e.dataTransfer.files[0]); });
+document.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])].find((f) => f.type.startsWith("image/")); if (f) handleFile(f); });
+
+/* ---------------------------------------------------------------- wardrobe */
+function renderWardrobe() {
+  const grid = $("#wgrid"); grid.innerHTML = "";
+  const items = [...state.items].reverse();
+  $("#count").textContent = state.items.length;
+  $("#wempty").hidden = items.length > 0; $("#wtools").hidden = items.length === 0;
+  for (const it of items) {
+    const b = document.createElement("div"); b.className = "witem";
+    const shown = current?.id === it.id;
+    b.dataset.shown = String(shown);
+    b.innerHTML = `<button type="button" style="all:unset;cursor:pointer;display:block" aria-pressed="${shown}"><img src="${it.thumb}" alt=""><span class="meta"><i style="background:${it.colors[0] || "#999"}"></i><span>${typeName(it.type)}</span></span></button><button type="button" class="x" aria-label="${t("remove")}">×</button>`;
+    const [main, x] = b.querySelectorAll("button");
+    main.addEventListener("click", () => {
+      current = it; showTab("analyze"); renderResult(); renderWardrobe();
+      R.card.scrollIntoView({ behavior: scrollMode(), block: "nearest" });
+    });
+    x.addEventListener("click", () => {
+      state.items = state.items.filter((i) => i.id !== it.id); save();
+      if (current?.id === it.id) { current = null; R.card.hidden = true; setDrop(false); }
+      renderWardrobe();
+    });
+    grid.append(b);
+  }
+}
+
+/* ---------------------------------------------------------------- tabs, language */
+const TABS = ["analyze", "wardrobe"];
+function showTab(id) {
+  for (const k of TABS) {
+    const on = k === id;
+    $(`#t-${k}`).setAttribute("aria-selected", String(on)); $(`#t-${k}`).tabIndex = on ? 0 : -1;
+    $(`#p-${k}`).hidden = !on;
+  }
+}
+TABS.forEach((k, i) => {
+  const b = $(`#t-${k}`);
+  b.addEventListener("click", () => showTab(k));
+  b.addEventListener("keydown", (e) => {
+    const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dir) return;
+    const step = document.dir === "rtl" ? -dir : dir, n = TABS[(i + step + TABS.length) % TABS.length];
+    showTab(n); $(`#t-${n}`).focus();
+  });
+});
+
+function applyLang() {
+  const ar = state.lang === "ar";
+  document.documentElement.lang = state.lang; document.documentElement.dir = ar ? "rtl" : "ltr";
+  document.title = ar ? "مرآة · نموذج تجريبي لتطبيق أزياء" : "Mirror · fashion app demo";
+  document.querySelectorAll("[data-t]").forEach((el) => { const v = t(el.dataset.t); if (typeof v === "string") el.innerHTML = v; });
+  const lb = $("#lang"); lb.textContent = ar ? "EN" : "عربي"; lb.lang = ar ? "en" : "ar";
+  renderWardrobe(); renderResult();
+  setModel(clip ? "ready" : modelEl.dataset.state === "loading" ? "loading" : modelEl.dataset.state === "error" ? "error" : "idle");
+}
+$("#lang").addEventListener("click", () => { state.lang = state.lang === "ar" ? "en" : "ar"; save(); applyLang(); });
+
+applyLang();
+// Warm the model once the page is idle, so the first photo is analyzed straight away.
+(window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => loadClip().catch(() => {}), { timeout: 4000 });
+</script>
+</body>
+</html>

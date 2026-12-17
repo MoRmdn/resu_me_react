@@ -554,6 +554,37 @@ the outcome word for word, `ProjectDetail` prints only the one on the face.
 The wide gallery tile shows its description and outcome at every width,
 because its detail plane leaves both out.
 
+**Client demos live in `public/demo/` and are not part of the site.**
+`public/demo/sajjad/` is one standalone HTML file: a carpet-store demo made for
+a Mostaql proposal in December 2026, with its own copies of the fonts and its
+images in `public/images/demo/sajjad/` (generated rugs, cropped to 640x720
+WebP). It sits outside the Next app on purpose, so it is not in the sitemap,
+`assertClosedSet` or the analytics catalog. It sends nothing to any server (the
+order goes into a `wa.me` link on the visitor's own phone) and it is `noindex`
+twice: a meta tag and the `/demo/**` rule in `firebase.json`. Do not link to it
+from a portfolio page and do not add `gtag` to it. `next dev` does not serve a
+folder's `index.html`, so preview it with the `public-static` launch entry at
+`/demo/sajjad/`. `?p=classic&c=navy&s=l` opens a given rug, colour and size.
+
+`public/demo/mirror/` is the same kind of demo, made in December 2026 for a
+Mostaql proposal for a fashion app. It analyses a photo of a garment in the
+browser (type, colours with their shares, pattern, style, season) and keeps the
+results in a wardrobe list. It has no 3D. The three.js stage it started with, a
+rail of hanging cloth coloured from the photo plus a code-drawn human mannequin
+behind `?avatar=1`, was taken out in December 2026 and is kept on the branch
+`demo/mirror-3d`, tag `mirror-3d-stage`. Mohamed judged the mannequin too crude
+to show a client. A presentable body has to come from a real model file
+(MakeHuman or Anny, exported as GLB), not from more geometry code. To look at
+the 3D version use `git worktree add <dir> demo/mirror-3d`: a plain checkout
+stops on the untracked demo files in this tree. Photo analysis runs in the browser with MobileCLIP
+(`Xenova/mobileclip_s0`, 45 MB vision model, fetched from Hugging Face on first
+use). The garment labels are not encoded in the browser: `labels.json` holds
+their text embeddings, precomputed offline with the fp32 text model. Change a
+label and you must regenerate that file, or the browser compares photos against
+stale vectors (`scripts/demo/mirror-labels.mjs`, run as its header says). Photos never leave the device. `?lang=en` sets the
+language. One trap: a crop box in the wrong units made every photo read as a
+thobe. Check a few real photos after touching `analyzePixels` or `squareFor`.
+
 **Locale is explicit.** English is `/`, Arabic is `/ar/`, with matching privacy
 pages. Root layouts render `lang` and `dir` before JavaScript. Copy lives under
 `content/`; project IDs, links, assets and analytics identity are shared.
