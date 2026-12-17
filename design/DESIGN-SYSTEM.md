@@ -1,4 +1,4 @@
-# MoRmdn — Design System v3.0
+# MoRmdn — Design System v3.2
 Personal brand system for **Mohamed Ramadan**, Software Engineer — Mansoura, Egypt.
 Codename: **Obsidian & Copper**.
 
@@ -7,11 +7,10 @@ Codename: **Obsidian & Copper**.
 > React components. Historical Flutter artboards remain design references, not
 > implementation guidance.
 
-> **v3.0 — Ledger (November 2026).** Direction A of the Claude Design project
-> "Flutter portfolio redesign" (page *Portfolio Directions*). Light ruled paper
-> by default with the Obsidian dark theme a toggle away, wide Archivo for
-> display, mono figures, and one signature: Ledger numbering, `01–07`, on the
-> section eyebrows, the left rail and the menu sheet, and nowhere else.
+> **v3.2 — Ledger (December 2026).** Ruled paper in light mode and warm
+> Obsidian in dark mode follow the system by default. Wide Archivo sets the
+> headlines. Mono figures and the numbers `01–07` mark the ledger. Reserve
+> those numbers for section eyebrows, the side rail and the menu sheet.
 
 ---
 
@@ -54,6 +53,7 @@ and `@media (prefers-color-scheme: dark)` for visitors without JavaScript.
 | `jade` | `#0B655A` | `#3FD8C0` | Status only: available, current, live |
 | `shadow` | ink at 0.14 | black at 0.55 | The few things that float |
 | `device` | `#16181C` | `#312B26` | The hero's phone frame |
+| `device-screen` | `#FFFFFF` | `#FFFFFF` | The background behind the Lpermis screen |
 
 Light copper and jade are darker than the Ledger artboard's `#B04E17` and
 `#0D7366` so each holds 4.5:1 as text on every light ground.
@@ -67,11 +67,10 @@ steps up to `#171412` so it still reads apart.
 ### 1.3 Rules
 
 - **One copper fill per viewport, and it is the primary action.** The hero's
-  Message me on WhatsApp and Contact's WhatsApp cell. The island's WhatsApp
+  Chat on WhatsApp and Contact's WhatsApp cell. The header's WhatsApp
   button is ink-solid (`bg-bone text-ink-900`), never copper, because it shares
   the first viewport with the hero CTA.
-- Copper may also mark one thing in a component: the hero story's current
-  project mark (the WhatsApp button has lifted away by then), the open timeline bar, the
+- Copper may also mark one thing in a component: the open timeline bar, the
   progress ring, the focus ring.
 - The logo's copper half is identity and exempt.
 - The AYCO private card carries **zero** copper.
@@ -90,7 +89,7 @@ steps up to `#171412` so it still reads apart.
 - **Mono:** `JetBrains Mono` 400 / 500 for figures, dates, counts and the
   Ledger numbers. Always `tabular`.
 - **Arabic:** `IBM Plex Sans Arabic` 400 / 500. No width axis, tracking 0,
-  heading line height 1.4.
+  heading line height 1.4, or 1.24 for the hero.
 
 > **Loading:** files are committed under `app/fonts/` and loaded with
 > `next/font/local` in `components/DocumentShell.tsx`. No Google Fonts `<link>`,
@@ -100,7 +99,7 @@ steps up to `#171412` so it still reads apart.
 
 | Role | Size | Weight | Tracking | Notes |
 |---|---|---|---|---|
-| `.hero-headline` | 42 → 88 | 500 | −0.045em | Hero only, line height 0.98 |
+| `.hero-headline` | 32 → 66 | 500 | −0.052em | Hero only, line height 1, three lines |
 | `display-xl` | 40 → 88 | 500 | −0.045em | Contact title |
 | `display-l` | 32 → 54 | 500 | −0.035em | Section titles, line height 1.02 |
 | `h1` | 30 → 44 | 500 | −0.03em | |
@@ -123,37 +122,31 @@ steps up to `#171412` so it still reads apart.
 4px base. Steps: `4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 176`.
 
 - **Grid:** 12 columns, 24px gutter, max content width **1240px**, page padding 32px desktop / 20px mobile.
-- **Section rhythm:** 128px vertical padding desktop, 76px mobile.
-- **Breakpoints:** the Tailwind tokens are `sm 680 · md 900 · lg 1040 · xl 1240`; the Arabic desktop hero also has a targeted adjustment from 768px.
-- Asymmetry is the signature: content sits on a 7/5 or 8/4 split, not centred boxes.
+- Section padding is 64px top and bottom, rising to 96px from `md`.
+- Tailwind breakpoints are `sm 680 · md 900 · lg 1040 · xl 1240`. Both languages
+  switch to a two-column hero at 768px.
+- Use a 7/5 or 8/4 split for asymmetric sections.
 
 ### 3.1 Ledger hero and section rhythm
 
-- Hero: a scroll story. On the first screen, centred from `lg`: a status line
-  (jade dot, "Taking new projects", role and place), the headline (40 → 64px,
-  three lines), the intro and two actions, and one phone (`device` frame)
-  rising from the bottom edge between the two halves of the ledger strip, a
-  hairline `<dl>` (reviews and jobs, clients in, most clients in, shipping
-  since) with mono values derived from `content/`. Scrolling pins the stage for
-  three screens: the intro lifts away, the phone settles in the middle, and its
-  screen changes from Lpermis to AYCO to Mutabbib while each project's category,
-  name and line sit on the start side and its result on the end side (below the
-  phone on a phone). Three hairline marks show which project is up; the current
-  one is copper. Without scroll-driven animations, or with reduced motion, the
-  same content stands as a finished page: intro, then the phone beside the three
-  projects, then the ledger. The hero is written for a client: no employer and
-  no current role.
-- On a 360x640 phone the primary action stays on the first screen in both
-  languages. Below `md` the hero's top padding is 112px and the gap under the
-  headline 32px.
-- Sections sit flush, 120px vertical padding desktop and 80px mobile, divided by
-  hairlines. The order is the client's: the offer, the proof, who does the
+- Start with availability and location, a three-line service headline, a
+  short introduction, then Chat on WhatsApp and See the work. Keep both
+  actions together where they fit and the primary action above the fold at
+  360×640 in both languages.
+- At 768px and up the intro sits beside the Lpermis booking screen. A
+  wireframe and circuit drawing sit behind it on a dotted grid. All three
+  layers share one angle. Arabic reverses the columns while keeping the
+  artwork and its caption in their original orientation. On a phone the
+  drawing follows the actions.
+- The ledger is a ruled `<dl>` of four figures derived from the portfolio
+  data. It sits below both columns and wraps to two rows on a phone. All
+  elements remain in normal flow as the page scrolls.
+- Sections meet at hairlines. The order is the client's: the offer, the proof, who does the
   work, how to get in touch. Grounds alternate: hero paper, Services band,
   Projects paper, Reviews band, About paper, Experience band, Skills paper,
   Contact ink band. Nothing sits between the hero and Services: no technology
   strip and no proof line, because the hero carries the review total itself.
-- Every section title is preceded by its Ledger number. Nothing else on the
-  page uses `01–07`.
+- A short hairline separates each section number from its label.
 
 ---
 
@@ -167,9 +160,9 @@ steps up to `#171412` so it still reads apart.
 | `--r-xl` | 28px (hero panels, media) |
 | `--r-pill` | 999px (status chips, nav) |
 
-**Elevation is drawn with hairlines and surface steps.** A soft neutral
-`--color-shadow` appears only on what floats: the nav island and its sheet,
-the hero figure, the map tooltip. No coloured shadows, no glow, no grain.
+**Elevation is drawn with hairlines, offsets and surface steps.** Use
+`--color-shadow` sparingly for depth on the phone frame and map tooltip.
+Keep the header flat, with a single bottom rule.
 
 ---
 
@@ -180,24 +173,24 @@ the hero figure, the map tooltip. No coloured shadows, no glow, no grain.
 |---|---|---|---|
 | **Primary** | copper fill, `on-copper` label, `--r-md`, 600 weight | `copper-bright` | `copper-dim` |
 | **Ghost** | transparent, 1px `line-strong`, bone label | border `bone` | — |
-| **Ink** | `bone` fill, `ink-900` label, pill (the island's WhatsApp button) | `bone-70` | — |
+| **Ink** | `bone` fill, `ink-900` label, pill (the header's WhatsApp button) | `bone-70` | — |
 
-Height 44px min (touch target), icon 18px, gap 8px.
+Compact buttons have a minimum height of 44px. Standard actions start at
+48px and rise to 52px at `sm`. Allow an 8px gap between icon and label.
 
 ### Cards
 Use the `--ink-700` surface, `--r-lg` radius, and a neutral hairline. Interactive cards use a stronger hairline or a surface step to show state.
 
 ### Navigation
-- **Island.** A fixed 56px pill, centred, on `ink-800` with a hairline and the
-  soft shadow: the mark, the section toggle (progress ring, active section,
-  `n/7`), the section links that slide open beside it (with the auto / light / dark theme toggle),
-  the language switch and the ink WhatsApp button, which opens the chat with a
-  first line written. The language switch shows at every width. The progress
-  ring is a conic gradient fed by a `--progress` variable written in a rAF
-  scroll callback, with no React state. Below `lg` the links open as a sheet
-  under the island (numbered rows, theme). Below `sm` the `n/7` counter hides
-  and the section label truncates before the island can overflow. Escape closes
-  the sheet and returns focus.
+- **Header.** The sticky header uses `ink-900`. Its height including the
+  hairline is 69px, rising to 81px at `lg`. Language and the ink WhatsApp
+  action stay visible. Add the wordmark from `sm`. From `lg`, show all seven
+  section links and the theme toggle.
+- **Menu.** Below `lg`, show Menu at the top of the page, then the active
+  section with a progress ring where space permits. Show the counter from
+  `sm`. The menu opens a sheet with numbered links and a theme control.
+  Escape closes it and restores focus to the toggle. Without JavaScript
+  show the section links in a second row and let the header scroll away.
 - **Rail.** From 1600px, a fixed column at the inline start lists
   `01 Services … 07 Contact`, the active one in full `bone`.
 
@@ -235,10 +228,11 @@ work, process.
 
 - **Offers.** 4/8 split: number, title, blurb and a ghost "Send me your idea"
   link on the start side (sticky from `lg`); four offer cards in a two-column
-  hairline grid on the end side. Each card answers in order: title, who it is
+  hairline grid on the end side. Each card includes a line icon, title, who it is
   for (caption), one-line body, Includes (three dash-marked lines), Seen in
   (underlined in-page links to projects or roles that did that work), and Ask
   about this, which opens WhatsApp with a first line written for that offer.
+  Offers with a full page also have a separate text link to it.
 - **Ways to work together.** A three-column hairline grid on `ink-900`
   (fixed scope, by the hour, a seat on your team), each with hairline chip
   links to the channels that suit it.
@@ -255,8 +249,8 @@ For work with no public listing (AYCO). Must read as deliberate, never as a brok
 - Shares the featured-panel layout, screens included. What stays its own is below.
 - **Dashed** hairline border, `--ink-800` fill — the border itself says "unlisted".
   Every other card is solid.
-- Store buttons are **replaced, not removed**: a capability ledger (offline visits / Arabic reports /
-  devices per batch) occupies the slot the links hold on every other card.
+- A ledger shows the client team's estimated reduction in reporting time,
+  devices per batch and photos per report in the space used for store links.
 - Closed by default like every featured panel. Its highlights are the depth, so
   absence of links must read as more behind the click, not less.
 - Names private delivery explicitly. Do not claim an NDA without evidence.
@@ -270,7 +264,8 @@ highlights, stack and application ID unfold under it.
 - Full width on a 5/7 split from `md`, with the art changing sides from one panel
   to the next. Surface `--ink-700`, `--r-lg`, `e1`. Hover warms the border
   (Tier 3), and it stays warm while open.
-- The whole face opens it, store links excepted. Panels open independently and
+- The face opens the details. Store and case-study links remain independent.
+  Below `sm` the screenshot strip accepts swipes. Panels open independently and
   nothing recedes: §6.1's dimming belongs to the gallery alone.
 - Closed details stay in the DOM so the copy is in the served HTML. CSS hides
   them before hydration, then they become `inert`; without JavaScript every
@@ -335,16 +330,11 @@ Fiverr's "World Domination" panel, for all five marketplaces at once.
   immediately at their natural height.
 - Interactive controls use brief colour, opacity, or border transitions. Map
   transitions communicate a change of filter or the country being inspected.
-- The nav island's links slide open (max-width and opacity, 420ms).
 - **Hero entrance** (`.enter`): status line, the phone and the ledger strip
-  rise 8px at full opacity, 40ms apart. The headline, the intro and the two
+  rise 8px at full opacity on a 40ms stagger scale. The headline, the intro and the two
   actions only move (`.rise-lcp`), so the headline stays the LCP element and
-  the primary action is visible from the first frame.
-- **Hero scroll story**: scroll-driven, linear to the scroll position, so it
-  is always exactly as far along as the reader. Lift 0–18%, then one project
-  per third: its screen crossfades in the phone, its line slides in from the
-  start side and its result from the end side (both rise from below on a
-  phone). Reduced motion and unsupported browsers get the static finished page.
+  the primary action is visible from the first frame. It is the hero's only
+  motion: the scroll story was removed in December 2026.
 - **Scroll reveal** (`[data-reveal]`): section headers, About blocks, timeline
   rows, featured panels, skill plates, review cards and the Contact columns
   fade up once on first view, 70ms apart within a group. Hairline grids reveal
@@ -373,6 +363,15 @@ Ledger is built in both themes and both languages.
 ---
 
 ## Change log
+
+**v3.2 — December 2026.** The Lpermis screen and its wireframe sit beside
+the service headline. The ledger spans the width below them. Section links
+are visible on desktop, and service and case-study pages share their
+contact and review controls.
+
+**v3.1 — December 2026.** The hero's scroll story is gone: the first screen
+looks as it did, with one phone (Lpermis), and the page scrolls on into
+Services with nothing pinned.
 
 **v3.0 — November 2026.** Ledger: light default with the Obsidian dark theme on
 a toggle, ink band for Contact and the footer, wide Archivo display, nav island

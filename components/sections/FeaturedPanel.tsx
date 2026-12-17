@@ -53,8 +53,8 @@ export function FeaturedPanel({
   const media = project.media;
   const params = projectParams(project, "featured");
   const plateClass = cn(
-    // Below `sm` the strip scrolls, so it has to sit above the stretched toggle.
-    "relative z-10 order-first border-line sm:z-auto",
+    // Let phones swipe the strip. Once all screens fit, clicks open the details.
+    "relative z-10 order-first border-line sm:pointer-events-none sm:z-auto",
     flip ? "md:border-e" : "md:order-none md:border-s",
   );
 
@@ -159,10 +159,10 @@ export function FeaturedPanel({
               {project.ledger.map((entry) => (
                 <div
                   key={entry.label}
-                  className="flex flex-col-reverse justify-end gap-2 bg-ink-800 p-4"
+                  className="flex flex-col-reverse justify-end gap-2 bg-ink-800 p-2.5 sm:p-4"
                 >
                   <dt className="text-caption text-bone-52">{entry.label}</dt>
-                  <dd className="tabular font-mono text-h2 text-bone">{entry.value}</dd>
+                  <dd className="tabular font-mono text-h3 text-bone sm:text-h2"><bdi dir="ltr">{entry.value}</bdi></dd>
                 </div>
               ))}
             </dl>

@@ -78,7 +78,7 @@ w(
 );
 w("- Ledger strip:");
 w(`  - ${copy.hero.ledger.reviews}: ${copy.hero.ledger.reviewsValue} · ${copy.hero.ledger.clients}: ${copy.hero.ledger.clientsValue} · ${copy.hero.ledger.topCountry} · ${copy.hero.ledger.since}`);
-w(`- Figure: ${copy.hero.figureCaption} (${copy.hero.promos.map((p) => p.slug).join(", ")})`);
+w(`- Phone: ${copy.hero.phone.alt}`);
 w();
 w("---");
 w();

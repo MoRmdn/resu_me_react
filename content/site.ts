@@ -15,7 +15,7 @@ export const site = {
   /** How the brand is spelled across the profiles, for `alternateName`. */
   alternateNames: ["MoRmdn", "mormdn", "محمد رمضان"],
   designCodename: "Obsidian & Copper",
-  designVersion: "v2.1",
+  designVersion: "v3.2",
 
   /**
    * When the page's content last actually changed. Feeds both the sitemap's
@@ -27,7 +27,7 @@ export const site = {
    * and a lastmod that always says today is a lastmod Google learns to ignore.
    * Bump this when the content genuinely changes.
    */
-  contentLastChanged: "2026-11-28",
+  contentLastChanged: "2026-12-17",
 } as const;
 
 export const contact = {
@@ -126,7 +126,7 @@ export const metrics = {
  * proof (work, then reviews), who does the work, and how to get in touch.
  *
  * This array is the one source of that order. `PortfolioPage` renders the
- * sections from it, the nav island, sheet and rail list it, and each section's
+ * sections from it, the header, sheet and rail list it, and each section's
  * Ledger number comes from `sectionNumber`. To move a section, move its line.
  */
 export const navSections = [

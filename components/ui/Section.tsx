@@ -24,17 +24,32 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "relative w-full scroll-mt-24",
+        "relative w-full",
         tone === "ink-800" ? "bg-ink-800" : "bg-ink-900",
         border && "border-t border-line",
-        "py-20 md:py-30",
+        "py-16 md:py-24",
         className,
       )}
     >
-      <div className={cn("mx-auto w-full max-w-content px-5 md:px-8", innerClassName)}>
+      <div className={cn("mx-auto w-full px-5 md:px-8", innerClassName ?? "max-w-content")}>
         {children}
       </div>
     </section>
+  );
+}
+
+type TitleProps = {
+  index: number;
+  eyebrow: string;
+  headline: React.ReactNode;
+};
+
+export function SectionTitle({ index, eyebrow, headline }: TitleProps) {
+  return (
+    <>
+      <Eyebrow index={index}>{eyebrow}</Eyebrow>
+      <h2 className="mt-4 text-display-l">{headline}</h2>
+    </>
   );
 }
 
@@ -50,11 +65,7 @@ export function SectionHeader({
   aside,
   className,
   headingClassName,
-}: {
-  /** Ledger number, 1-based, in nav order. */
-  index?: number;
-  eyebrow: string;
-  headline: React.ReactNode;
+}: TitleProps & {
   note?: string;
   aside?: React.ReactNode;
   className?: string;
@@ -63,8 +74,7 @@ export function SectionHeader({
   return (
     <div data-reveal className={cn("flex flex-wrap items-end justify-between gap-x-10 gap-y-4", className)}>
       <div className={headingClassName ?? "max-w-[40rem]"}>
-        <Eyebrow index={index}>{eyebrow}</Eyebrow>
-        <h2 className="mt-4 text-display-l">{headline}</h2>
+        <SectionTitle index={index} eyebrow={eyebrow} headline={headline} />
       </div>
       {aside ?? (note ? <p className="pb-2 font-mono text-[0.8125rem] text-bone-52 tabular">{note}</p> : null)}
     </div>

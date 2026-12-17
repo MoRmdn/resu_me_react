@@ -2,7 +2,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Section label with its Ledger number (01 Services … 07 Contact), the page's
- * signature. Sentence case, 13px, bone-52 — the contrast floor.
+ * signature. A short rule separates the number from the label.
  */
 export function Eyebrow({
   children,
@@ -17,9 +17,11 @@ export function Eyebrow({
   as?: "p" | "span" | "div";
 }) {
   return (
-    <Tag className={cn("eyebrow flex items-baseline gap-3 text-bone-52", className)}>
+    <Tag className={cn("eyebrow flex items-center gap-3 text-bone-70", className)}>
       {index !== undefined && (
-        <span className="font-mono tabular">{String(index).padStart(2, "0")}</span>
+        <span className="inline-flex items-center gap-3 font-mono tabular after:h-px after:w-9 after:bg-bone-38">
+          {String(index).padStart(2, "0")}
+        </span>
       )}
       <span>{children}</span>
     </Tag>

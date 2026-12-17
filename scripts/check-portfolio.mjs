@@ -20,10 +20,24 @@ for (const locale of ["en", "ar"]) {
   assert.ok(html.includes(`href="https://mormdn.com/${prefix}"`), "Self canonical is present");
   assert.match(html, /hrefLang="en"/i);
   assert.match(html, /hrefLang="ar"/i);
-  const wall = html.slice(
-    html.indexOf('<section id="reviews"'),
-    html.indexOf('<section id="contact"'),
-  );
+  const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map(([, id]) => id);
+  assert.equal(sections[0], "top");
+  const links = [...html.matchAll(/<a href="#([^"]+)"[^>]*data-track-params="([^"]*)"/g)]
+    .filter(([, , params]) => JSON.parse(decode(params)).nav_location === "header")
+    .map(([, id]) => id);
+  assert.deepEqual(links, sections, "The header and homepage use the same section order");
+  assert.equal(links.length, 8, "Home plus seven numbered sections");
+  const section = (id) => {
+    const start = html.indexOf(`<section id="${id}"`);
+    assert.notEqual(start, -1, `Missing section ${id}`);
+    const next = html.indexOf('<section id="', start + 1);
+    return html.slice(start, next < 0 ? html.indexOf("</main>", start) : next);
+  };
+  const hero = section("top");
+  assert.equal((hero.match(/<img /g) ?? []).length, 1, "One hero phone");
+  assert.match(hero, /<img [^>]*loading="eager"/);
+  assert.match(hero, /<a href="#projects"/);
+  const wall = section("reviews");
   // A review a project claims is shown in that project's details, so the
   // cards are counted over the whole page, not only the Reviews section.
   const cards = [...html.matchAll(/<article class="review-card"[\s\S]*?<\/article>/g)].map(
@@ -34,10 +48,7 @@ for (const locale of ["en", "ar"]) {
   const initialIds = [...(initial?.matchAll(/data-review="([^"]+)"/g) ?? [])].map((m) => m[1]);
   assert.equal(initialIds.length, 6, "Six reviews precede the disclosure");
 
-  const projectSection = html.slice(
-    html.indexOf('<section id="projects"'),
-    html.indexOf('<section id="skills"'),
-  );
+  const projectSection = section("projects");
   // Attribute order is React's, and data-reveal now precedes id.
   const articleAt = (slug) => projectSection.search(new RegExp(`<article[^>]*\\sid="${slug}"`));
   assert.ok(!projectSection.includes("testimonial-list"), "No testimonial block inside Projects");
@@ -63,8 +74,19 @@ for (const locale of ["en", "ar"]) {
   for (const [tag] of html.matchAll(/<div\b[^>]*class="disclosure[^"]*"[^>]*>/g)) {
     assert.ok(!/\binert(?:=|\s|>)/.test(tag), `No server-rendered inert: ${tag.slice(0, 100)}`);
   }
-  for (const element of html.matchAll(/<(?:a|button|summary)\b[^>]*>/g)) {
-    assert.match(element[0], /data-track=/, `Tracked control: ${element[0].slice(0, 80)}`);
+  // Exercise the shared action components everywhere the homepage links to them.
+  const subpages = new Set([...html.matchAll(/<a href="(\/(?:ar\/)?(?:projects|services)\/[^"]+\/)"/g)].map(([, path]) => path));
+  assert.ok(subpages.size > 0, "Links to service and case study pages");
+  for (const path of [`/${prefix}`, ...subpages]) {
+    const page = path === `/${prefix}` ? html : await readFile(join("out", path, "index.html"), "utf8");
+    for (const [element] of page.matchAll(/<(?:a|button|summary)\b[^>]*>/g)) {
+      assert.match(element, /data-track=/, `Tracked control: ${element.slice(0, 80)}`);
+    }
+    const drafts = [...page.matchAll(/<a href="(https:\/\/wa\.me\/[^"]*)"/g)];
+    assert.ok(drafts.length >= 2, `WhatsApp in the header and page body at ${path}`);
+    for (const [, url] of drafts) {
+      assert.ok(new URL(decode(url)).searchParams.get("text")?.trim(), `Prefilled WhatsApp link at ${path}`);
+    }
   }
   for (const [, params] of html.matchAll(/data-track-params="([^"]*)"/g)) {
     const data = JSON.parse(decode(params));
@@ -82,16 +104,17 @@ for (const locale of ["en", "ar"]) {
   const privacy = await readFile(`out/${prefix}privacy/index.html`, "utf8");
   assert.match(privacy, /content="noindex, follow"/);
   assert.match(privacy, new RegExp(`lang="${locale}"`));
+  assert.match(privacy, /<header id="top"/, "The privacy footer has a top target");
+  assert.match(privacy, /href="mailto:[^"]+\?subject=[^"]+"/, "Privacy email has a subject");
   assert.ok(!html.includes("Apps live on both stores"));
 }
 const english = await readFile("out/index.html", "utf8");
-assert.ok(english.indexOf('id="social-proof"') < english.indexOf('id="about"'));
 assert.match(english, /The problem/);
 assert.match(english, /My responsibility/);
 assert.match(english, /Key decisions/);
 assert.match(english, /The result/);
 const llms = await readFile("out/llms.txt", "utf8");
-assert.match(llms, /Offline-ready visits/);
+assert.match(llms, /Signed PDF reports with photos, written during the visit, in batches of up to 500 devices/);
 assert.match(llms, /Private client · no public listing/);
 console.log(
   `Verified both locales, all ${reviews.length} verbatim reviews, tracked controls, static links and project stories.`,

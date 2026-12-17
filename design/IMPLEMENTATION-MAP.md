@@ -28,16 +28,16 @@ size to reach `em`. `-3.8` on 96px became `-0.04em`.
 
 | Band | File | Ground |
 |---|---|---|
-| Hero | `components/sections/Hero.tsx` | ink-900 |
+| Hero | `components/sections/Hero.tsx` and `HeroDevice.tsx` | ink-900 |
 | Services | `components/sections/Services.tsx` | ink-800 |
 | Projects | `components/sections/Projects.tsx` | ink-900 |
-| Reviews | `components/sections/Reviews.tsx` | ink-800 |
+| Reviews | `components/sections/Reviews.tsx` and `components/ui/ReviewGrid.tsx` | ink-800 |
 | About | `components/sections/About.tsx` | ink-900 |
 | Experience | `components/sections/Experience.tsx` | ink-800 |
 | Skills | `components/sections/Skills.tsx` | ink-900 |
 | Contact | `components/sections/Contact.tsx` | ink band (`.band`) |
 | Footer | `components/sections/Footer.tsx` | ink band (`.band`) |
-| Nav | `components/sections/Nav.tsx` | island (ink-800) + section rail |
+| Nav | `components/sections/Nav.tsx` | sticky header (ink-900) + section rail |
 
 The rows above are in page order, which is `navSections` in `content/site.ts`.
 Bands sit flush, divided by hairlines. The Ledger reference is direction A of
@@ -52,15 +52,12 @@ ink-900 — under the 4.5:1 the design system itself requires for body text.
 had been `bone-38` and carried information moved up to `bone-52` too.
 
 `--bone-38` and `--bone-28` are kept but are now **decoration only**, which is
-what §Colour always said about `bone-28`. They survive on dividers, the nav
-underline, the accordion node border, and the project card index — and where
-they render as text the element is `aria-hidden`, so "decorative" is enforced
-rather than asserted.
+what §Colour always said about `bone-28`. They appear on dividers and the
+hero drawing. Mark decorative text `aria-hidden`.
 
 **Accent allocation.** The hero and Contact each use copper for their primary
-action. The island's WhatsApp button is ink-solid, not the artboard's copper, because it
-shares the first viewport with the hero CTA. The map uses copper to encode
-client locations.
+action. The header uses the ink variant of `WhatsAppLink` so that the hero
+action stands out. The map uses copper to encode client locations.
 
 **Ledger departures.** Light copper and jade are a step darker than the
 artboard (`#A3460F`, `#0B655A`) to hold 4.5:1 as text. The artboard's "UTC+3"
@@ -69,11 +66,11 @@ is dropped (Egypt is UTC+2 half the year) and every figure comes from
 touch the content column. Skill plates carry no number: `01–07` is reserved
 for sections.
 
-## Motion inventory (v2.1)
+## Motion inventory
 
 | Behaviour | Where | Reduced motion |
 |---|---|---|
-| Headline entrance | `.rise-lcp` | In place at first paint |
+| Hero entrance | `.rise-lcp`, `.enter` | In place at first paint |
 | Mobile sheet entrance | `Nav.tsx` | In place on opening |
 | Map filter and active country | `ClientMapExplorer`, `.map-*` | Immediate state |
 | Review export wall | `scripts/export-review-cards.mjs` | Horizontal scroller |
@@ -93,7 +90,7 @@ assert, no ticker guards.
   stat grid, the skills table, and the contact link panel get their 1px rules.
 - **Wide content scrolls inside its own container.** The page body must never
   scroll horizontally; the mobile project screenshot strips scroll within their own containers.
-- **Collapsed accordion panels stay rendered** and take `inert`. Conditional
+- **Collapsed accordion panels stay rendered** and take `inert` after hydration. Conditional
   rendering would strip the achievement bullets out of the page source, which
   is the one thing this rebuild exists to prevent.
 
@@ -160,7 +157,8 @@ background directly**:
 `bezel: false` on MisMar because the supplied mockup already carries its own
 device frame; drawing a second one around it looks like a mistake.
 
-The promos keep their baked Arabic headlines. They are evidence of shipping
+The separate homepage hero uses a CSS crop of the Lpermis booking screen
+inside `.device-screen`. The project promos keep their baked Arabic headlines. They are evidence of shipping
 RTL products for Arabic-speaking markets, which is a differentiator, and Plate
 04 exists precisely so another designer's composition is shown whole.
 
@@ -184,4 +182,4 @@ the Arabic/French/English switch. Vet any replacement the same way.
 
 The English and Arabic route groups each own a root layout. `components/DocumentShell.tsx` supplies fonts, metadata, JSON-LD and analytics; `PortfolioPage` and `PrivacyPage` share the actual page composition. Content dictionaries under `content/*-i18n.ts` supply translated presentation data, while source identifiers and URLs remain shared.
 
-A project's `reviewId` puts its one client review inside that project's details. `Reviews` renders the canonical static review grid and native disclosure; review exports deduplicate by the stable review ID. `ReviewCard` retains the verbatim source quote behind a labelled translation. Mobile Skills compact below 768px without removing capabilities.
+A project's `reviewId` puts its one client review inside that project's details. The homepage and service pages use `ReviewGrid` for static lists and a native disclosure; review exports deduplicate by the stable review ID. `ReviewCard` retains the verbatim source quote behind a labelled translation. Mobile Skills compact below 768px without removing capabilities.

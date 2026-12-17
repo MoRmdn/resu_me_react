@@ -11,17 +11,15 @@ import { contact, metrics, site } from "./site";
 export const hero = {
   place: String(site.location),
   status: "Taking new projects",
-  role: "Software engineer",
   // Names the three things a business asks for, in the words of the Services
   // offers. Plain websites are not claimed here until they are an offer.
   // What is built comes first, because that is the word a visitor scans for.
-  headline: ["Mobile apps, dashboards and internal systems, built Arabic‑first"],
-  // The proof a client can check: the marketplace totals, not the employer count.
-  intro: `I'm ${site.name}. ${metrics.yearsExperience} years building mobile and web products for businesses, with ${reviewTotal} reviews and completed jobs from clients on ${reviewPlatforms.length} marketplaces.`,
+  headline: ["Mobile apps,", "dashboards &", "internal systems"],
+  intro: `I’m ${site.name}, a software engineer with ${metrics.yearsExperience} years of experience building Arabic‑first products for businesses.`,
   // Ledger leads with the conversation, because WhatsApp is the stated
   // first-choice channel; the work is the quieter second action. The label
   // names the channel, and Hero.tsx prefills contactCopy.whatsappMessage.
-  primaryCta: { label: "Message me on WhatsApp", href: "https://wa.me/201281100168" },
+  primaryCta: { label: "Chat on WhatsApp" },
   secondaryCta: { label: "See the work", href: "#projects" },
   resumeCta: { label: "Download CV", href: contact.resumeUrl },
   /**
@@ -31,22 +29,21 @@ export const hero = {
    * employer and no client total: clients.json counts a client once per site.
    */
   ledger: {
-    reviews: "Reviews and jobs",
-    reviewsValue: `${reviewTotal} on ${reviewPlatforms.length} marketplaces`,
-    clients: "Clients in",
-    clientsValue: `${clientCountries.length} countries`,
+    reviews: `Reviews and jobs on ${reviewPlatforms.length} marketplaces`,
+    reviewsValue: String(reviewTotal),
+    clients: "Client countries",
+    clientsValue: String(clientCountries.length),
     topCountry: "Most clients in",
     since: "Shipping since",
   },
-  figureCaption: "Screens from three shipped apps",
-  /** The three promos in the hero figure, by project slug. */
-  promos: [
-    { slug: "lpermis", file: "lpermis-promo", width: 1200, height: 2601, alt: "Lpermis store promo, a booking screen under an Arabic headline" },
-    // AYCO is private: its home screen stands in for store art. Only the home,
-    // batch and settings screens are safe to show (no client data).
-    { slug: "ayco", file: "ayco-screen-1", width: 1200, height: 2600, alt: "AYCO home screen, headlined paperless maintenance reports" },
-    { slug: "mutabbib", file: "mutabbib-promo", width: 1200, height: 2601, alt: "Mutabbib store promo, a hospital directory under an Arabic headline" },
-  ],
+  /** The hero uses the booking screen inside the Lpermis store promo. */
+  phone: {
+    file: "lpermis-promo",
+    width: 1200,
+    height: 2601,
+    alt: "Lpermis driving lesson booking screen in Arabic",
+    caption: "Lpermis",
+  },
 };
 
 /**
@@ -428,7 +425,7 @@ export const privacyCopy = {
   intro:
     "This is the portfolio of Mohamed Ramadan. It uses Google Analytics to understand how people use the page, mainly which projects hold their attention.",
   updated: "Last updated 6 November 2026",
-  backLabel: "Back to the portfolio",
+  emailSubject: "Privacy question from mormdn.com",
   choiceTitle: "Your choice",
   choiceBody:
     "You can change your mind here at any time. Declining stops analytics in this browser and removes its cookies. Visitors in the EU, UK and Switzerland are asked first; until they accept, no analytics cookies are set.",

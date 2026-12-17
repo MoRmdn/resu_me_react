@@ -1,8 +1,7 @@
 import { stagger } from "@/lib/motion";
 import type { LocaleProps } from "@/content/locale";
 import { getCopy, ui } from "@/content/copy-i18n";
-import { Section } from "@/components/ui/Section";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Section, SectionTitle } from "@/components/ui/Section";
 
 import { getProfile } from "@/content/profile-i18n";
 import { sectionNumber } from "@/content/site";
@@ -21,8 +20,7 @@ export function About({ locale = "en" }: LocaleProps) {
       <div className="grid gap-14 lg:grid-cols-[4fr_7fr] lg:gap-16">
         <div className="flex flex-col gap-10">
           <div data-reveal>
-            <Eyebrow index={sectionNumber("about")}>{about.eyebrow}</Eyebrow>
-            <h2 className="mt-4 text-display-l">{about.headline.join(" ")}</h2>
+            <SectionTitle index={sectionNumber("about")} eyebrow={about.eyebrow} headline={about.headline.join(" ")} />
           </div>
 
           <div data-reveal style={stagger(1)}>

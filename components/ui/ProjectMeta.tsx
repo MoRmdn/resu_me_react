@@ -39,7 +39,7 @@ export function CaseStudyLink({
   );
 }
 
-/** Numbered detail bullets. The numerals are decoration, so bone-28 is fine. */
+/** Short rules keep the Ledger numbers exclusive to sections. */
 export function HighlightList({
   highlights,
   className,
@@ -49,14 +49,12 @@ export function HighlightList({
 }) {
   return (
     <ol className={cn("border-t border-line", className)}>
-      {highlights.map((h, n) => (
+      {highlights.map((h) => (
         <li
           key={h}
-          className="grid grid-cols-[34px_1fr] gap-3 border-b border-line py-3.5 text-caption text-bone-70 last:border-b-0"
+          className="flex gap-3 border-b border-line py-3.5 text-[0.9375rem] text-bone-70 last:border-b-0"
         >
-          <span aria-hidden className="font-mono text-bone-28">
-            {String(n + 1).padStart(2, "0")}
-          </span>
+          <span aria-hidden className="mt-[0.8em] h-px w-3 shrink-0 bg-bone-52" />
           <span>{h}</span>
         </li>
       ))}
@@ -285,7 +283,7 @@ function ExternalButton({
       variant="ghost"
       external
       track={track}
-      className="px-5 py-2.5 text-[0.875rem]"
+      compact
     >
       {label} <span aria-hidden>&#8599;</span>
       <span className="sr-only">{ui[locale].external}</span>

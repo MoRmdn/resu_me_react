@@ -1,8 +1,7 @@
 import { stagger } from "@/lib/motion";
 import type { LocaleProps } from "@/content/locale";
 import { getCopy } from "@/content/copy-i18n";
-import { Section } from "@/components/ui/Section";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Section, SectionTitle } from "@/components/ui/Section";
 import { getSkills } from "@/content/profile-i18n";
 import { coreSkills } from "@/content/skills";
 import { sectionNumber } from "@/content/site";
@@ -20,8 +19,7 @@ export function Skills({ locale = "en" }: LocaleProps) {
     <Section id="skills" tone="ink-900">
       <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-16">
         <div data-reveal>
-          <Eyebrow index={sectionNumber("skills")}>{skillsCopy.eyebrow}</Eyebrow>
-          <h2 className="mt-4 text-display-l">{skillsCopy.headline}</h2>
+          <SectionTitle index={sectionNumber("skills")} eyebrow={skillsCopy.eyebrow} headline={skillsCopy.headline} />
           <p className="mt-5 max-w-[36ch] text-body text-bone-70">{skillsCopy.blurb}</p>
         </div>
 

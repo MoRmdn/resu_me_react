@@ -51,6 +51,7 @@ npm run dev
 |---|---|
 | `npm run dev` | dev server on :3000 |
 | `npm run build` | static export to `out/` |
+| `npm run check:portfolio` | check both languages in the latest export, including navigation, reviews, contact links and project stories |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | eslint |
 | `npm run analytics:docs` | regenerate `docs/ANALYTICS-EVENTS.md` from the catalog; `-- --check` validates it (CI runs this) |
@@ -93,7 +94,7 @@ app/
 components/
 ├── analytics/        AnalyticsRoot, ConsentNotice
 ├── brand/            MoRmdnMark, MoRmdnLockup — SVG, geometry locked
-├── ui/               Section, Eyebrow, Button, Tag, ReviewCard
+├── ui/               Section, Eyebrow, Button, WhatsAppLink, Tag, ReviewCard, ReviewGrid
 └── sections/         one file per band of the page
 content/              every word and number the site renders
 lib/                  firebase, hooks, cn; paths, seo and page-metadata (titles),
@@ -197,7 +198,7 @@ change that adds or changes something a visitor can interact with.
 - Before calling something done, run:
 
   ```bash
-  npm run typecheck && npm run lint && npm run analytics:docs -- --check && npm run agents:check && npm run build
+  npm run typecheck && npm run lint && npm run analytics:docs -- --check && npm run agents:check && npm run build && npm run check:portfolio
   ```
 
 ---
@@ -258,38 +259,22 @@ a 40ms stagger. So the headline is eligible for LCP as soon as it paints, a way
 to get in touch is on screen before any animation runs, and the entrance is
 over 640ms after first paint. Do not give either class an opacity keyframe or a
 longer delay: `.enter` used to fade in over 1.4s, which kept the status line
-and the promos off the first paint and was the page's last visual change. Only
-the first screen in the hero's phone loads eagerly; the other two are lazy,
-because they only show once the story scrolls (and never in the fallback).
+and the promos off the first paint and was the page's last visual change. The
+hero's one phone image loads eagerly: it is on the first screen.
 
-**The hero is a scroll story, and it is CSS only.** `Hero.tsx` is a server
-component; `.hero-story` in `globals.css` does the rest. Its base rules are the
-finished page (intro, one phone beside the three projects, ledger strip), which
-is what crawlers, print, reduced motion and browsers without scroll-driven
-animations (Firefox today) get. Only inside
-`@supports (animation-timeline: view())` and `prefers-reduced-motion:
-no-preference` does the track become `400svh` with a sticky stage. Traps:
+**The hero is static.** `Hero.tsx` and `HeroDevice.tsx` render on the server.
+From 768px the intro and the phone sit side by side above four ledger cells.
+On narrower screens the phone follows the actions and the figures form two
+rows. Keep the ledger in normal flow so the intro can grow at higher zoom or
+on short screens. Mohamed retired the pinned, scroll-driven phone slider in
+December 2026. Keep one phone and finish all entrance motion within 640ms.
 
-- Every effect reads one view timeline, `--hero-story`, on the track's
-  `contain` range, so keyframe ranges are shares of three screens of scrolling
-  (0–18% lift, then one project per third). Change the track height and every
-  range shifts with it.
-- `view-timeline-inset: 0px` is required. The default inset is the page's
-  `scroll-padding-top` (96px, for anchors under the nav), which started the
-  story before any scrolling and left the intro 30% faded at the top.
-- The phone's resting place is never measured: the lift translates by
-  `-100% + gap + phone`, its own height less the phone, so the phone lands one
-  gap under the top padding whatever the intro's height. Keep the phone's
-  height exact (`--phone-h`) or it lands off.
-- The ledger sits outside the track (on a phone it follows the story in flow),
-  so the section carries `timeline-scope: --hero-story` for its desktop fade.
-- The chapters are `hero.promos`, in that order, with each project's
-  `category`, `country`, `description` and `achievement` from `content/`. An
-  achievement that opens on a figure ("25% increase…") sets the figure large;
-  any other is set as written. Arabic results use weight 500: Plex Arabic has
-  no 600.
-- No load animation may outlast the 640ms above: a 1.2s rise for the phone was
-  tried in design and dropped for that reason.
+**The phone uses one real Lpermis picture.** Decorative SVG guides, circuit
+and wireframe share a 600 × 560 drawing area with the
+device. Keep the drawing left-to-right in both languages. The CSS crop in
+`.device-screen` fits the booking screen in `hero.phone` specifically. If the
+promo changes, recheck that crop and the localized alt text. Projects still
+shows the full store artwork.
 
 **The pages below the homepage are a closed set.** `assertClosedSet` in
 `lib/closed-set.ts` runs from `app/sitemap.ts` on every build and fails it when
@@ -330,14 +315,15 @@ channel of the old build tested in the same minutes. Locally, measure against
 the `portfolio-hosting` launch entry, which serves `out/` with compression and
 `firebase.json`'s headers.
 
-**A sub-page's contact button paints on the first frame too.** The service and
-case-study heroes put their WhatsApp button and the review total under
-`.rise-lcp`, not `.enter`, for the same reason as the homepage hero.
+**A sub-page's contact button paints on the first frame too.** Keep the
+service and case-study WhatsApp action in the first screen at 360×640 in
+both languages. The buttons use `.rise-lcp` and the marketplace total uses
+the shared `ReviewLink`.
 
 **The homepage is ordered for a client, and the order has one source.**
 `navSections` in `content/site.ts` is the order: Services, Projects, Reviews,
 then About, Experience and Skills (who does the work), then Contact.
-`PortfolioPage` maps over it, the nav island, sheet and rail list it, and every
+`PortfolioPage` maps over it, the header, sheet and rail list it, and every
 section takes its Ledger number from `sectionNumber(id)`. To move a section,
 move its line there and re-check that the `ink-900` / `ink-800` grounds still
 alternate. Never hard-code an `index`. Do not put a CV band (About, Experience,
@@ -358,7 +344,7 @@ site once said 10% in four places. A number must match the CV everywhere it
 appears, About and the service pages included.
 
 **The hero speaks to a client, not a recruiter.** The headline names what is
-built, the intro and the ledger strip carry marketplace proof (reviews and
+built, the intro identifies Mohamed and the ledger carries marketplace proof (reviews and
 jobs, client countries, the country with the most clients, first year), all
 derived from `content/reviews.ts`, `content/clients.json` and
 `content/experience.ts`. Employers, the current role and the client total stay
@@ -367,19 +353,20 @@ double-count. The primary button must still be on the first screen of a
 360x640 phone in both languages; measure it after changing the headline or
 intro.
 
-**Every WhatsApp and email link is prefilled.** No link opens an empty chat: a
-message that arrives with the site's first line is the only way to tell a site
-enquiry from a marketplace one. Offers, service pages and case studies carry
-their own `message`; everything else (hero, nav island, Contact grid, ways of
-working) uses `contactCopy.whatsappMessage` and `contactCopy.emailSubject`
-through `channelHref` in `lib/paths.ts`. `content/site.ts` keeps the bare
-URLs, because the structured data lists them as `sameAs`. The text is the
-visitor's to edit and send, and never goes to analytics.
+**Every WhatsApp and email link is prefilled.** Use `WhatsAppLink` for
+standalone buttons, passing the localized label, draft and tracking placement.
+The Services section, each offer, service page and case study supply their own
+draft. General enquiries use `contactCopy.whatsappMessage` or
+`contactCopy.emailSubject`. Privacy has its own email subject. Keep the base
+URLs in `content/site.ts` for structured data and use the helpers in
+`lib/paths.ts` for links. Visitors can edit the text. Never send it to analytics.
 
-**The nav island's button is a WhatsApp link, and the language switch shows at
-every width.** Someone who reads Arabic first and lands on `/` must not have to
-open a menu to find `/ar/`. On a narrow phone the section label truncates
-before anything else gives way, and the `n/7` counter shows from `sm`.
+**The sticky header keeps language and WhatsApp visible at every width.**
+From `lg` (1040px) it shows all seven section links and the theme toggle.
+Below that the menu opens a sheet with those controls. Escape restores focus
+to the menu toggle. The section rail appears from 1600px. Keep
+`--header-height` in sync with the header (69px, 81px from `lg`) so a
+section link lands below it and the hero fits the available height.
 
 **The theme is set before first paint.** `themeScript` in `lib/theme.ts` runs
 inline, first in `<body>` (`components/DocumentShell.tsx`). It reads
@@ -406,9 +393,9 @@ shows the line colour. Reveal the grid. Staggers use `stagger(i)` from
 the hidden state and every element below the fold fades out, unseen, the
 moment `reveal-on` lands: more than forty transitions at once during load.
 
-**The nav island writes its progress ring outside React.** The ring is a CSS
-variable set in a rAF scroll callback. Its links stay in the served HTML and,
-without scripting, stand open (`.island-links` under `@media (scripting: none)`).
+**The mobile menu writes its progress ring outside React.** A rAF scroll
+callback sets the CSS variable. Without scripting, `.desktop-links` wraps
+onto a second row at every width and the header becomes static.
 
 **Scroll-spy observer entries are changes, not a snapshot.** Keep a set of all
 intersecting sections across callbacks and choose from it after both entries
@@ -526,7 +513,8 @@ deployment replace them within a day, but long enough that a returning visitor
 does not pay a revalidation request per image. Hosting purges its own
 CDN on every deploy, so only browser caches can lag.
 
-**Reviews use a static grid.** Six selected reviews appear first; the rest stay in
+**Reviews use a static grid.** The homepage and service pages share `ReviewGrid`.
+Each page selects its own reviews. On the homepage six appear first and the rest stay in
 server-rendered HTML inside a native disclosure. Translations are labelled and
 originals remain accessible. A quote appears once on the homepage: a review that
 is about one project on the page is named by that project's `reviewId`
@@ -550,8 +538,13 @@ the social links in the page source, so a phone, a keyboard and a screen
 reader all reach WhatsApp first.
 
 **Opened project panels have a scroll margin and a way out at the foot.** The
-gallery plane has a Close control at its top and its foot. The nav island's
+gallery plane has a Close control at its top and its foot. The mobile menu's
 `n/7` counter stays hidden below `sm`: at 360px it truncates "Experience".
+
+**The featured artwork handles swipes below `sm`.** Keep horizontal overflow
+and scroll snapping on the same element inside `ScreenStrip`. From `sm` the
+screens all fit, so the artwork passes clicks to the stretched project toggle.
+Scope this to `FeaturedPanel` because the case study also uses `ScreenStrip`.
 
 **A project card says each fact once.** A private card names "Private client"
 in one line, not two. A card with store buttons has no "Store links provided"

@@ -138,7 +138,7 @@ function ChannelCard({ channel, locale = "en" }: { channel: Channel } & LocalePr
           aria-hidden
           className={cn(
             "shrink-0 text-[0.75rem] transition-transform duration-fast ease-fast group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5",
-            isPrimary ? "text-on-copper/70" : "text-bone-28",
+            isPrimary ? "text-on-copper" : "text-bone-28",
           )}
         >
           {isExternal ? "↗" : "→"}
@@ -156,7 +156,7 @@ function ChannelCard({ channel, locale = "en" }: { channel: Channel } & LocalePr
 
       {/* The note follows the handle in every cell; only the copy button is
           pushed to the foot, so notes stay on a common baseline across the row. */}
-      <p className={cn("text-[0.75rem]", isPrimary ? "text-on-copper/70" : "text-bone-52")}>
+      <p className={cn("text-[0.75rem]", isPrimary ? "text-on-copper" : "text-bone-52")}>
         {channel.note}
       </p>
 
@@ -193,7 +193,7 @@ function CopyAddress({ value, locale = "en" }: { value: string } & LocaleProps) 
           // address is still on screen to select by hand.
         }
       }}
-      className="relative z-10 rounded-sm border border-line px-2 py-1.5 text-[0.6875rem] text-bone-52 transition-colors duration-fast ease-fast hover:border-line-strong hover:text-bone"
+      className="relative z-10 min-h-11 rounded-sm border border-line-strong px-3 text-caption text-bone-70 transition-colors duration-fast ease-fast hover:border-bone hover:text-bone"
       {...trackAttrs("contact_email_copy", { channel_id: "email" })}
     >
       {copied ? contactCopy.copiedLabel : contactCopy.copyLabel}
