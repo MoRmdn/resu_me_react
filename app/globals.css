@@ -215,8 +215,9 @@
 
 /* Projects: each app's own colour taken from its store art. Like the
    marketplace colours, identity rather than accent, and only ever the ground
-   of that project's panel in the work explorer. Dark ones carry white text
-   (4.5:1 or better); Saber Yamen and O'Permis are light and carry ink.
+   its artwork sits on in a featured panel or gallery tile (lib/projectColour.ts).
+   No text sits on them. Saber Yamen and O'Permis are light; the plate's
+   hairline keeps their edge on paper.
    Plain custom properties, not @theme: Tailwind only emits theme variables a
    utility uses, and these are read through var() alone. */
 :root {
@@ -906,36 +907,26 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Work explorer (components/sections/ProjectExplorer.tsx). Every project's
-   panel is in the served HTML. With scripting, only the chosen one shows;
-   without it, they all stand open one under another, so nothing is out of
-   reach. The panel takes its project's colour; `data-ink` says whether its
-   text is light or dark.
---------------------------------------------------------------------------- */
-@media (scripting: enabled) {
-  .explorer-panel:not([data-active="true"]) {
-    display: none;
-  }
+/* The gallery keeps zero row gap because each closed detail plane is a
+   zero-height grid item. Its tile slot supplies the vertical space. */
+.gallery-tile {
+  transition: border-color 180ms var(--ease-fast), background-color 180ms var(--ease-fast);
 }
-.explorer-face {
-  --panel-fg: #ffffff;
-  --panel-fg2: rgb(255 255 255 / 0.86);
-  --panel-soft: rgb(255 255 255 / 0.12);
-  --panel-line: rgb(255 255 255 / 0.36);
-  background-color: var(--panel-bg);
-  color: var(--panel-fg);
+
+.gallery-tile:hover {
+  border-color: var(--color-line-strong);
 }
-.explorer-face[data-ink="dark"] {
-  --panel-fg: #14192b;
-  --panel-fg2: rgb(20 25 43 / 0.76);
-  --panel-soft: rgb(20 25 43 / 0.06);
-  --panel-line: rgb(20 25 43 / 0.28);
-  /* A light panel sits on a light band: a hairline keeps its edge. */
-  box-shadow: inset 0 0 0 1px var(--color-line);
+
+/* Decoration only: the toggle is the button stretched over the card. Once
+   rotated, the icon gets its own stacking context and would sit above that
+   stretched button and swallow the tap, so it never takes pointer events. */
+.gallery-tile__plus {
+  pointer-events: none;
 }
-.explorer-face :focus-visible {
-  outline-color: var(--panel-fg);
+
+.gallery-tile[data-open="true"] .gallery-tile__plus,
+.feature-panel[data-open="true"] .gallery-tile__plus {
+  transform: rotate(45deg);
 }
 
 .perimeter {

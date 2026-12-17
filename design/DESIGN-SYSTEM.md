@@ -61,8 +61,7 @@ alternate band); on indigo it is the bright saffron of the send button (9:1).
 **Identity colours** are not accent. `--color-brand-*` mark a marketplace's own
 logo and the review it quotes. `--color-project-*` (a plain `:root` block, see
 §1.3) are each app's colour, taken from its store art, and only ever the ground
-of that project's panel in the work explorer: white text on the dark ones
-(4.5:1 or better), ink on the light ones (Saber Yamen, O'Permis).
+its artwork sits on in a featured panel or gallery tile. No text sits on them.
 
 ### 1.2 The band
 
@@ -198,14 +197,16 @@ A ruled list beside a sticky intro: per offer, title (linking to its service
 page) with audience and body | includes (check icons) and "Seen in" (mono,
 linked proof) | "Ask about this" and "Full service page". Ways to work follow.
 
-### Work explorer
-Every project in a list (colour dot, name, category and country) beside one
-panel in the project's colour: art, mono meta, name, description, a Result
-block, the stack in mono, then the case study link and store links (the first
-filled with the panel's text colour, the rest outlined). Under each panel a
-"Project details" disclosure holds the story, the client review and the
-application id. All panels are in the HTML; without scripting they all stand
-open.
+### Work
+Five featured panels, then "More projects" as a gallery of seven tiles (the
+first spans two columns). A panel is an `ink-700` card split 5/7 with its art,
+the art alternating sides: icon, meta, name, description, the outcome (or
+AYCO's ledger), the case study link and store buttons (ghost, never accent).
+A private panel steps back to `ink-900` with a dashed perimeter. A tile is
+art over icon, name, meta and status. The art of both sits on the project's
+own colour. "Project details" unfolds the story in place: under the panel, or
+as a plane under the tile's row. Every panel is in the HTML; without
+scripting they all stand open.
 
 ### Review card
 Surface `ink-700`, `--r-lg`, 24px padding. Option C: the marketplace's mark at
@@ -285,7 +286,8 @@ Gulf dusk is built in both themes and both languages (December 2026).
 Obsidian; Readex Pro replaces Archivo and IBM Plex Sans Arabic. The nav island,
 progress ring, section rail and 01–07 numbering are gone for a sticky header.
 The hero becomes a brief that writes the first WhatsApp message. Featured
-panels and the gallery become the work explorer; reviews gain marketplace
+panels and the gallery stay (a work explorer replaced them briefly), with each
+project's art on its own colour; reviews gain marketplace
 filters and the watermark card; How it works and Questions are sections of
 their own; Skills folds into About, where the client map now sits.
 

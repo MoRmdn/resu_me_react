@@ -165,7 +165,7 @@ export const PARAMS = {
   project_placement: {
     label: "Project placement",
     description:
-      "Where the project appears: the homepage's work explorer (explorer; featured and gallery were its panels and tiles before the Gulf dusk redesign), its own case study page, a proof card on a service page, or a related case study card at the end of another case study.",
+      "Where the project appears: a featured panel or gallery tile on the homepage, its own case study page, a proof card on a service page, or a related case study card at the end of another case study. explorer is historical: the work explorer that briefly replaced the panels and tiles in December 2026.",
     type: "string",
     values: ["explorer", "featured", "gallery", "case_study", "service_page", "related"],
   },
