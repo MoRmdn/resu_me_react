@@ -5,7 +5,7 @@ export function Tag({ children, className }: { children: React.ReactNode; classN
   return (
     <span
       className={cn(
-        "eyebrow inline-flex items-center rounded-sm bg-copper-wash px-2.5 py-1.5 text-copper",
+        "eyebrow inline-flex items-center rounded-sm bg-accent-wash px-2.5 py-1.5 text-accent",
         className,
       )}
     >
@@ -14,7 +14,7 @@ export function Tag({ children, className }: { children: React.ReactNode; classN
   );
 }
 
-/** Neutral variant — used where copper would be the second accent in a viewport. */
+/** Neutral variant — used where accent would be the second accent in a viewport. */
 export function QuietTag({
   children,
   className,

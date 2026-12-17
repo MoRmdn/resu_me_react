@@ -1,5 +1,15 @@
 # MoRmdn — Logo & Identity
 
+> **Gulf dusk (December 2026).** The mark is unchanged; its second layer is now
+> the saffron accent (`--color-accent`: `#F5B13D` on indigo, `#8F5600` on
+> paper), the base stroke is `--color-bone`, and the lockup's wordmark is
+> Readex Pro 500. Tiles and backgrounds use the indigo ink `#0B0D17`. Older
+> colour values below are kept as history; the tokens are the truth. The site
+> renders the mark in `components/brand/MoRmdnMark.tsx` (accent half via
+> `var(--color-accent)`), and `public/favicon.svg` uses the new colours. The PNG
+> icons under `public/icons/` still carry the old copper until they are
+> re-rendered.
+
 > Implemented in `lib/widgets/mo_rmdn_logo.dart` as `MoRmdnMark` (icon) and
 > `MoRmdnLockup` (mark + wordmark). Drawn with a `CustomPainter`, no asset.
 

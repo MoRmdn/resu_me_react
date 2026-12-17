@@ -52,7 +52,7 @@ function ConsentButtons({
 
 /**
  * Shown only where consent is required, and only until it is answered. It never
- * blocks the page and takes no copper: this viewport's accent belongs to the
+ * blocks the page and takes no accent: this viewport's accent belongs to the
  * page. Client-only by design, since the region is a browser fact, so it can
  * never be the LCP element or shift the served layout. It stays off the privacy
  * page, which has the same choice in the page itself.

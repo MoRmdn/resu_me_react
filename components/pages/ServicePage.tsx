@@ -44,7 +44,7 @@ function DashList({ items, className }: { items: string[]; className?: string })
  * about that kind of work, how a project runs, the questions that come up, and
  * what is deliberately not promised.
  *
- * The hero's WhatsApp button holds the first viewport's copper; the final band
+ * The hero's WhatsApp button holds the first viewport's accent; the final band
  * holds the last one's. The header's link is a hairline button for that reason.
  */
 export default function ServicePage({ slug, locale }: { slug: string; locale: Locale }) {
@@ -119,7 +119,7 @@ export default function ServicePage({ slug, locale }: { slug: string; locale: Lo
                     href={cta}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex min-h-12 items-center gap-2.5 rounded-md bg-copper px-5 font-semibold text-on-copper transition-colors duration-fast ease-fast hover:bg-copper-bright active:bg-copper-dim"
+                    className="inline-flex min-h-12 items-center gap-2.5 rounded-md bg-accent px-5 font-semibold text-on-accent transition-colors duration-fast ease-fast hover:bg-accent-bright active:bg-accent-dim"
                     {...trackAttrs("contact_channel_click", {
                       channel_id: whatsapp.id,
                       channel_label: copy.ctaLabel,
@@ -322,7 +322,7 @@ export default function ServicePage({ slug, locale }: { slug: string; locale: Lo
                 href={cta}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-md bg-copper px-5 font-semibold text-on-copper transition-colors duration-fast ease-fast hover:bg-copper-bright active:bg-copper-dim"
+                className="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-md bg-accent px-5 font-semibold text-on-accent transition-colors duration-fast ease-fast hover:bg-accent-bright active:bg-accent-dim"
                 {...trackAttrs("contact_channel_click", {
                   channel_id: whatsapp.id,
                   channel_label: copy.ctaLabel,

@@ -46,7 +46,7 @@ const H2 = "text-h2 [font-variation-settings:normal]";
  * the page's LCP. Everything after it reveals on scroll, and the served HTML,
  * crawlers and no-JS visitors get the finished page.
  *
- * The WhatsApp button under the summary holds the first viewport's copper, the
+ * The WhatsApp button under the summary holds the first viewport's accent, the
  * final band holds the last one's, and both are on screen from the first
  * frame. No Ledger numbers here: they belong to the homepage section eyebrows
  * alone.
@@ -170,7 +170,7 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
                     href={whatsappWith(whatsapp.url, study.message)}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-md bg-copper px-5 font-semibold text-on-copper transition-colors duration-fast ease-fast hover:bg-copper-bright active:bg-copper-dim"
+                    className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-md bg-accent px-5 font-semibold text-on-accent transition-colors duration-fast ease-fast hover:bg-accent-bright active:bg-accent-dim"
                     {...trackAttrs("contact_channel_click", {
                       channel_id: whatsapp.id,
                       channel_label: copy.ctaLabel,
@@ -370,7 +370,7 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
                 href={whatsappWith(whatsapp.url, study.message)}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-md bg-copper px-5 font-semibold text-on-copper transition-colors duration-fast ease-fast hover:bg-copper-bright active:bg-copper-dim"
+                className="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-md bg-accent px-5 font-semibold text-on-accent transition-colors duration-fast ease-fast hover:bg-accent-bright active:bg-accent-dim"
                 {...trackAttrs("contact_channel_click", {
                   channel_id: whatsapp.id,
                   channel_label: copy.ctaLabel,

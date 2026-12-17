@@ -10,7 +10,7 @@ import { whatsappWith } from "@/lib/paths";
  * Contact the page had no contact link in its flow, so a visitor convinced by
  * the work or the reviews had to find the nav button or keep scrolling.
  *
- * Bordered, never copper: it can share a viewport with a copper control.
+ * Bordered, never accent: it can share a viewport with a accent control.
  */
 export function SectionContact({
   locale = "en",
