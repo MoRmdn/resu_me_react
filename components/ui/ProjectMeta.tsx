@@ -113,7 +113,6 @@ export function ProjectDetail({
   project,
   descriptionOnFace,
   outcomeOnFace,
-  techOnFace,
   review,
   className,
   children,
@@ -122,8 +121,6 @@ export function ProjectDetail({
   project: Project;
   descriptionOnFace?: boolean;
   outcomeOnFace?: boolean;
-  /** The surface above already lists the technologies. */
-  techOnFace?: boolean;
   review?: React.ReactNode;
   className?: string;
   children?: React.ReactNode;
@@ -182,12 +179,10 @@ export function ProjectDetail({
           </div>
         )}
 
-        {!techOnFace && (
-          <div>
-            <p className="eyebrow mb-3 text-bone-52">{projectsCopy.builtWithLabel}</p>
-            <TechList technologies={project.technologies} />
-          </div>
-        )}
+        <div>
+          <p className="eyebrow mb-3 text-bone-52">{projectsCopy.builtWithLabel}</p>
+          <TechList technologies={project.technologies} />
+        </div>
 
         {project.bundleId && <ApplicationId locale={locale} id={project.bundleId} />}
 
@@ -264,7 +259,7 @@ function ExternalLink({
       href={href}
       target="_blank"
       rel="noreferrer noopener"
-      className="inline-flex min-h-11 items-center gap-1.5 text-[0.84375rem] text-bone-70 transition-colors duration-fast ease-fast hover:text-accent"
+      className="inline-flex min-h-11 items-center gap-1.5 text-[0.84375rem] text-bone-70 transition-colors duration-fast ease-fast hover:text-copper"
       {...track}
     >
       {label} <span aria-hidden>&#8599;</span>

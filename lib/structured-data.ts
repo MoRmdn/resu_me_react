@@ -180,18 +180,6 @@ export function profileGraph(locale: Locale) {
         mentions: localized.map((p) => ({ "@id": `${site.url}/#${p.slug}` })),
       },
       ...localized.map((p) => appEntity(p, locale)),
-      // The Questions section, word for word.
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}#faq`,
-        inLanguage: locale,
-        isPartOf: { "@id": `${pageUrl}#profile` },
-        mainEntity: getCopy(locale).faqCopy.items.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
     ],
   };
 }

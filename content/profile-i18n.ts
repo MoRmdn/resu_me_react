@@ -157,12 +157,11 @@ export function getProfile(locale: Locale) {
   // an Arabic label on the wrong section, and a new id without one fails to compile.
   const labels: Record<SectionId, string> = {
     services: "الخدمات",
-    projects: "الأعمال",
+    projects: "المشاريع",
     reviews: "التقييمات",
-    process: "طريقة العمل",
     about: "نبذة عني",
     experience: "الخبرة",
-    faq: "الأسئلة",
+    skills: "المهارات",
     contact: "التواصل",
   };
   const notes: Record<(typeof channels)[number]["id"], string> = {

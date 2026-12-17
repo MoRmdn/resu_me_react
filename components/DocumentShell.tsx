@@ -23,18 +23,20 @@ import { themeScript } from "@/lib/theme";
  * that `&` into extra query entries and fails the whole build. Local files make
  * the build independent of whatever Google serves that day.
  *
- * Readex Pro and JetBrains Mono are variable fonts, so one file covers every
- * weight. Readex Pro ships as two subsets: Latin, preloaded because the
- * headline needs it, and Arabic, behind it in `--font-sans` with its
- * unicode-range written out so Latin text never fetches it. Values must be
- * literals (next/font reads them at compile time).
+ * Archivo and JetBrains Mono are variable fonts, so one file covers every
+ * weight. Only the Latin subset ships; `content/` uses nothing outside it.
+ * Values must be literals (next/font reads them at compile time), which is why
+ * the Arabic unicode-range is written out in place.
  */
-const readex = localFont({
-  src: "../app/fonts/readex-pro-latin-var.woff2",
-  weight: "160 700",
+const archivo = localFont({
+  src: "../app/fonts/archivo-latin-var.woff2",
+  weight: "400 600",
   style: "normal",
-  variable: "--font-readex",
+  variable: "--font-archivo",
   display: "swap",
+  // The file is instanced to wdth 100–118: body text at 100, Ledger's
+  // display headings at 118 (see the `wide` utility in globals.css).
+  declarations: [{ prop: "font-stretch", value: "100% 118%" }],
 });
 
 const jetbrainsMono = localFont({
@@ -44,11 +46,17 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
-const readexArabic = localFont({
-  src: "../app/fonts/readex-pro-arabic-var.woff2",
-  weight: "160 700",
-  style: "normal",
-  variable: "--font-readex-arabic",
+/**
+ * Only the reviews and a couple of Arabic names need this, none of them above
+ * the fold, so it stays off the preload list. It sits behind Archivo in
+ * `--font-sans` and its unicode-range keeps Latin text from ever fetching it.
+ */
+const plexArabic = localFont({
+  src: [
+    { path: "../app/fonts/plex-sans-arabic-400-arabic.woff2", weight: "400" },
+    { path: "../app/fonts/plex-sans-arabic-500-arabic.woff2", weight: "500" },
+  ],
+  variable: "--font-plex-arabic",
   display: "swap",
   preload: false,
   declarations: [
@@ -153,8 +161,8 @@ const englishMetadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f7fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0d17" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f5f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#100e0d" },
   ],
   colorScheme: "light dark",
   width: "device-width",
@@ -169,7 +177,7 @@ export default function DocumentShell({
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={`${readex.variable} ${jetbrainsMono.variable} ${readexArabic.variable}`}
+      className={`${archivo.variable} ${jetbrainsMono.variable} ${plexArabic.variable}`}
       // The pre-paint script sets data-theme before React hydrates.
       suppressHydrationWarning
     >
@@ -185,7 +193,7 @@ export default function DocumentShell({
         <JsonLd data={siteGraph(locale)} />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-md focus:bg-copper focus:px-4 focus:py-2 focus:font-semibold focus:text-on-copper"
           {...trackAttrs("nav_link_click", {
             link_target: "main",
             link_text: "Skip to content",

@@ -5,8 +5,7 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
 import { Projects } from "@/components/sections/Projects";
-import { Process } from "@/components/sections/Process";
-import { Faq } from "@/components/sections/Faq";
+import { Skills } from "@/components/sections/Skills";
 import { Reviews } from "@/components/sections/Reviews";
 import { Services } from "@/components/sections/Services";
 import { Contact } from "@/components/sections/Contact";
@@ -17,17 +16,16 @@ import { profileGraph } from "@/lib/structured-data";
 
 /**
  * One component per section id. The order is not written here: the page maps
- * over `navSections` in content/site.ts, so the page and the nav cannot
- * disagree. A new id without a component fails to compile.
+ * over `navSections` in content/site.ts, so the page, the nav and the Ledger
+ * numbers cannot disagree. A new id without a component fails to compile.
  */
 const SECTIONS: Record<SectionId, (props: LocaleProps) => React.ReactNode> = {
   services: Services,
   projects: Projects,
   reviews: Reviews,
-  process: Process,
   about: About,
   experience: Experience,
-  faq: Faq,
+  skills: Skills,
   contact: Contact,
 };
 
