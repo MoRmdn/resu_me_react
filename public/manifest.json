@@ -3,9 +3,9 @@
     "short_name": "MoRmdn",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0A0A0C",
-    "theme_color": "#0A0A0C",
-    "description": "Mohamed Ramadan — software engineer portfolio. Obsidian & Copper.",
+    "background_color": "#0B0D17",
+    "theme_color": "#0B0D17",
+    "description": "Mohamed Ramadan — software engineer portfolio. Gulf dusk.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -33,7 +33,7 @@ export function LanguageSwitch({
       hrefLang={target}
       lang={target}
       aria-label={`${ui[locale].language}: ${target === "ar" ? ui[locale].arabic : ui[locale].english}`}
-      className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-[0.875rem] font-medium text-bone ${className}`}
+      className={`inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-caption text-bone ${className}`}
       {...trackAttrs("language_switch", { target_locale: target })}
     >
       {target === "ar" ? ui[locale].arabic : ui[locale].english}

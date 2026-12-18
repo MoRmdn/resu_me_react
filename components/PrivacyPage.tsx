@@ -15,10 +15,10 @@ import { trackAttrs } from "@/lib/analytics/attrs";
  * starts a fresh count of sections, projects and scroll depth for the next page.
  */
 export default function PrivacyPage({ locale = "en" }: LocaleProps) {
-  const { privacyCopy } = getCopy(locale);
+  const { privacyCopy, contactCopy } = getCopy(locale);
   return (
     <>
-      <SubpageHeader locale={locale} path="privacy/" />
+      <SubpageHeader locale={locale} path="privacy/" message={contactCopy.whatsappMessage} />
       <main id="main">
         <Section id="privacy" tone="ink-900" border={false} innerClassName="max-w-[760px]">
           <p className="eyebrow text-bone-52">{privacyCopy.eyebrow}</p>

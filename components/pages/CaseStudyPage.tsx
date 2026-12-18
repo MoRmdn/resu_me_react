@@ -9,22 +9,21 @@ import { HighlightList, ProjectLinks, TechList } from "@/components/ui/ProjectMe
 import { ProjectImage } from "@/components/ui/ProjectImage";
 import { ProjectPlate, ScreenStrip } from "@/components/ui/ProjectPlate";
 import { ReviewCard } from "@/components/ui/ReviewCard";
-import { ReviewLink } from "@/components/ui/ReviewLink";
 import { Section } from "@/components/ui/Section";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { caseStudySlugs } from "@/content/case-studies";
 import { getCaseStudy } from "@/content/case-studies-i18n";
-import { getCopy } from "@/content/copy-i18n";
+import { getCopy, ui } from "@/content/copy-i18n";
 import type { Locale } from "@/content/locale";
 import { projects } from "@/content/projects";
 import { localizeProject } from "@/content/projects-i18n";
 import { selectedReviews } from "@/content/reviews";
 import { findService } from "@/content/services-i18n";
+import { channels } from "@/content/site";
 import type { Service } from "@/content/types";
 import { attentionAttrs, projectParams, swipeAttrs, trackAttrs } from "@/lib/analytics/attrs";
 import { cn } from "@/lib/cn";
 import { stagger } from "@/lib/motion";
-import { caseStudyPath, homePath, localePath, servicePath } from "@/lib/paths";
+import { caseStudyPath, homePath, localePath, servicePath, whatsappWith } from "@/lib/paths";
 import { projectNames } from "@/lib/projectNames";
 import { caseStudyGraph } from "@/lib/structured-data";
 
@@ -47,7 +46,7 @@ const H2 = "text-h2 [font-variation-settings:normal]";
  * the page's LCP. Everything after it reveals on scroll, and the served HTML,
  * crawlers and no-JS visitors get the finished page.
  *
- * The WhatsApp button under the summary holds the first viewport's copper, the
+ * The WhatsApp button under the summary holds the first viewport's accent, the
  * final band holds the last one's, and both are on screen from the first
  * frame. No Ledger numbers here: they belong to the homepage section eyebrows
  * alone.
@@ -58,6 +57,8 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
   const project = localProject(slug, locale);
   const { name } = projectNames(project.title);
   const params = projectParams(project, "case_study");
+  const whatsapp = channels.find((c) => c.id === "whatsapp")!;
+  const external = <span className="sr-only">{ui[locale].external}</span>;
 
   const crumbs: Crumb[] = [
     { label: copy.homeLabel, href: homePath(locale), target: "home" },
@@ -143,13 +144,17 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
           <section id="case-study" className="relative w-full bg-ink-900 pt-6 pb-20 md:pt-8 md:pb-24">
             <div className="mx-auto w-full max-w-content px-5 md:px-8">
               <Breadcrumb locale={locale} items={crumbs} />
-              <div className="mt-6 grid items-center gap-10 md:mt-10 md:grid-cols-[7fr_5fr] lg:gap-16">
+              <div className="mt-10 max-w-[58rem] md:mt-14">
+                <Eyebrow>
+                  {copy.eyebrow} · <bdi>{name}</bdi>
+                </Eyebrow>
+                <h1 className="rise-lcp mt-4 text-display-l">{study.headline}</h1>
+              </div>
+
+              <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[7fr_5fr] lg:gap-16">
+                {/* No entrance: as large as the H1, the lede can be the LCP too. */}
                 <div>
-                  <Eyebrow>
-                    {copy.eyebrow} · <bdi>{name}</bdi>
-                  </Eyebrow>
-                  <h1 className="rise-lcp mt-4 text-display-l">{study.headline}</h1>
-                  <p className="mt-6 max-w-[58ch] text-balance text-body-l text-bone-70">{study.summary}</p>
+                  <p className="max-w-[62ch] text-body-l text-bone-70">{study.summary}</p>
                   {lead?.value && (
                     <p className="mt-4 flex max-w-[62ch] items-center gap-4 border-t border-line pt-4">
                       <span dir="ltr" className="tabular shrink-0 font-mono text-h2 text-bone">
@@ -158,36 +163,60 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
                       <span className="text-caption text-bone-70">{lead.label}</span>
                     </p>
                   )}
-                  {!project.isPrivate && (
-                    <div className="mt-3">
-                      <ProjectLinks locale={locale} project={project} placement="case_study" buttons />
-                    </div>
-                  )}
-                  <WhatsAppLink
-                    className="mt-6"
-                    locale={locale}
-                    label={copy.ctaLabel}
-                    message={study.message}
-                    placement="case_study"
-                  />
+                  <div className="mt-3">
+                    <ProjectLinks locale={locale} project={project} placement="case_study" buttons />
+                  </div>
+                  <a
+                    href={whatsappWith(whatsapp.url, study.message)}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-md bg-accent px-5 font-semibold text-on-accent transition-colors duration-fast ease-fast hover:bg-accent-bright active:bg-accent-dim"
+                    {...trackAttrs("contact_channel_click", {
+                      channel_id: whatsapp.id,
+                      channel_label: copy.ctaLabel,
+                      channel_placement: "case_study",
+                    })}
+                  >
+                    {copy.ctaLabel}
+                    <span aria-hidden className="rtl:-scale-x-100">
+                      →
+                    </span>
+                    {external}
+                  </a>
                   {/* Under the button, so the result and the button share the first screen of a phone. */}
                   <p className="mt-5 text-caption text-bone-52">
                     {projectsCopy.availability[project.availability]}
                   </p>
-                  <ReviewLink locale={locale} location="case_study_page" />
+                  <div>
+                {/* Who is behind the page, for a visitor who landed here first. */}
+                <a
+                  href={`${homePath(locale)}#reviews`}
+                  className="mt-1 inline-flex min-h-11 items-center gap-2 text-caption text-bone-70 underline decoration-line-strong underline-offset-4 transition-colors duration-fast ease-fast hover:text-bone hover:decoration-bone"
+                  {...trackAttrs("nav_link_click", {
+                    link_target: "reviews",
+                    link_text: ui[locale].proof,
+                    nav_location: "case_study_page",
+                  })}
+                >
+                  {ui[locale].proof}
+                  <span aria-hidden className="rtl:-scale-x-100">
+                    →
+                  </span>
+                </a>
+                  </div>
                 </div>
 
                 {heroScreen ? (
-                  <div style={stagger(2)} className="drafting-grid enter relative flex justify-center">
+                  <div style={stagger(2)} className="enter mx-auto w-full max-w-[240px] lg:max-w-[280px]">
                     <ProjectImage
                       file={heroScreen.file}
                       widths={[280, 560]}
-                      sizes="240px"
+                      sizes="(min-width: 1024px) 280px, 240px"
                       alt={heroScreen.alt}
                       width={heroScreen.width}
                       height={heroScreen.height}
                       loading="eager"
-                      className="relative block h-auto w-[240px] rounded-lg border border-line-strong"
+                      className="block h-auto w-full rounded-md border border-line-strong"
                     />
                   </div>
                 ) : (
@@ -337,13 +366,23 @@ export default function CaseStudyPage({ slug, locale }: { slug: string; locale: 
             <div data-reveal>
               <h2 className="text-display-l">{copy.ctaHeadline}</h2>
               <p className="mt-5 max-w-[46ch] text-body-l text-bone-70">{copy.ctaBody}</p>
-              <WhatsAppLink
-                className="mt-8"
-                locale={locale}
-                label={copy.ctaLabel}
-                message={study.message}
-                placement="case_study"
-              />
+              <a
+                href={whatsappWith(whatsapp.url, study.message)}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-md bg-accent px-5 font-semibold text-on-accent transition-colors duration-fast ease-fast hover:bg-accent-bright active:bg-accent-dim"
+                {...trackAttrs("contact_channel_click", {
+                  channel_id: whatsapp.id,
+                  channel_label: copy.ctaLabel,
+                  channel_placement: "case_study",
+                })}
+              >
+                {copy.ctaLabel}
+                <span aria-hidden className="rtl:-scale-x-100">
+                  →
+                </span>
+                {external}
+              </a>
             </div>
 
             {services.length > 0 && (

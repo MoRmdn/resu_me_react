@@ -2,28 +2,40 @@ import { JsonLd } from "@/components/JsonLd";
 import { SubpageHeader } from "@/components/SubpageHeader";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { Footer } from "@/components/sections/Footer";
-import { DashList, ProcessSteps, WorkModels } from "@/components/sections/ServiceParts";
-import { ButtonLink } from "@/components/ui/Button";
+import { ProcessSteps, WorkModels } from "@/components/sections/ServiceParts";
 import { Breadcrumb, type Crumb } from "@/components/ui/Breadcrumb";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { ReviewGrid } from "@/components/ui/ReviewGrid";
-import { ReviewLink } from "@/components/ui/ReviewLink";
+import { ReviewCard } from "@/components/ui/ReviewCard";
 import { Section } from "@/components/ui/Section";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
-import { getCopy } from "@/content/copy-i18n";
+import { getCopy, ui } from "@/content/copy-i18n";
 import type { Locale } from "@/content/locale";
 import { reviews as allReviews, selectedReviews } from "@/content/reviews";
 import { findService, getService } from "@/content/services-i18n";
+import { channels } from "@/content/site";
 import type { Service } from "@/content/types";
 import { trackAttrs } from "@/lib/analytics/attrs";
 import { stagger } from "@/lib/motion";
-import { homePath, localePath, servicePath } from "@/lib/paths";
+import { homePath, localePath, servicePath, whatsappWith } from "@/lib/paths";
 import { proofHref, proofKind } from "@/lib/proof";
 import { serviceGraph } from "@/lib/structured-data";
 
 /** Section headings below the H1 stay at normal width: wide type at 24px reads as squashed. */
 const H2 = "text-h2 [font-variation-settings:normal]";
 const LEAD_REVIEWS = 6;
+
+/** A dash-marked list, the same mark the homepage offers use. */
+function DashList({ items, className }: { items: string[]; className?: string }) {
+  return (
+    <ul className={className ?? "mt-3 flex flex-col gap-2 text-body text-bone"}>
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-bone-52" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /**
  * One service, at /services/<slug>/. The order follows the service pages of
@@ -32,12 +44,15 @@ const LEAD_REVIEWS = 6;
  * about that kind of work, how a project runs, the questions that come up, and
  * what is deliberately not promised.
  *
- * The hero's WhatsApp button holds the first viewport's copper; the final band
+ * The hero's WhatsApp button holds the first viewport's accent; the final band
  * holds the last one's. The header's link is a hairline button for that reason.
  */
 export default function ServicePage({ slug, locale }: { slug: string; locale: Locale }) {
   const { servicePageCopy: copy, servicesCopy } = getCopy(locale);
   const service = getService(slug, locale);
+  const whatsapp = channels.find((c) => c.id === "whatsapp")!;
+  const external = <span className="sr-only">{ui[locale].external}</span>;
+  const cta = whatsappWith(whatsapp.url, service.message);
 
   const crumbs: Crumb[] = [
     { label: copy.homeLabel, href: homePath(locale), target: "home" },
@@ -73,41 +88,63 @@ export default function ServicePage({ slug, locale }: { slug: string; locale: Lo
         <section id="service" className="relative w-full bg-ink-900 pt-6 pb-20 md:pt-8 md:pb-24">
           <div className="mx-auto w-full max-w-content px-5 md:px-8">
             <Breadcrumb locale={locale} items={crumbs} />
-            <div className="mt-6 grid items-center gap-8 md:mt-14 lg:grid-cols-[7fr_5fr] lg:gap-16">
+            <div className="mt-10 grid items-end gap-10 md:mt-14 lg:grid-cols-[7fr_5fr] lg:gap-16">
               <div>
                 <Eyebrow>{copy.groupLabels[service.group]}</Eyebrow>
                 <h1 className="rise-lcp mt-4 text-display-l">{service.headline}</h1>
                 {/* No entrance: as large as the H1, it can be the LCP too. */}
-                <p className="mt-6 max-w-[58ch] text-balance text-body-l text-bone-70">{service.summary}</p>
-                <div className="rise-lcp mt-6 flex flex-wrap gap-3 max-[440px]:[&>a]:grow">
-                  <WhatsAppLink
-                    locale={locale}
-                    label={copy.ctaLabel}
-                    message={service.message}
-                    placement="service_page"
-                    serviceId={service.id}
-                  />
-                  <ButtonLink
+                <p className="mt-6 max-w-[58ch] text-body-l text-bone-70">{service.summary}</p>
+                {/* Who is behind the page, for a visitor who landed here first. */}
+                <a
+                  href={`${homePath(locale)}#reviews`}
+                  className="mt-5 inline-flex min-h-11 items-center gap-2 text-caption text-bone-70 underline decoration-line-strong underline-offset-4 transition-colors duration-fast ease-fast hover:text-bone hover:decoration-bone"
+                  {...trackAttrs("nav_link_click", {
+                    link_target: "reviews",
+                    link_text: ui[locale].proof,
+                    nav_location: "service_page",
+                  })}
+                >
+                  {ui[locale].proof}
+                  <span aria-hidden className="rtl:-scale-x-100">
+                    →
+                  </span>
+                </a>
+              </div>
+              {/* No fade: the WhatsApp button is on screen from the first frame. */}
+              <div className="rise-lcp lg:pb-2">
+                <p className="text-caption text-bone-52">{service.audience}</p>
+                <p className="mt-2 text-body text-bone">{service.body}</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a
+                    href={cta}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex min-h-12 items-center gap-2.5 rounded-md bg-accent px-5 font-semibold text-on-accent transition-colors duration-fast ease-fast hover:bg-accent-bright active:bg-accent-dim"
+                    {...trackAttrs("contact_channel_click", {
+                      channel_id: whatsapp.id,
+                      channel_label: copy.ctaLabel,
+                      channel_placement: "service_page",
+                      service_id: service.id,
+                    })}
+                  >
+                    {copy.ctaLabel}
+                    <span aria-hidden className="rtl:-scale-x-100">
+                      →
+                    </span>
+                    {external}
+                  </a>
+                  <a
                     href="#proof"
-                    variant="ghost"
-                    track={trackAttrs("nav_link_click", {
+                    className="inline-flex min-h-12 items-center rounded-md border border-line-strong px-5 font-medium text-bone transition-colors duration-fast ease-fast hover:border-bone"
+                    {...trackAttrs("nav_link_click", {
                       link_target: "proof",
                       link_text: copy.seeWorkLabel,
                       nav_location: "service_page",
                     })}
                   >
                     {copy.seeWorkLabel}
-                  </ButtonLink>
+                  </a>
                 </div>
-                <p className="mt-4">
-                  <ReviewLink locale={locale} location="service_page" />
-                </p>
-              </div>
-              <div className="rounded-lg border border-line bg-ink-700 p-6 lg:p-8">
-                <p className="text-caption text-bone-52">{service.audience}</p>
-                <p className="mt-3 text-h3">{service.body}</p>
-                <p className="eyebrow mt-6 border-t border-line pt-5 text-bone-62">{servicesCopy.includesLabel}</p>
-                <DashList items={service.includes} />
               </div>
             </div>
           </div>
@@ -195,13 +232,33 @@ export default function ServicePage({ slug, locale }: { slug: string; locale: Lo
               <h2 className={H2}>{copy.reviewsLabel}</h2>
               <p className="text-caption text-bone-52">{copy.reviewsNote(matching.length)}</p>
             </div>
-            <ReviewGrid
-              locale={locale}
-              initial={lead}
-              remaining={rest}
-              moreLabel={copy.moreReviewsLabel}
-              fewerLabel={copy.fewerReviewsLabel}
-            />
+            <div className="review-grid mt-8">
+              <ul className="review-list">
+                {lead.map((review, i) => (
+                  <li key={review.id} data-reveal style={stagger(i % 3)} className="review-slot">
+                    <ReviewCard review={review} locale={locale} />
+                  </li>
+                ))}
+              </ul>
+              {rest.length > 0 && (
+                <details className="reviews-more mt-6">
+                  <summary
+                    className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-line-strong px-5 text-caption text-bone transition-colors duration-fast ease-fast hover:border-bone"
+                    {...trackAttrs("reviews_expand", { toggle_action: "open" })}
+                  >
+                    <span className="when-closed">{copy.moreReviewsLabel(rest.length)}</span>
+                    <span className="when-open">{copy.fewerReviewsLabel}</span>
+                  </summary>
+                  <ul className="review-list">
+                    {rest.map((review) => (
+                      <li key={review.id} className="review-slot">
+                        <ReviewCard review={review} locale={locale} />
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
           </Section>
         )}
 
@@ -261,14 +318,24 @@ export default function ServicePage({ slug, locale }: { slug: string; locale: Lo
             <div data-reveal>
               <h2 className="text-display-l">{copy.ctaHeadline}</h2>
               <p className="mt-5 max-w-[46ch] text-body-l text-bone-70">{servicesCopy.blurb}</p>
-              <WhatsAppLink
-                className="mt-8"
-                locale={locale}
-                label={copy.ctaLabel}
-                message={service.message}
-                placement="service_page"
-                serviceId={service.id}
-              />
+              <a
+                href={cta}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-md bg-accent px-5 font-semibold text-on-accent transition-colors duration-fast ease-fast hover:bg-accent-bright active:bg-accent-dim"
+                {...trackAttrs("contact_channel_click", {
+                  channel_id: whatsapp.id,
+                  channel_label: copy.ctaLabel,
+                  channel_placement: "service_page",
+                  service_id: service.id,
+                })}
+              >
+                {copy.ctaLabel}
+                <span aria-hidden className="rtl:-scale-x-100">
+                  →
+                </span>
+                {external}
+              </a>
             </div>
 
             {related.length > 0 && (

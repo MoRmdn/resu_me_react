@@ -1,169 +1,168 @@
-import { DashList, ProcessSteps, WorkModels } from "@/components/sections/ServiceParts";
-import { Section, SectionTitle } from "@/components/ui/Section";
-import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
-import type { servicesCopy } from "@/content/copy";
-import { getCopy, ui } from "@/content/copy-i18n";
-import type { Locale, LocaleProps } from "@/content/locale";
-import { findService } from "@/content/services-i18n";
-import { channels, sectionNumber } from "@/content/site";
-import { trackAttrs } from "@/lib/analytics/attrs";
 import { stagger } from "@/lib/motion";
+import type { LocaleProps } from "@/content/locale";
+import { getCopy, ui } from "@/content/copy-i18n";
+import { getProfile } from "@/content/profile-i18n";
+import { findService } from "@/content/services-i18n";
+import { Section } from "@/components/ui/Section";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { WorkModels } from "@/components/sections/ServiceParts";
+import { trackAttrs } from "@/lib/analytics/attrs";
 import { localePath, servicePath, whatsappWith } from "@/lib/paths";
 import { proofHref } from "@/lib/proof";
 
-type Offer = (typeof servicesCopy.offers)[number];
-
-const whatsapp = channels.find((channel) => channel.id === "whatsapp")!;
-
-// The artwork follows the offer ID in both languages.
-const icons: Record<Offer["id"], string> = {
-  new_app: "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z M9 11h6m-3-3v6m-1.5 5h3",
-  existing_app: "M21 7.5a6 6 0 0 1-7.7 6.8L6.7 21a2.6 2.6 0 0 1-3.7-3.7l6.7-6.6A6 6 0 0 1 16.5 3L13 6.5l.8 3.7 3.7.8Z",
-  web: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M2 9h20M9 9v11m4-7h5m-5 3h3",
-  hard_parts: "m12 2 10 5-10 5L2 7Z M2 12l10 5 10-5M2 17l10 5 10-5",
-};
-
-function ServiceOffer({ offer, locale }: { offer: Offer; locale: Locale }) {
+/**
+ * What a client can hire for, how they can engage, and what happens after the
+ * first message. The first section after the hero: the offer comes before the
+ * work and the reviews that back it.
+ *
+ * Each offer answers, in order: who it is for, what it includes, where it was
+ * done before, and how to ask about it. The ask opens WhatsApp with a first
+ * line already written for that offer. An offer with its own page links to it
+ * from its title and its Details link.
+ *
+ * A ruled list, one offer per row: who it is for and what it is, what it
+ * includes and where it was done, and the two ways to act on it. No accent
+ * here: the hero's send button holds the accent and can share this viewport.
+ * How a project runs is its own section now (Process).
+ */
+export function Services({ locale = "en" }: LocaleProps) {
   const { servicesCopy, servicePageCopy } = getCopy(locale);
-  const page = findService(offer.id, locale);
-  const pageHref = page && localePath(locale, servicePath(page.slug));
+  const copy = ui[locale];
+  const { channels } = getProfile(locale);
+  const whatsapp = channels.find((c) => c.id === "whatsapp")!;
+  const external = <span className="sr-only">{copy.external}</span>;
 
   return (
-    <li className="flex flex-col bg-ink-700 p-5 xl:p-7">
-      <h3 className="flex min-h-11 items-center gap-3 text-h3">
-        <svg
-          aria-hidden
-          viewBox="0 0 24 24"
-          className="size-8 shrink-0"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.35"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d={icons[offer.id]} />
-        </svg>
-        {pageHref ? (
+    <Section id="services" tone="ink-900">
+      <div className="grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-16">
+        <div data-reveal className="flex flex-col items-start lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow>{servicesCopy.eyebrow}</Eyebrow>
+          <h2 className="mt-3 text-display-l">{servicesCopy.headline}</h2>
+          <p className="mt-4 max-w-[36ch] text-body text-bone-70">{servicesCopy.blurb}</p>
           <a
-            href={pageHref}
-            className="flex min-h-11 items-center underline decoration-transparent underline-offset-4 transition-colors duration-fast ease-fast hover:decoration-bone"
-            {...trackAttrs("service_page_click", {
-              service_id: offer.id,
-              link_text: offer.title,
-              nav_location: "services_section",
-            })}
-          >
-            {offer.title}
-          </a>
-        ) : (
-          <span>{offer.title}</span>
-        )}
-      </h3>
-      <p className="mt-3 text-caption text-bone-52">{offer.audience}</p>
-      <p className="mt-2 text-[0.9375rem] leading-relaxed text-bone-70">{offer.body}</p>
-
-      <p className="eyebrow mt-4 text-bone-52">{servicesCopy.includesLabel}</p>
-      <DashList items={offer.includes} className="mt-2 flex flex-col gap-1.5 text-[0.875rem] leading-normal" />
-
-      <div className="mt-auto pt-5">
-        <p className="flex flex-wrap items-center gap-x-2.5 border-t border-line py-1 text-caption text-bone-52">
-          <span>{servicesCopy.proofLabel}</span>
-          {offer.proof.map((proof) => (
-            <a
-              key={proof.target}
-              href={proofHref(locale, proof.target, { onHome: true })}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center text-bone-70 underline decoration-line-strong underline-offset-4 transition-colors duration-fast ease-fast hover:text-bone hover:decoration-bone"
-              {...trackAttrs("service_proof_click", {
-                service_id: offer.id,
-                link_target: proof.target,
-                link_text: proof.name,
-              })}
-            >
-              <bdi>{proof.name}</bdi>
-            </a>
-          ))}
-        </p>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.875rem]">
-          <a
-            href={whatsappWith(whatsapp.url, offer.message)}
+            href={whatsappWith(whatsapp.url, servicesCopy.ctaMessage)}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-line-strong px-3 font-medium transition-colors duration-fast ease-fast hover:border-bone hover:bg-ink-900"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-md border border-line-strong px-4 text-[0.875rem] font-medium text-bone transition-colors duration-fast ease-fast hover:border-bone"
             {...trackAttrs("contact_channel_click", {
               channel_id: whatsapp.id,
-              channel_label: servicesCopy.askLabel,
+              channel_label: servicesCopy.ctaLabel,
               channel_placement: "services",
-              service_id: offer.id,
             })}
           >
-            {servicesCopy.askLabel}
-            <span aria-hidden className="rtl:-scale-x-100">↗</span>
-            <span className="sr-only"> {offer.title} {ui[locale].external}</span>
+            {servicesCopy.ctaLabel}
+            <span aria-hidden className="rtl:-scale-x-100">
+              →
+            </span>
+            {external}
           </a>
-          {pageHref && (
-            <a
-              href={pageHref}
-              className="inline-flex min-h-11 items-center gap-1.5 text-bone-70 transition-colors duration-fast ease-fast hover:text-bone hover:underline hover:underline-offset-4"
-              {...trackAttrs("service_page_click", {
-                service_id: offer.id,
-                link_text: servicePageCopy.detailsLabel,
-                nav_location: "services_section",
-              })}
-            >
-              {servicePageCopy.detailsLabel}
-              <span aria-hidden className="rtl:-scale-x-100">→</span>
-              <span className="sr-only"> {offer.title}</span>
-            </a>
-          )}
-        </div>
-      </div>
-    </li>
-  );
-}
-
-/** Reveal each block as a whole so the grid's hairlines never show through a hidden cell. */
-export function Services({ locale = "en" }: LocaleProps) {
-  const { servicesCopy } = getCopy(locale);
-
-  return (
-    <Section id="services" tone="ink-800">
-      <div className="grid gap-8 lg:grid-cols-[4fr_8fr] lg:gap-12 xl:gap-16">
-        <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
-          <SectionTitle
-            index={sectionNumber("services")}
-            eyebrow={servicesCopy.eyebrow}
-            headline={servicesCopy.headline}
-          />
-          <p className="mt-5 max-w-[52ch] text-body text-bone-70 lg:max-w-[36ch]">{servicesCopy.blurb}</p>
-          <WhatsAppLink
-            locale={locale}
-            label={servicesCopy.ctaLabel}
-            message={servicesCopy.ctaMessage}
-            placement="services"
-            variant="ghost"
-            className="mt-6"
-          />
         </div>
 
-        <ul
-          data-reveal
-          style={stagger(1)}
-          className="hairline-grid overflow-hidden rounded-lg border border-line sm:grid-cols-2"
-        >
-          {servicesCopy.offers.map((offer) => (
-            <ServiceOffer key={offer.id} offer={offer} locale={locale} />
-          ))}
+        <ul data-reveal style={stagger(1)} className="flex flex-col">
+          {servicesCopy.offers.map((offer) => {
+            const page = findService(offer.id, locale);
+            const pageHref = page && localePath(locale, servicePath(page.slug));
+            return (
+              <li
+                key={offer.id}
+                className="grid gap-x-8 gap-y-4 border-t border-line-strong py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_auto]"
+              >
+                <div className="flex flex-col gap-2">
+                  <h3 className="text-h3">
+                    {pageHref ? (
+                      <a
+                        href={pageHref}
+                        className="underline decoration-transparent underline-offset-4 transition-colors duration-fast ease-fast hover:decoration-bone"
+                        {...trackAttrs("service_page_click", {
+                          service_id: offer.id,
+                          link_text: offer.title,
+                          nav_location: "services_section",
+                        })}
+                      >
+                        {offer.title}
+                      </a>
+                    ) : (
+                      offer.title
+                    )}
+                  </h3>
+                  <p className="text-[0.875rem] leading-5 text-bone-70">{offer.audience}</p>
+                  <p className="text-[0.875rem] leading-5 text-bone-52">{offer.body}</p>
+                </div>
+
+                <div className="flex flex-col gap-3">
+                  <ul aria-label={servicesCopy.includesLabel} className="flex flex-col gap-2 text-[0.875rem] leading-5 text-bone">
+                    {offer.includes.map((item) => (
+                      <li key={item} className="flex gap-2">
+                        <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mt-px shrink-0 text-bone-52">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="font-mono text-[0.75rem] leading-4 text-bone-52">
+                    {servicesCopy.proofLabel}{" "}
+                    {offer.proof.map((p, i) => (
+                      <span key={p.target}>
+                        {i > 0 && <span aria-hidden>, </span>}
+                        <a
+                          href={proofHref(locale, p.target, { onHome: true })}
+                          className="text-bone-70 underline decoration-line-strong underline-offset-4 transition-colors duration-fast ease-fast hover:text-bone hover:decoration-bone"
+                          {...trackAttrs("service_proof_click", {
+                            service_id: offer.id,
+                            link_target: p.target,
+                            link_text: p.name,
+                          })}
+                        >
+                          <bdi>{p.name}</bdi>
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-start gap-x-4 md:flex-col md:items-stretch">
+                  <a
+                    href={whatsappWith(whatsapp.url, offer.message)}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line-strong px-4 text-[0.875rem] font-medium whitespace-nowrap text-bone transition-colors duration-fast ease-fast hover:border-bone"
+                    {...trackAttrs("contact_channel_click", {
+                      channel_id: whatsapp.id,
+                      channel_label: servicesCopy.askLabel,
+                      channel_placement: "services",
+                      service_id: offer.id,
+                    })}
+                  >
+                    {servicesCopy.askLabel}
+                    <span aria-hidden className="rtl:-scale-x-100">
+                      →
+                    </span>
+                    {external}
+                  </a>
+                  {pageHref && (
+                    <a
+                      href={pageHref}
+                      className="inline-flex min-h-11 items-center justify-center gap-2 text-[0.875rem] whitespace-nowrap text-bone-70 underline decoration-line-strong underline-offset-4 transition-colors duration-fast ease-fast hover:text-bone"
+                      {...trackAttrs("service_page_click", {
+                        service_id: offer.id,
+                        link_text: servicePageCopy.detailsLabel,
+                        nav_location: "services_section",
+                      })}
+                    >
+                      {servicePageCopy.detailsLabel}
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
 
-      <div data-reveal style={stagger(2)} className="mt-12 md:mt-16">
-        <h3 className="text-h2">{servicesCopy.modelsLabel}</h3>
+      <div data-reveal style={stagger(2)} className="mt-16 md:mt-20">
+        <h3 className="eyebrow text-bone-52">{servicesCopy.modelsLabel}</h3>
         <WorkModels locale={locale} placement="services" />
-      </div>
-
-      <div data-reveal style={stagger(3)} className="mt-12 md:mt-16">
-        <h3 className="text-h2">{servicesCopy.processLabel}</h3>
-        <ProcessSteps locale={locale} />
       </div>
     </Section>
   );

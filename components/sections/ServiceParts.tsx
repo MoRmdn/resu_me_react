@@ -5,20 +5,6 @@ import type { ServiceId } from "@/content/types";
 import { trackAttrs } from "@/lib/analytics/attrs";
 import { channelHref } from "@/lib/paths";
 
-/** Inclusions, deliverables and scope share the same unnumbered list. */
-export function DashList({ items, className }: { items: string[]; className?: string }) {
-  return (
-    <ul className={className ?? "mt-3 flex flex-col gap-2 text-body text-bone"}>
-      {items.map((item) => (
-        <li key={item} className="flex gap-2.5">
-          <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-bone-52" />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /**
  * The two blocks every service shares: the ways to work together and how a
  * project runs. Rendered by the homepage Services section and by each service
@@ -37,19 +23,16 @@ export function WorkModels({
   message?: string;
 }) {
   const { servicesCopy, contactCopy } = getCopy(locale);
-  const prefill = {
-    whatsappMessage: message ?? contactCopy.whatsappMessage,
-    emailSubject: contactCopy.emailSubject,
-  };
+  const prefill = { ...contactCopy, whatsappMessage: message ?? contactCopy.whatsappMessage };
   const { channels } = getProfile(locale);
   const external = <span className="sr-only">{ui[locale].external}</span>;
   return (
     <ul className="hairline-grid mt-5 overflow-hidden rounded-lg border border-line md:grid-cols-3">
       {servicesCopy.models.map((model) => (
-        <li key={model.id} className="flex flex-col bg-ink-900 p-5 xl:p-6">
-          <p className="text-h3">{model.title}</p>
+        <li key={model.id} className="flex flex-col bg-ink-900 p-6">
+          <p className="text-[1.0625rem] leading-snug font-semibold">{model.title}</p>
           <p className="mt-2 text-[0.9375rem] leading-relaxed text-bone-70">{model.body}</p>
-          <ul className="mt-auto flex flex-wrap gap-2 pt-4">
+          <ul className="mt-auto flex flex-wrap gap-2 pt-5">
             {model.channels.map((id) => {
               const channel = channels.find((c) => c.id === id)!;
               const isExternal = channel.url.startsWith("http");
@@ -58,7 +41,7 @@ export function WorkModels({
                   <a
                     href={channelHref(channel, prefill)}
                     {...(isExternal ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-line-strong px-2.5 text-caption font-medium text-bone transition-colors duration-fast ease-fast hover:border-bone hover:bg-ink-700"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-line-strong px-3 text-[0.875rem] text-bone transition-colors duration-fast ease-fast hover:border-bone"
                     {...trackAttrs("contact_channel_click", {
                       channel_id: channel.id,
                       channel_label: channel.label,
@@ -67,7 +50,7 @@ export function WorkModels({
                     })}
                   >
                     {channel.label}
-                    <span aria-hidden className="text-bone-52 rtl:-scale-x-100">
+                    <span aria-hidden className={isExternal ? "text-bone-52" : "text-bone-52 rtl:-scale-x-100"}>
                       {isExternal ? "↗" : "→"}
                     </span>
                     {isExternal && external}
@@ -88,21 +71,19 @@ export function WorkModels({
  * hairline marks where each step starts.
  */
 export function ProcessSteps({ locale }: { locale: Locale }) {
-  const { servicesCopy } = getCopy(locale);
+  const { servicesCopy, processCopy } = getCopy(locale);
   return (
-    <ol className="mt-6 grid gap-6 border-line sm:grid-cols-2 lg:grid-cols-4 lg:border-t">
-      {servicesCopy.steps.map((step) => (
-        <li
-          key={step.title}
-          // One shared line across the row at four columns; below that, each
-          // step carries its own.
-          className="relative flex flex-col border-t border-line pt-5 before:absolute before:-top-px before:start-0 before:h-0.5 before:w-8 before:bg-bone lg:border-t-0"
-        >
+    <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      {servicesCopy.steps.map((step, i) => (
+        <li key={step.title} className="flex flex-col gap-2 border-t border-line-strong pt-5">
+          <span aria-hidden className="font-mono text-[0.75rem] leading-4 text-bone-52">
+            {processCopy.stepLabel(i + 1)}
+          </span>
           <p className="text-h3">{step.title}</p>
-          <p className="mt-2 max-w-[34ch] text-[0.9375rem] leading-relaxed text-bone-70">{step.body}</p>
-          <p className="mt-auto pt-3 text-caption">
-            <span className="text-bone-52">{servicesCopy.youGetLabel}: </span>
-            <span className="font-medium text-bone">{step.deliverable}</span>
+          <p className="max-w-[34ch] text-bone-70">{step.body}</p>
+          <p className="mt-auto pt-2 text-[0.875rem] leading-5">
+            <span className="block font-mono text-[0.75rem] leading-4 text-bone-52">{servicesCopy.youGetLabel}</span>
+            <span className="text-bone">{step.deliverable}</span>
           </p>
         </li>
       ))}

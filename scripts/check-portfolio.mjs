@@ -25,8 +25,14 @@ for (const locale of ["en", "ar"]) {
   const links = [...html.matchAll(/<a href="#([^"]+)"[^>]*data-track-params="([^"]*)"/g)]
     .filter(([, , params]) => JSON.parse(decode(params)).nav_location === "header")
     .map(([, id]) => id);
-  assert.deepEqual(links, sections, "The header and homepage use the same section order");
-  assert.equal(links.length, 8, "Home plus seven numbered sections");
+  // The Gulf dusk header names a subset of the sections, in page order.
+  assert.equal(links[0], "top");
+  let at = 0;
+  for (const id of links) {
+    const found = sections.indexOf(id, at);
+    assert.ok(found >= at, `Header link #${id} names a section, in page order`);
+    at = found + 1;
+  }
   const section = (id) => {
     const start = html.indexOf(`<section id="${id}"`);
     assert.notEqual(start, -1, `Missing section ${id}`);
@@ -34,9 +40,7 @@ for (const locale of ["en", "ar"]) {
     return html.slice(start, next < 0 ? html.indexOf("</main>", start) : next);
   };
   const hero = section("top");
-  assert.equal((hero.match(/<img /g) ?? []).length, 1, "One hero phone");
-  assert.match(hero, /<img [^>]*loading="eager"/);
-  assert.match(hero, /<a href="#projects"/);
+  assert.match(hero, /<a href="https:\/\/wa\.me\/[^"]*\?text=/, "The hero brief sends a prefilled WhatsApp message");
   const wall = section("reviews");
   // A review a project claims is shown in that project's details, so the
   // cards are counted over the whole page, not only the Reviews section.

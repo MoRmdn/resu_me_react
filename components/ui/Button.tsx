@@ -1,48 +1,63 @@
+import Link from "next/link";
 import type { TrackAttrs } from "@/lib/analytics/attrs";
 import { cn } from "@/lib/cn";
 
-const variants = {
-  primary: "bg-copper font-semibold text-on-copper hover:bg-copper-bright active:bg-copper-dim",
-  ghost: "border border-line-strong font-medium text-bone hover:border-bone hover:bg-bone-06",
-  ink: "rounded-pill bg-bone font-semibold text-ink-900 hover:bg-bone-70",
+type Variant = "primary" | "ghost";
+
+const BASE =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-6 py-3 " +
+  "font-medium transition-colors duration-fast ease-fast";
+
+const VARIANTS: Record<Variant, string> = {
+  primary:
+    "bg-accent text-on-accent hover:bg-accent-bright active:bg-accent-dim",
+  ghost:
+    "border border-line text-bone hover:border-line-strong hover:bg-bone-06",
 };
 
 export type ButtonProps = {
   href: string;
-  variant?: keyof typeof variants;
-  compact?: boolean;
+  variant?: Variant;
   external?: boolean;
+  download?: boolean;
+  /** Required: from `trackAttrs`. No control on this site goes untracked. */
   track: TrackAttrs;
   className?: string;
   children: React.ReactNode;
 };
 
-/** All destinations use normal anchors, including other exported pages. */
 export function ButtonLink({
   href,
   variant = "primary",
-  compact = false,
   external,
+  download,
   track,
   className,
   children,
 }: ButtonProps) {
+  const classes = cn(BASE, VARIANTS[variant], "text-[0.96875rem]", className);
+
+  // In-page anchors, mailto:, tel: and the CV download are plain anchors —
+  // next/link would only add a router round trip.
+  const isPlain = external || download || href.startsWith("#") || href.includes(":");
+
+  if (isPlain) {
+    return (
+      <a
+        href={href}
+        className={classes}
+        {...(download ? { download: "" } : {})}
+        {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+        {...track}
+      >
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <a
-      href={href}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 leading-snug transition-colors duration-fast ease-fast",
-        variant !== "ink" && "rounded-md",
-        compact
-          ? "min-h-11 px-3 text-[0.875rem] sm:px-4"
-          : "min-h-12 px-4 py-3 text-[0.9375rem] sm:min-h-13 sm:px-5 sm:text-base",
-        variants[variant],
-        className,
-      )}
-      {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-      {...track}
-    >
+    <Link href={href} className={classes} {...track}>
       {children}
-    </a>
+    </Link>
   );
 }

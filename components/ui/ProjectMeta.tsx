@@ -39,7 +39,7 @@ export function CaseStudyLink({
   );
 }
 
-/** Short rules keep the Ledger numbers exclusive to sections. */
+/** Numbered detail bullets. The numerals are decoration, so bone-28 is fine. */
 export function HighlightList({
   highlights,
   className,
@@ -49,12 +49,14 @@ export function HighlightList({
 }) {
   return (
     <ol className={cn("border-t border-line", className)}>
-      {highlights.map((h) => (
+      {highlights.map((h, n) => (
         <li
           key={h}
-          className="flex gap-3 border-b border-line py-3.5 text-[0.9375rem] text-bone-70 last:border-b-0"
+          className="grid grid-cols-[34px_1fr] gap-3 border-b border-line py-3.5 text-caption text-bone-70 last:border-b-0"
         >
-          <span aria-hidden className="mt-[0.8em] h-px w-3 shrink-0 bg-bone-52" />
+          <span aria-hidden className="font-mono text-bone-28">
+            {String(n + 1).padStart(2, "0")}
+          </span>
           <span>{h}</span>
         </li>
       ))}
@@ -111,6 +113,7 @@ export function ProjectDetail({
   project,
   descriptionOnFace,
   outcomeOnFace,
+  techOnFace,
   review,
   className,
   children,
@@ -119,6 +122,8 @@ export function ProjectDetail({
   project: Project;
   descriptionOnFace?: boolean;
   outcomeOnFace?: boolean;
+  /** The surface above already lists the technologies. */
+  techOnFace?: boolean;
   review?: React.ReactNode;
   className?: string;
   children?: React.ReactNode;
@@ -177,10 +182,12 @@ export function ProjectDetail({
           </div>
         )}
 
-        <div>
-          <p className="eyebrow mb-3 text-bone-52">{projectsCopy.builtWithLabel}</p>
-          <TechList technologies={project.technologies} />
-        </div>
+        {!techOnFace && (
+          <div>
+            <p className="eyebrow mb-3 text-bone-52">{projectsCopy.builtWithLabel}</p>
+            <TechList technologies={project.technologies} />
+          </div>
+        )}
 
         {project.bundleId && <ApplicationId locale={locale} id={project.bundleId} />}
 
@@ -257,7 +264,7 @@ function ExternalLink({
       href={href}
       target="_blank"
       rel="noreferrer noopener"
-      className="inline-flex min-h-11 items-center gap-1.5 text-[0.84375rem] text-bone-70 transition-colors duration-fast ease-fast hover:text-copper"
+      className="inline-flex min-h-11 items-center gap-1.5 text-[0.84375rem] text-bone-70 transition-colors duration-fast ease-fast hover:text-accent"
       {...track}
     >
       {label} <span aria-hidden>&#8599;</span>
@@ -283,7 +290,7 @@ function ExternalButton({
       variant="ghost"
       external
       track={track}
-      compact
+      className="px-5 py-2.5 text-[0.875rem]"
     >
       {label} <span aria-hidden>&#8599;</span>
       <span className="sr-only">{ui[locale].external}</span>

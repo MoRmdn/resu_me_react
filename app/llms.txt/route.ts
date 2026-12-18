@@ -1,4 +1,4 @@
-import { about, contactCopy, hero, llmsCopy, projectsCopy, servicesCopy } from "@/content/copy";
+import { about, contactCopy, faqCopy, hero, llmsCopy, projectsCopy, servicesCopy } from "@/content/copy";
 import { caseStudies } from "@/content/case-studies";
 import { clientCountries, unplacedClients } from "@/content/clients";
 import { experiences } from "@/content/experience";
@@ -141,6 +141,7 @@ export function GET() {
     "",
   );
 
+  add(`## ${faqCopy.headline}`, "", ...faqCopy.items.flatMap((f) => [`- ${f.q} ${f.a}`]), "");
   add(`## ${llmsCopy.skillsHeading}`, "");
   add(...skillGroups.map((g) => `- ${g.label}: ${g.items.join(", ")}`), "");
 
