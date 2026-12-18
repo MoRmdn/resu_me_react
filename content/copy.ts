@@ -134,11 +134,8 @@ export const projectsCopy = {
   headline: "Work that shipped",
   /** Under the title: how much there is, and how to read it. */
   intro: (count: number) =>
-    `${count} projects, for clients from Morocco to Saudi Arabia. Pick one to see what it does and what came of it.`,
+    `${count} projects, for clients from Morocco to Saudi Arabia. Open one to see what it does and what came of it.`,
   countLabel: (count: number) => `${count} selected projects`,
-  /** The heading over the explorer's list, for screen readers. */
-  listLabel: "Projects",
-  resultLabel: "Result",
   storyLabels: {
     problem: "The problem",
     responsibility: "My responsibility",

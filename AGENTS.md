@@ -81,8 +81,8 @@ CI is `.github/workflows/firebase-deploy.yml`: PRs get a 7-day preview channel,
 ## Architecture
 
 Server components by default. `"use client"` only where something genuinely
-needs the browser: `Nav`, `BriefBuilder`, `LocalTime`, `ProjectExplorer`,
-`ReviewFilter`, `Experience`, `Contact`, `Footer`, the consent and language
+needs the browser: `Nav`, `BriefBuilder`, `LocalTime`, `FeaturedPanel`,
+`ProjectGallery`, `ReviewFilter`, `Experience`, `Contact`, `Footer`, the consent and language
 controls, `ClientMapExplorer` and `CaseStudyFilm`. No state library and no client router: links between pages are plain anchors (`lib/paths.ts`).
 
 ```
@@ -228,15 +228,24 @@ visually, but CSS cannot undo that attribute, so no-JS links would remain
 unfocusable and outside the accessibility tree. Do not swap this for
 conditional rendering — it would strip the content from the page source.
 
-**The work explorer keeps every panel in the HTML.** `ProjectExplorer` lists all
-twelve projects beside one panel in that app's colour. Every panel is rendered;
-`.explorer-panel` hides the unchosen ones only under `@media (scripting:
-enabled)`, so crawlers and no-JS visitors get all twelve, open. Never switch it
-to conditional rendering. A `#slug` address (a "Seen in" link, a shared URL)
-chooses that project and scrolls to it. The long story, the client review and
-the application id sit in each panel's native "Project details" disclosure. A
-new project needs a `--color-project-<slug>` in the `:root` block (white text
-must reach 4.5:1, or add the slug to `LIGHT_PANELS` for ink text).
+**Work is featured panels, then a gallery, each app on its own colour.**
+Mohamed kept the pre-Gulf-dusk layout for this section (December 2026): the
+work explorer that replaced it in M3 was retired. `FeaturedPanel` shows the
+five `FEATURED` projects full width with the art alternating sides;
+`ProjectGallery` shows the other seven as tiles. Every panel and tile is an
+`article` with `id={slug}`, so a "Seen in" link or a shared `#slug` lands on
+it. The Gulf dusk part is the ground under each project's art: its
+`--color-project-<slug>` (`lib/projectColour.ts`), passed to `ProjectPlate`
+and `ScreenStrip` as `colour`. No text sits on those colours. A new project
+needs a `--color-project-<slug>` in the `:root` block of `globals.css`, or its
+art falls back to `ink-800`.
+
+**The gallery's `row-gap` must stay 0.** Each detail plane is a grid item of its
+own, and `grid-flow-dense` lets the tiles backfill the row it would have broken.
+A closed plane is a zero-height row, so any row gap would show as a stack of
+empty gaps. The space between rows is `pb-4` on the tile's slot. The first tile
+spans two columns, which only fills the grid at seven tiles: move the span if the
+count changes.
 
 **Keep the review export wall paint-contained.** Its animated max-content track
 can widen the document unless the rows clip and use `contain: paint`. The site
@@ -556,11 +565,11 @@ is about one project on the page is named by that project's `reviewId`
 (`content/projects.ts`), shown inside its details under "Client review", and left
 out of the Reviews list. Only Lpermis has one. `assertClosedSet` fails the build
 if such a review does not exist, belongs to a project that is not featured, or
-is also one of the six opening reviews. The explorer hands it to that project's
-panel. There is no separate testimonial block.
+is also one of the six opening reviews. `Projects` hands it to that project's
+featured panel. There is no separate testimonial block.
 The export still deduplicates by review ID. Do not reintroduce cloned review tracks.
 
-**A control's label says what it does.** The disclosure under a project panel
+**A control's label says what it does.** The toggle on a project panel or tile
 reads "Project details" and opens the story in place. The link on a Services offer
 reads "Full service page" and leaves the homepage. Both used to say "Details".
 "Show the other N reviews" carries the count. Do not give two controls that
@@ -573,10 +582,17 @@ accent. In Contact, the channels card comes before the availability line and
 the social links in the page source, so a phone, a keyboard and a screen
 reader all reach WhatsApp first.
 
-**A project panel says each fact once.** Its face carries the description, the
-result and the stack, so `ProjectDetail` is told (`descriptionOnFace`,
-`outcomeOnFace`, `techOnFace`) and leaves them out of the details. A panel with
-store links has no availability line; one without names its status once.
+**Opened project panels have a scroll margin and a way out at the foot.** The
+gallery plane has a Close control at its top and its foot, and Escape closes
+an open panel or plane.
+
+**A project card says each fact once.** A private card names "Private client"
+in one line, not two. A card with store buttons has no "Store links provided"
+line above them. A card with a ledger (AYCO) shows the ledger on its face and
+the outcome sentence once, inside the details. When a story's result repeats
+the outcome word for word, `ProjectDetail` prints only the one on the face.
+The wide gallery tile shows its description and outcome at every width,
+because its detail plane leaves both out.
 
 **Locale is explicit.** English is `/`, Arabic is `/ar/`, with matching privacy
 pages. Root layouts render `lang` and `dir` before JavaScript. Copy lives under

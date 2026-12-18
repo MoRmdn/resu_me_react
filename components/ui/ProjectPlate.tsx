@@ -14,10 +14,13 @@ import type { ProjectMedia } from "@/content/types";
 export function ProjectPlate({
   media,
   title,
+  colour,
   className,
 }: {
   media: ProjectMedia;
   title: string;
+  /** The project's own colour as the ground (`projectColour`); ink-800 without it. */
+  colour?: string;
   className?: string;
 }) {
   const ground = cn(
@@ -25,12 +28,13 @@ export function ProjectPlate({
     "min-h-[320px] lg:min-h-[520px]",
     className,
   );
+  const style = colour ? { backgroundColor: colour } : undefined;
 
   // Plate 05 — no capture at all. The icon carries the card rather than
   // stretching a logo into a space it was never drawn for.
   if (media.plate === "icon" || !media.asset) {
     return (
-      <div className={cn(ground, "flex items-center justify-center")}>
+      <div className={cn(ground, "flex items-center justify-center")} style={style}>
         {media.icon && <IconTile icon={media.icon} title={title} size={128} />}
       </div>
     );
@@ -44,7 +48,7 @@ export function ProjectPlate({
   // nor radius, because a bezel drawn around a bezel looks like a mistake.
   if (media.plate === "device") {
     return (
-      <div className={ground}>
+      <div className={ground} style={style}>
         <ProjectImage
           file={file}
           widths={[240, 480]}
@@ -65,7 +69,7 @@ export function ProjectPlate({
   // full-bleed and the plate contributes only the hairline and the clip.
   if (media.plate === "field") {
     return (
-      <div className={ground}>
+      <div className={ground} style={style}>
         <ProjectImage
           file={file}
           widths={[240, 480]}
@@ -83,7 +87,7 @@ export function ProjectPlate({
   // asset, and cropping discards the part that was designed. The ink
   // letterboxes at the sides are correct, not a gap to be closed.
   return (
-    <div className={ground}>
+    <div className={ground} style={style}>
       <ProjectImage
         file={file}
         widths={[280, 560]}
@@ -108,6 +112,7 @@ export function ScreenStrip({
   label,
   captions,
   swipe,
+  colour,
   className,
 }: {
   screens: NonNullable<ProjectMedia["screens"]>;
@@ -116,10 +121,15 @@ export function ScreenStrip({
   captions?: string[];
   /** From `swipeAttrs`, so the first sideways scroll is reported. */
   swipe?: ReturnType<typeof swipeAttrs>;
+  /** The project's own colour as the ground (`projectColour`); ink-800 without it. */
+  colour?: string;
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-center bg-ink-800", className)}>
+    <div
+      className={cn("flex items-center bg-ink-800", className)}
+      style={colour ? { backgroundColor: colour } : undefined}
+    >
       <div
         role="region"
         aria-label={label}
