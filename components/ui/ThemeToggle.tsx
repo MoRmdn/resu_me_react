@@ -36,12 +36,10 @@ export function ThemeToggle({
   locale,
   className,
   withLabel = false,
-  tabIndex,
 }: {
   locale: Locale;
   className: string;
   withLabel?: boolean;
-  tabIndex?: number;
 }) {
   const copy = ui[locale];
   // Null in server HTML; auto is the default, so that is what it renders.
@@ -51,7 +49,6 @@ export function ThemeToggle({
   return (
     <button
       type="button"
-      tabIndex={tabIndex}
       onClick={() => setThemeMode(nextMode)}
       aria-label={`${copy.theme}: ${modeLabel[themeMode]}`}
       title={withLabel ? undefined : `${copy.theme}: ${modeLabel[themeMode]}`}

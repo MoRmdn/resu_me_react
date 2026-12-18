@@ -53,6 +53,7 @@ npm run dev
 |---|---|
 | `npm run dev` | dev server on :3000 |
 | `npm run build` | static export to `out/` |
+| `npm run check:portfolio` | check both languages in the latest export: header order, the hero brief, reviews, tracked controls, prefilled WhatsApp links and project stories |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | eslint |
 | `npm run analytics:docs` | regenerate `docs/ANALYTICS-EVENTS.md` from the catalog; `-- --check` validates it (CI runs this) |
@@ -212,7 +213,7 @@ change that adds or changes something a visitor can interact with.
 - Before calling something done, run:
 
   ```bash
-  npm run typecheck && npm run lint && npm run analytics:docs -- --check && npm run agents:check && npm run build
+  npm run typecheck && npm run lint && npm run analytics:docs -- --check && npm run agents:check && npm run build && npm run check:portfolio
   ```
 
 ---
@@ -382,9 +383,15 @@ message that arrives with the site's first line is the only way to tell a site
 enquiry from a marketplace one. Offers, service pages and case studies carry
 their own `message`, and the hero brief writes one from the visitor's choices;
 everything else (header, Contact grid, ways of working) uses `contactCopy.whatsappMessage` and `contactCopy.emailSubject`
-through `channelHref` in `lib/paths.ts`. `content/site.ts` keeps the bare
+through `channelHref` in `lib/paths.ts`. The privacy page has its own email
+subject (`privacyCopy.emailSubject`) and the same `SubpageHeader` as the
+service and case study pages. `content/site.ts` keeps the bare
 URLs, because the structured data lists them as `sameAs`. The text is the
 visitor's to edit and send, and never goes to analytics.
+
+**`ScreenStrip` keeps horizontal overflow and scroll snapping on the same
+element.** Below `sm` the screens scroll sideways; snap points only work on the
+element that scrolls.
 
 **The header's language switch shows at every width.** Someone who reads Arabic
 first and lands on `/` must not have to open a menu to find `/ar/`. Below `sm`

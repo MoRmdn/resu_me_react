@@ -117,12 +117,9 @@ export function Experience({ locale = "en" }: LocaleProps) {
 
                   <span
                     aria-hidden
-                    className={cn(
-                      "grid size-7 place-items-center justify-self-end rounded-sm border border-line-strong text-base leading-none transition-transform duration-base ease-base",
-                      isOpen && "rotate-45",
-                    )}
+                    className="grid size-7 place-items-center justify-self-end rounded-sm border border-line-strong text-base leading-none"
                   >
-                    +
+                    <span className={cn("transition-transform duration-base ease-base", isOpen && "rotate-45")}>+</span>
                   </span>
                 </button>
               </h3>

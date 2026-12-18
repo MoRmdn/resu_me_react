@@ -522,6 +522,7 @@ export const privacyCopy = {
     "This is the portfolio of Mohamed Ramadan. It uses Google Analytics to understand how people use the page, mainly which projects hold their attention.",
   updated: "Last updated 6 November 2026",
   backLabel: "Back to the portfolio",
+  emailSubject: "Privacy question from mormdn.com",
   choiceTitle: "Your choice",
   choiceBody:
     "You can change your mind here at any time. Declining stops analytics in this browser and removes its cookies. Visitors in the EU, UK and Switzerland are asked first; until they accept, no analytics cookies are set.",

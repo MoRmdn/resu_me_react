@@ -3,7 +3,8 @@ import { Footer } from "@/components/sections/Footer";
 import { Section } from "@/components/ui/Section";
 import { getCopy } from "@/content/copy-i18n";
 import type { LocaleProps } from "@/content/locale";
-import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
+import { SubpageHeader } from "@/components/SubpageHeader";
+import { mailtoWith } from "@/lib/paths";
 import { contact } from "@/content/site";
 import { trackAttrs } from "@/lib/analytics/attrs";
 
@@ -14,27 +15,13 @@ import { trackAttrs } from "@/lib/analytics/attrs";
  * starts a fresh count of sections, projects and scroll depth for the next page.
  */
 export default function PrivacyPage({ locale = "en" }: LocaleProps) {
-  const { privacyCopy } = getCopy(locale);
+  const { privacyCopy, contactCopy } = getCopy(locale);
   return (
     <>
+      <SubpageHeader locale={locale} path="privacy/" message={contactCopy.whatsappMessage} />
       <main id="main">
         <Section id="privacy" tone="ink-900" border={false} innerClassName="max-w-[760px]">
-          <a
-            href={locale === "ar" ? "/ar/" : "/"}
-            className="eyebrow inline-flex min-h-11 items-center text-bone-52 transition-colors duration-fast ease-fast hover:text-bone"
-            {...trackAttrs("nav_link_click", {
-              link_target: "home",
-              link_text: privacyCopy.backLabel,
-              nav_location: "privacy_page",
-            })}
-          >
-            &larr; {privacyCopy.backLabel}
-          </a>
-
-          <div className="mt-4">
-            <LanguageSwitch locale={locale} path="privacy/" />
-          </div>
-          <p className="eyebrow mt-10 text-bone-52">{privacyCopy.eyebrow}</p>
+          <p className="eyebrow text-bone-52">{privacyCopy.eyebrow}</p>
           <h1 className="mt-6 text-display-l text-balance">{privacyCopy.headline}</h1>
           <p className="mt-7 text-body-l text-bone-70">{privacyCopy.intro}</p>
           <p className="mt-4 text-caption text-bone-52">{privacyCopy.updated}</p>
@@ -63,7 +50,7 @@ export default function PrivacyPage({ locale = "en" }: LocaleProps) {
             <p className="mt-4 text-body text-bone-70">
               {privacyCopy.contactBody}{" "}
               <a
-                href={contact.emailUrl}
+                href={mailtoWith(contact.emailUrl, privacyCopy.emailSubject)}
                 className="text-bone underline decoration-line underline-offset-4 transition-colors duration-fast ease-fast hover:decoration-bone"
                 {...trackAttrs("nav_link_click", {
                   link_target: "email",
