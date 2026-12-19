@@ -48,6 +48,18 @@
         "5010"
       ],
       "port": 5010
+    },
+    {
+      "name": "public-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3013",
+        "-d",
+        "public"
+      ],
+      "port": 3013
     }
   ]
 }

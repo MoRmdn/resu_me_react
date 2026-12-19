@@ -594,6 +594,18 @@ the outcome word for word, `ProjectDetail` prints only the one on the face.
 The wide gallery tile shows its description and outcome at every width,
 because its detail plane leaves both out.
 
+**Client demos live in `public/demo/` and are not part of the site.**
+`public/demo/sajjad/` is one standalone HTML file: a carpet-store demo made for
+a Mostaql proposal in December 2026, with its own copies of the fonts and its
+images in `public/images/demo/sajjad/` (generated rugs, cropped to 640x720
+WebP). It sits outside the Next app on purpose, so it is not in the sitemap,
+`assertClosedSet` or the analytics catalog. It sends nothing to any server (the
+order goes into a `wa.me` link on the visitor's own phone) and it is `noindex`
+twice: a meta tag and the `/demo/**` rule in `firebase.json`. Do not link to it
+from a portfolio page and do not add `gtag` to it. `next dev` does not serve a
+folder's `index.html`, so preview it with the `public-static` launch entry at
+`/demo/sajjad/`. `?p=classic&c=navy&s=l` opens a given rug, colour and size.
+
 **Locale is explicit.** English is `/`, Arabic is `/ar/`, with matching privacy
 pages. Root layouts render `lang` and `dir` before JavaScript. Copy lives under
 `content/`; project IDs, links, assets and analytics identity are shared.
