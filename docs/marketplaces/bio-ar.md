@@ -16,6 +16,17 @@ those change, change this and re-paste it.
 Flutter Developer" certificate and the "15% engagement at Bracket Media" claim.
 Add them back only if the user confirms them.
 
+## Wording the user confirmed, 2026-12-19
+
+Said while writing a Mostaql proposal. Use these when a bio, proposal or
+portfolio item describes the two projects.
+
+- **Saber Yamen** ran in Yemen. Mohamed built it while employed at Eleven Stars,
+  a Turkish company, and was the one in charge of the project. So "Türkiye" on
+  the site is where the employer is, not where the app was used.
+- **NAAS**: he is a core contributor ("مساهم أساسي"), not its sole developer.
+  Never word it as his own platform.
+
 ## Text
 
 ```

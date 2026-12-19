@@ -181,6 +181,20 @@
         ]
       },
       {
+        "//": "Client demos are standalone files under public/demo/, outside the Next app. They are not portfolio pages: noindex keeps them out of search, and must-revalidate lets an edit reach the client on the next visit. Their images live under /images/demo/ and take the one-day rule above.",
+        "source": "/demo/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          },
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
+      },
+      {
         "source": "/**/__next*",
         "headers": [
           {

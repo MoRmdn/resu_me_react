@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>نموذج تجريبي لمتجر سجاد · محمد رمضان</title>
+<meta name="description" content="نموذج تجريبي يوضح طريقة عمل متجر سجاد: الألوان والمقاسات والأسعار والسلة وطلب واتساب.">
+<link rel="preload" href="fonts/plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/images/demo/sajjad/modern-beige.webp" as="image">
+<style>
+@font-face { font-family: "Plex Arabic"; src: url("fonts/plex-sans-arabic-400-arabic.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/plex-sans-arabic-500-arabic.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin-var.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+
+:root {
+  --bg: #faf7f2;
+  --card: #ffffff;
+  --ink: #1d1b19;
+  --muted: #655e56;
+  --line: #e3dcd0;
+  --soft: #f1ece3;
+  --accent: #8a3d12;
+  --accent-wash: #f6e9df;
+  --ok: #1f6b3a;
+  --ok-wash: #e5f2e3;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; font-synthesis: none; }
+body {
+  font-family: "Archivo", "Plex Arabic", system-ui, sans-serif;
+  background: var(--bg); color: var(--ink);
+  font-size: 16px; line-height: 1.75;
+  padding-bottom: 84px;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+bdi { direction: ltr; unicode-bidi: isolate; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3 { font-weight: 500; line-height: 1.4; }
+.muted { color: var(--muted); }
+
+/* header */
+.bar { position: sticky; top: 0; z-index: 20; background: rgb(250 247 242 / 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
+.brand { font-size: 19px; font-weight: 500; white-space: nowrap; }
+.brand small { font-size: 11px; font-weight: 500; color: var(--accent); background: var(--accent-wash); padding: 2px 8px; border-radius: 99px; margin-inline-start: 6px; vertical-align: 2px; }
+.search { flex: 1; min-width: 0; }
+.search input { width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); padding: 0 16px; font-size: 14px; }
+.cart-btn { height: 42px; padding: 0 14px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.cart-btn b { font-weight: 500; background: #fff; color: var(--ink); border-radius: 99px; padding: 0 7px; margin-inline-start: 4px; font-size: 12px; display: inline-block; line-height: 20px; }
+
+.notice { background: var(--soft); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); padding: 8px 0; }
+.notice b { color: var(--ink); font-weight: 500; }
+
+/* product */
+.product { display: grid; gap: 14px; padding: 14px 0 8px; }
+.frame { position: relative; aspect-ratio: 8 / 9; border-radius: var(--radius); overflow: hidden; background: #cbb08a; border: 1px solid var(--line); }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame img.fade { animation: fade 0.24s ease-out; }
+@keyframes fade { from { opacity: 0.3; } }
+.frame .tag { position: absolute; top: 12px; inset-inline-start: 12px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 500; padding: 2px 10px; border-radius: 99px; }
+.gallery { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 8px; }
+.thumbs { display: grid; grid-template-columns: 1fr; gap: 8px; align-content: start; }
+.thumb { position: relative; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--soft); }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb span { position: absolute; inset-inline: 0; bottom: 0; background: rgb(29 27 25 / 0.72); color: #fff; font-size: 10.5px; line-height: 1.5; text-align: center; padding: 1px 0; }
+.thumb[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.v0 { transform: scale(1); }
+.v1 { transform: scale(2.3); transform-origin: 50% 46%; }
+.v2 { transform: scale(2.6); transform-origin: 26% 88%; }
+
+.info .cat { font-size: 13px; color: var(--muted); }
+.info h1 { font-size: 24px; margin-top: 0; }
+.info .sku { font-size: 13px; color: var(--muted); }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-top: 6px; }
+.price .now { font-size: 30px; font-weight: 500; line-height: 1.2; }
+.price s { color: var(--muted); font-size: 16px; }
+.price .off { font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-wash); padding: 1px 10px; border-radius: 99px; }
+.opt { margin-top: 12px; }
+.opt-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; margin-bottom: 8px; }
+.opt-head b { font-weight: 500; }
+.swatches, .sizes { display: flex; flex-wrap: wrap; gap: 10px; }
+.swatch { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 4px 14px 4px 6px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: 14px; }
+[dir="rtl"] .swatch { padding: 4px 6px 4px 14px; }
+.swatch i { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.14); flex: none; }
+.swatch[aria-pressed="true"], .size[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.size { min-height: 46px; min-width: 96px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 15px; line-height: 1.3; text-align: center; }
+.size small { display: block; font-size: 12px; color: var(--muted); }
+.size.out small { color: var(--accent); }
+.room { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 13px; color: var(--muted); }
+.room svg { width: 124px; height: 96px; flex: none; }
+.room rect.rug { transition: all 0.3s ease; }
+.buy { display: flex; gap: 10px; margin-top: 18px; }
+.qty { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.qty button { width: 44px; height: 50px; font-size: 20px; }
+.qty output { min-width: 28px; text-align: center; font-weight: 500; }
+.add { flex: 1; height: 52px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 500; }
+.add[disabled] { background: #bdb6ab; cursor: not-allowed; }
+.added { margin-top: 10px; font-size: 14px; color: var(--ok); background: var(--ok-wash); padding: 6px 12px; border-radius: 10px; }
+.desc { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
+
+/* shop */
+section.block { padding: 28px 0 8px; }
+section.block > h2 { font-size: 21px; }
+section.block > p.sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.filters { display: grid; gap: 10px; margin-top: 14px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.frow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+.frow > span { width: 52px; color: var(--muted); flex: none; }
+.chip { min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); font-size: 14px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.frow input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--ink); height: 38px; }
+.frow output { min-width: 96px; text-align: end; font-weight: 500; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.cardp { text-align: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.cardp .pic { position: relative; aspect-ratio: 8 / 9; background: var(--soft); }
+.cardp .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cardp .pic em { position: absolute; top: 8px; inset-inline-start: 8px; font-style: normal; background: var(--accent); color: #fff; font-size: 12px; padding: 0 8px; border-radius: 99px; }
+.cardp .meta { padding: 10px 12px 12px; }
+.cardp h3 { font-size: 15px; }
+.cardp .sku { font-size: 12px; color: var(--muted); }
+.cardp .from { font-size: 14px; margin-top: 2px; }
+.cardp .from b { font-weight: 500; font-size: 16px; }
+.cardp .dots { display: flex; gap: 5px; margin-top: 6px; }
+.cardp .dots i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.14); }
+.cardp[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.empty { grid-column: 1 / -1; text-align: center; padding: 28px 12px; background: var(--card); border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+.link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; min-height: 44px; }
+
+/* cart */
+.cart { display: grid; gap: 14px; margin-top: 14px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+.line { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.line:first-child { padding-top: 0; }
+.line img { width: 64px; height: 72px; object-fit: cover; border-radius: 8px; }
+.line h3 { font-size: 15px; }
+.line p { font-size: 13px; color: var(--muted); }
+.line .lt { text-align: end; font-weight: 500; white-space: nowrap; }
+.line .rm { display: block; font-size: 13px; color: var(--accent); text-decoration: underline; min-height: 32px; margin-inline-start: auto; }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; font-size: 16px; }
+.total b { font-size: 24px; font-weight: 500; }
+.form { display: grid; gap: 10px; }
+.form label { font-size: 14px; display: grid; gap: 4px; }
+.form input { height: 48px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 0 12px; font-size: 16px; }
+.form input[aria-invalid="true"] { border-color: var(--accent); }
+.err { font-size: 13px; color: var(--accent); min-height: 0; }
+.wa { display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; border-radius: 12px; background: #128c4b; color: #fff; font-size: 16px; font-weight: 500; text-decoration: none; }
+.wa[aria-disabled="true"] { background: #bdb6ab; }
+.hint { font-size: 13px; color: var(--muted); }
+.saved h3 { font-size: 16px; }
+.saved table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+.saved th { text-align: start; font-weight: 500; color: var(--muted); font-size: 12.5px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.saved td { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.saved .st { color: var(--ok); background: var(--ok-wash); font-size: 12.5px; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+
+.dock { position: fixed; inset-inline: 0; bottom: 0; z-index: 25; background: var(--ink); color: #fff; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+.dock[hidden] { display: none; }
+.dock b { font-weight: 500; font-size: 17px; }
+.dock a { background: #fff; color: var(--ink); border-radius: 99px; padding: 8px 18px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+
+footer { margin-top: 36px; border-top: 1px solid var(--line); padding: 18px 0 8px; font-size: 13px; color: var(--muted); }
+footer a { color: var(--ink); }
+
+@media (max-width: 479px) {
+  .brand small { display: none; }
+}
+@media (min-width: 720px) {
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .brand { font-size: 21px; }
+}
+@media (min-width: 900px) {
+  body { padding-bottom: 0; }
+  .bar .wrap { height: 68px; gap: 20px; }
+  .search { max-width: 420px; margin-inline: auto; }
+  .product { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); gap: 40px; padding-top: 32px; align-items: start; }
+  .gallery { display: block; position: sticky; top: 92px; }
+  .thumbs { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+  .thumb { aspect-ratio: 4 / 3; }
+  .thumb span { font-size: 12px; }
+  .info h1 { font-size: 32px; }
+  .filters { grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+  .cart { grid-template-columns: 1.2fr 1fr; align-items: start; }
+  .dock { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .frame img.fade { animation: none; }
+  .room rect.rug { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">سجاد النافع<small>نموذج تجريبي</small></div>
+    <div class="search"><input id="q" type="search" placeholder="اسم السجادة أو رقمها" aria-label="بحث باسم المنتج أو رقمه" autocomplete="off"></div>
+    <button class="cart-btn" id="cartBtn" type="button">السلة<b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<div class="notice"><div class="wrap"><b>نموذج تجريبي:</b> الصور والأسماء والأسعار للتوضيح فقط.</div></div>
+
+<main class="wrap">
+  <div class="product" id="product" aria-live="polite"></div>
+
+  <section class="block" id="shop">
+    <h2>تصفح السجاد</h2>
+    <p class="sub">جرّب الفلاتر والبحث، ثم اضغط على أي سجادة لفتحها.</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="block" id="cart">
+    <h2>السلة والطلب</h2>
+    <p class="sub">يرى العميل الإجمالي أولًا، ثم يرسل طلبه على واتساب. لا يوجد دفع إلكتروني في هذه المرحلة.</p>
+    <div class="cart" id="cartBody"></div>
+  </section>
+</main>
+
+<div class="dock" id="dock" hidden>
+  <span><span id="dockCount"></span> · <b id="dockTotal"></b></span>
+  <a href="#cart">عرض السلة</a>
+</div>
+
+<footer><div class="wrap">هذا نموذج توضيحي وليس متجرًا حقيقيًا، ولا يُرسل أي بيانات إلى أي خادم. إعداد محمد رمضان، مهندس برمجيات · <a href="/ar/">mormdn.com</a></div></footer>
+
+<script>
+(() => {
+  const IMG = "/images/demo/sajjad/";
+  const SIZES = [
+    { id: "s", label: "160×230", w: 160, h: 230 },
+    { id: "m", label: "200×300", w: 200, h: 300 },
+    { id: "l", label: "240×340", w: 240, h: 340 },
+  ];
+  const CATS = { modern: "مودرن", classic: "كلاسيك", moroccan: "مغربي" };
+  const FAMILIES = { beige: "بيج وكريمي", grey: "رمادي وفحمي", blue: "أزرق وكحلي", red: "أحمر" };
+  const PRODUCTS = [
+    {
+      id: "modern", sku: "SN-2231", name: "سجادة مودرن «نسمة»", cat: "modern", discount: 20,
+      desc: "نقشة تجريدية هادئة بوبر قصير، تناسب الصالات وغرف المعيشة وسهلة التنظيف.",
+      prices: { s: 850, m: 1400, l: 1950 },
+      colors: [
+        { id: "beige", label: "بيج", family: "beige", hex: "#cdb596", add: 0 },
+        { id: "grey", label: "رمادي", family: "grey", hex: "#8d8f92", add: 50 },
+        { id: "blue", label: "أزرق", family: "blue", hex: "#45607f", add: 100 },
+      ],
+      out: ["grey-m"],
+    },
+    {
+      id: "classic", sku: "SN-1107", name: "سجادة كلاسيك «أصفهان»", cat: "classic", discount: 0,
+      desc: "نقشة شرقية بجامة وسطية وإطار مزخرف وأهداب على الطرفين، للمجالس وغرف الضيوف.",
+      prices: { s: 1200, m: 1900, l: 2650 },
+      colors: [
+        { id: "red", label: "أحمر", family: "red", hex: "#7c1f25", add: 0 },
+        { id: "navy", label: "كحلي", family: "blue", hex: "#1b2a4b", add: 0 },
+        { id: "beige", label: "بيج", family: "beige", hex: "#e2d2ae", add: 100 },
+      ],
+      out: [],
+    },
+    {
+      id: "moroccan", sku: "SN-3015", name: "سجادة مغربية «أطلس»", cat: "moroccan", discount: 10,
+      desc: "وبر طويل ناعم بنقشة معينات بسيطة، تضيف دفئًا لغرف النوم وجلسات التلفاز.",
+      prices: { s: 900, m: 1500, l: 2100 },
+      colors: [
+        { id: "cream", label: "كريمي", family: "beige", hex: "#ece4d3", add: 0 },
+        { id: "grey", label: "رمادي", family: "grey", hex: "#a8aaad", add: 0 },
+        { id: "charcoal", label: "فحمي", family: "grey", hex: "#3c3d40", add: 100 },
+      ],
+      out: ["charcoal-l"],
+    },
+  ];
+  const VIEWS = ["كاملة", "النقشة", "الحافة"];
+
+  const state = {
+    pid: "modern", color: "beige", size: "m", qty: 1, view: 0, justAdded: false, fade: false,
+    cart: [], saved: [], nextOrder: 1043,
+    f: { q: "", cat: "all", family: "all", size: "m", max: 3000 },
+    form: { name: "", city: "", phone: "" }, tried: false,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const sar = (n) => n.toLocaleString("en-US") + " ريال";
+  const product = (id) => PRODUCTS.find((p) => p.id === id);
+  const sizeOf = (id) => SIZES.find((s) => s.id === id);
+  const colorOf = (p, id) => p.colors.find((c) => c.id === id);
+  const img = (p, colorId) => `${IMG}${p.id}-${colorId}.webp`;
+  const before = (p, colorId, sizeId) => p.prices[sizeId] + colorOf(p, colorId).add;
+  const price = (p, colorId, sizeId) => Math.round(before(p, colorId, sizeId) * (1 - p.discount / 100));
+  const isOut = (p, colorId, sizeId) => p.out.includes(`${colorId}-${sizeId}`);
+  const cartCount = () => state.cart.reduce((n, l) => n + l.qty, 0);
+  const cartTotal = () => state.cart.reduce((n, l) => n + l.qty * price(product(l.pid), l.color, l.size), 0);
+  const digits = (s) => s.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
+
+  /* ---------- product ---------- */
+  function renderProduct() {
+    const p = product(state.pid);
+    const c = colorOf(p, state.color);
+    const s = sizeOf(state.size);
+    const now = price(p, c.id, s.id);
+    const was = before(p, c.id, s.id);
+    const out = isOut(p, c.id, s.id);
+    const src = img(p, c.id);
+    const rugW = s.h / 2, rugH = s.w / 2; // cm to px, long side across the room
+    $("product").innerHTML = `
+      <div class="gallery">
+        <div class="frame">
+          <img id="main" class="v${state.view}${state.fade ? " fade" : ""}" src="${src}" width="640" height="720" alt="${esc(p.name)}، اللون ${esc(c.label)}">
+          ${p.discount ? `<span class="tag">خصم ${p.discount}%</span>` : ""}
+        </div>
+        <div class="thumbs">
+          ${VIEWS.map((v, i) => `<button type="button" class="thumb" data-view="${i}" aria-pressed="${state.view === i}"><img class="v${i}" src="${src}" alt="" loading="lazy"><span>${v}</span></button>`).join("")}
+        </div>
+      </div>
+      <div class="info">
+        <p class="cat">${CATS[p.cat]}</p>
+        <h1>${esc(p.name)}</h1>
+        <p class="sku">رقم المنتج <bdi>${p.sku}</bdi></p>
+        <div class="price">
+          <span class="now">${sar(now)}</span>
+          ${p.discount ? `<s>${sar(was)}</s><span class="off">وفّرت ${sar(was - now)}</span>` : ""}
+        </div>
+        <div class="opt">
+          <div class="opt-head"><b>اللون</b><span class="muted">${esc(c.label)}</span></div>
+          <div class="swatches">
+            ${p.colors.map((k) => `<button type="button" class="swatch" data-color="${k.id}" aria-pressed="${k.id === c.id}"><i style="background:${k.hex}"></i>${esc(k.label)}</button>`).join("")}
+          </div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><b>المقاس</b><span class="muted">بالسنتيمتر</span></div>
+          <div class="sizes">
+            ${SIZES.map((z) => {
+              const o = isOut(p, c.id, z.id);
+              return `<button type="button" class="size${o ? " out" : ""}" data-size="${z.id}" aria-pressed="${z.id === s.id}"><bdi>${z.label}</bdi><small>${o ? "نفد" : sar(price(p, c.id, z.id))}</small></button>`;
+            }).join("")}
+          </div>
+          <div class="room">
+            <svg viewBox="0 0 200 155" aria-hidden="true">
+              <rect x="1" y="1" width="198" height="153" rx="6" fill="#f4eee3" stroke="#d9d0c1"/>
+              <rect class="rug" x="${100 - rugW / 2}" y="${48}" width="${rugW}" height="${rugH}" rx="2" fill="${c.hex}" stroke="rgba(0,0,0,.25)"/>
+              <rect x="45" y="12" width="110" height="45" rx="7" fill="#b9b1a5"/>
+              <rect x="52" y="24" width="96" height="30" rx="5" fill="#d3ccc1"/>
+            </svg>
+            <span>هكذا يبدو مقاس <bdi>${s.label}</bdi> أمام كنبة ثلاثة مقاعد بعرض 220 سم.</span>
+          </div>
+        </div>
+        <div class="buy">
+          <div class="qty" role="group" aria-label="الكمية">
+            <button type="button" data-qty="1" aria-label="زيادة الكمية">+</button>
+            <output>${state.qty}</output>
+            <button type="button" data-qty="-1" aria-label="تقليل الكمية">−</button>
+          </div>
+          <button type="button" class="add" id="add" ${out ? "disabled" : ""}>${out ? "هذا المقاس نفد بهذا اللون" : "أضف إلى السلة · " + sar(now * state.qty)}</button>
+        </div>
+        ${state.justAdded ? `<p class="added">أُضيفت إلى السلة. <a class="link" href="#cart">اذهب إلى السلة</a></p>` : ""}
+        <p class="desc">${esc(p.desc)}</p>
+      </div>`;
+  }
+
+  /* ---------- shop ---------- */
+  function matches(p) {
+    const f = state.f;
+    const q = f.q.trim().toLowerCase();
+    if (q && !(p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || CATS[p.cat].includes(q))) return null;
+    if (f.cat !== "all" && p.cat !== f.cat) return null;
+    const colors = p.colors.filter((c) => f.family === "all" || c.family === f.family);
+    const fit = colors.filter((c) => price(p, c.id, f.size) <= f.max);
+    return fit.length ? fit[0] : null;
+  }
+  function renderFilters() {
+    const f = state.f;
+    const chip = (group, value, label) => `<button type="button" class="chip" data-f="${group}" data-v="${value}" aria-pressed="${f[group] === value}">${label}</button>`;
+    $("filters").innerHTML = `
+      <div class="frow"><span>القسم</span>${chip("cat", "all", "الكل")}${Object.entries(CATS).map(([k, v]) => chip("cat", k, v)).join("")}</div>
+      <div class="frow"><span>اللون</span>${chip("family", "all", "الكل")}${Object.entries(FAMILIES).map(([k, v]) => chip("family", k, v)).join("")}</div>
+      <div class="frow"><span>المقاس</span>${SIZES.map((z) => chip("size", z.id, `<bdi>${z.label}</bdi>`)).join("")}</div>
+      <div class="frow"><span>السعر</span><input id="max" type="range" min="600" max="3000" step="50" value="${f.max}" aria-label="أقصى سعر"><output id="maxOut">حتى ${sar(f.max)}</output></div>`;
+  }
+  function renderGrid() {
+    const f = state.f;
+    const cards = PRODUCTS.map((p) => {
+      const c = matches(p);
+      if (!c) return "";
+      return `<button type="button" class="cardp" data-open="${p.id}" data-color="${c.id}" aria-current="${p.id === state.pid}">
+        <span class="pic"><img src="${img(p, c.id)}" alt="${esc(p.name)}" loading="lazy" width="640" height="720">${p.discount ? `<em>خصم ${p.discount}%</em>` : ""}</span>
+        <span class="meta">
+          <h3>${esc(p.name)}</h3>
+          <span class="sku">رقم <bdi>${p.sku}</bdi> · ${CATS[p.cat]}</span>
+          <span class="from" style="display:block">مقاس <bdi>${sizeOf(f.size).label}</bdi>: <b>${sar(price(p, c.id, f.size))}</b></span>
+          <span class="dots">${p.colors.map((k) => `<i style="background:${k.hex}" title="${esc(k.label)}"></i>`).join("")}</span>
+        </span>
+      </button>`;
+    }).join("");
+    $("grid").innerHTML = cards || `<div class="empty">لا توجد سجادة بهذه المواصفات. <button type="button" class="link" id="reset">أزل الفلاتر</button></div>`;
+  }
+
+  /* ---------- cart ---------- */
+  function message(orderNo) {
+    const lines = state.cart.map((l, i) => {
+      const p = product(l.pid);
+      return `${i + 1}) ${p.name} (${p.sku})\nالمقاس ${sizeOf(l.size).label} · اللون ${colorOf(p, l.color).label} · الكمية ${l.qty} · ${sar(l.qty * price(p, l.color, l.size))}`;
+    });
+    const f = state.form;
+    return [
+      `طلب جديد رقم ${orderNo} (نموذج تجريبي)`, "", ...lines, "",
+      `الإجمالي: ${sar(cartTotal())}`,
+      `الاسم: ${f.name.trim()}`, `المدينة: ${f.city.trim()}`, `الجوال: ${digits(f.phone)}`,
+    ].join("\n");
+  }
+  const formErrors = () => ({
+    name: state.form.name.trim().length < 2,
+    phone: digits(state.form.phone).length < 9,
+  });
+  function renderCart() {
+    const count = cartCount();
+    $("cartCount").textContent = count;
+    $("dock").hidden = count === 0;
+    $("dockCount").textContent = count === 1 ? "سجادة واحدة" : `${count} سجادات`;
+    $("dockTotal").textContent = sar(cartTotal());
+    const saved = state.saved.length ? `
+      <div class="panel saved">
+        <h3>ما يظهر لك في لوحة التحكم</h3>
+        <p class="hint">في المتجر الحقيقي يُحفظ الطلب هنا قبل فتح واتساب، فتتواصل مع العميل إن لم تصلك رسالته.</p>
+        <table><tr><th>الطلب</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th></tr>
+        ${state.saved.map((o) => `<tr><td>${o.no}</td><td>${esc(o.name)}<br><bdi class="muted">${esc(o.phone)}</bdi></td><td>${sar(o.total)}</td><td><span class="st">بانتظار رسالة واتساب</span></td></tr>`).join("")}
+        </table>
+      </div>` : "";
+    if (!count) {
+      $("cartBody").innerHTML = `<div class="panel muted">السلة فارغة. اختر لونًا ومقاسًا ثم اضغط «أضف إلى السلة».</div>${saved}`;
+      return;
+    }
+    const e = formErrors();
+    const show = state.tried;
+    const f = state.form;
+    $("cartBody").innerHTML = `
+      <div class="panel">
+        ${state.cart.map((l, i) => {
+          const p = product(l.pid);
+          return `<div class="line"><img src="${img(p, l.color)}" alt="" width="64" height="72">
+            <div><h3>${esc(p.name)}</h3><p>مقاس <bdi>${sizeOf(l.size).label}</bdi> · ${esc(colorOf(p, l.color).label)} · الكمية ${l.qty}</p></div>
+            <div class="lt">${sar(l.qty * price(p, l.color, l.size))}<button type="button" class="rm" data-rm="${i}">حذف</button></div></div>`;
+        }).join("")}
+        <div class="total"><span>الإجمالي</span><b>${sar(cartTotal())}</b></div>
+      </div>
+      <div>
+        <form class="panel form" id="form" novalidate>
+          <label>الاسم<input name="name" autocomplete="name" value="${esc(f.name)}" aria-invalid="${show && e.name}"></label>
+          <label>المدينة<input name="city" autocomplete="address-level2" value="${esc(f.city)}"></label>
+          <label>رقم الجوال<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="05xxxxxxxx" value="${esc(f.phone)}" aria-invalid="${show && e.phone}"></label>
+          <p class="err" id="err" role="alert">${show && (e.name || e.phone) ? "اكتب الاسم ورقم جوال صحيحًا ليُحفظ الطلب." : ""}</p>
+          <a class="wa" id="send" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(message(state.nextOrder))}">إرسال الطلب عبر واتساب</a>
+          <p class="hint">في هذا النموذج تختار أنت جهة الاتصال في واتساب. في متجرك تُفتح المحادثة مع رقمك مباشرة.</p>
+        </form>
+        ${saved ? `<div style="margin-top:14px">${saved}</div>` : ""}
+      </div>`;
+  }
+
+  /* ---------- events ---------- */
+  // The product block is rebuilt on every change, so put focus back on the
+  // control that was pressed or a keyboard user loses their place.
+  function refocus(selector) {
+    const el = selector && $("product").querySelector(selector);
+    if (el) el.focus({ preventScroll: true });
+  }
+  $("product").addEventListener("click", (ev) => {
+    const t = ev.target.closest("button");
+    if (!t) return;
+    const p = product(state.pid);
+    const key = t.id ? "#" + t.id : ["color", "size", "view", "qty"].map((k) => (t.dataset[k] ? `button[data-${k}="${t.dataset[k]}"]` : "")).join("");
+    queueMicrotask(() => refocus(key));
+    if (t.dataset.color) { state.color = t.dataset.color; state.justAdded = false; state.fade = true; renderProduct(); state.fade = false; }
+    else if (t.dataset.size) { state.size = t.dataset.size; state.justAdded = false; renderProduct(); }
+    else if (t.dataset.view) { state.view = +t.dataset.view; renderProduct(); }
+    else if (t.dataset.qty) { state.qty = Math.min(9, Math.max(1, state.qty + +t.dataset.qty)); renderProduct(); }
+    else if (t.id === "add" && !isOut(p, state.color, state.size)) {
+      const same = state.cart.find((l) => l.pid === state.pid && l.color === state.color && l.size === state.size);
+      if (same) same.qty += state.qty; else state.cart.push({ pid: state.pid, color: state.color, size: state.size, qty: state.qty });
+      state.qty = 1; state.justAdded = true;
+      renderProduct(); renderCart();
+    }
+  });
+  $("filters").addEventListener("click", (ev) => {
+    const t = ev.target.closest("[data-f]");
+    if (!t) return;
+    state.f[t.dataset.f] = t.dataset.v;
+    renderFilters(); renderGrid();
+  });
+  $("filters").addEventListener("input", (ev) => {
+    if (ev.target.id !== "max") return;
+    state.f.max = +ev.target.value;
+    $("maxOut").textContent = "حتى " + sar(state.f.max);
+    renderGrid();
+  });
+  $("q").addEventListener("input", (ev) => { state.f.q = ev.target.value; renderGrid(); });
+  $("grid").addEventListener("click", (ev) => {
+    if (ev.target.closest("#reset")) {
+      state.f = { q: "", cat: "all", family: "all", size: "m", max: 3000 };
+      $("q").value = "";
+      renderFilters(); renderGrid();
+      return;
+    }
+    const t = ev.target.closest("[data-open]");
+    if (!t) return;
+    Object.assign(state, { pid: t.dataset.open, color: t.dataset.color, size: state.f.size, qty: 1, view: 0, justAdded: false });
+    renderProduct(); renderGrid();
+    $("product").scrollIntoView();
+  });
+  $("cartBtn").addEventListener("click", () => $("cart").scrollIntoView());
+  $("cartBody").addEventListener("input", (ev) => {
+    const name = ev.target.name;
+    if (!(name in state.form)) return;
+    state.form[name] = ev.target.value;
+    const send = $("send");
+    if (send) send.href = "https://wa.me/?text=" + encodeURIComponent(message(state.nextOrder));
+    if (state.tried) {
+      const e = formErrors();
+      $("err").textContent = e.name || e.phone ? "اكتب الاسم ورقم جوال صحيحًا ليُحفظ الطلب." : "";
+      ev.target.setAttribute("aria-invalid", String(!!e[name]));
+    }
+  });
+  $("cartBody").addEventListener("click", (ev) => {
+    const rm = ev.target.closest("[data-rm]");
+    if (rm) { state.cart.splice(+rm.dataset.rm, 1); renderCart(); return; }
+    if (!ev.target.closest("#send")) return;
+    const e = formErrors();
+    if (e.name || e.phone) {
+      ev.preventDefault();
+      state.tried = true;
+      renderCart();
+      const bad = $("form").querySelector('[aria-invalid="true"]');
+      if (bad) bad.focus();
+      return;
+    }
+    // The order is "saved" first, then WhatsApp opens through the link itself.
+    state.saved.unshift({ no: state.nextOrder, name: state.form.name.trim(), phone: digits(state.form.phone), total: cartTotal() });
+    state.nextOrder += 1;
+    state.cart = []; state.tried = false; state.justAdded = false;
+    setTimeout(() => { renderCart(); renderProduct(); }, 0);
+  });
+
+  // A link can open a given rug, colour and size: ?p=classic&c=navy&s=l
+  const params = new URLSearchParams(location.search);
+  const linked = product(params.get("p"));
+  if (linked) { state.pid = linked.id; state.color = linked.colors[0].id; }
+  if (colorOf(product(state.pid), params.get("c"))) state.color = params.get("c");
+  if (sizeOf(params.get("s"))) state.size = params.get("s");
+
+  renderProduct(); renderFilters(); renderGrid(); renderCart();
+  // Warm every colour so switching is instant.
+  addEventListener("load", () => PRODUCTS.forEach((p) => p.colors.forEach((c) => { new Image().src = img(p, c.id); })));
+})();
+</script>
+</body>
+</html>
