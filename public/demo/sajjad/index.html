@@ -225,7 +225,7 @@ footer a { color: var(--ink); }
   <a href="#cart">عرض السلة</a>
 </div>
 
-<footer><div class="wrap">هذا نموذج توضيحي وليس متجرًا حقيقيًا، ولا يُرسل أي بيانات إلى أي خادم. إعداد محمد رمضان، مهندس برمجيات · <a href="/ar/">mormdn.com</a></div></footer>
+<footer><div class="wrap">هذا نموذج توضيحي وليس متجرًا حقيقيًا، ولا يُرسل أي بيانات إلى أي خادم. إعداد محمد رمضان، مهندس برمجيات.</div></footer>
 
 <script>
 (() => {
@@ -293,6 +293,12 @@ footer a { color: var(--ink); }
   const isOut = (p, colorId, sizeId) => p.out.includes(`${colorId}-${sizeId}`);
   const cartCount = () => state.cart.reduce((n, l) => n + l.qty, 0);
   const cartTotal = () => state.cart.reduce((n, l) => n + l.qty * price(product(l.pid), l.color, l.size), 0);
+  // Search ignores how people type Arabic: hamza forms, taa marbuta, alif
+  // maqsura, harakat and tatweel all fold to one form, and case is ignored.
+  const fold = (s) => String(s).trim().toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و").replace(/ئ/g, "ي");
   const digits = (s) => s.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "");
 
   /* ---------- product ---------- */
@@ -363,8 +369,8 @@ footer a { color: var(--ink); }
   /* ---------- shop ---------- */
   function matches(p) {
     const f = state.f;
-    const q = f.q.trim().toLowerCase();
-    if (q && !(p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q) || CATS[p.cat].includes(q))) return null;
+    const q = fold(f.q);
+    if (q && ![p.name, p.sku, CATS[p.cat]].some((t) => fold(t).includes(q))) return null;
     if (f.cat !== "all" && p.cat !== f.cat) return null;
     const colors = p.colors.filter((c) => f.family === "all" || c.family === f.family);
     const fit = colors.filter((c) => price(p, c.id, f.size) <= f.max);
