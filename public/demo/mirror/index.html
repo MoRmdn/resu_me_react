@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3efe8">
+<title>مرآة · نموذج تجريبي لتطبيق أزياء</title>
+<meta name="description" content="نموذج تجريبي: أفاتار ثلاثي الأبعاد يدور 360 درجة، وتحليل صور الملابس على الجهاز نفسه.">
+<link rel="preload" href="fonts/plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://huggingface.co" crossorigin>
+<style>
+@font-face { font-family: "Plex Arabic"; src: url("fonts/plex-sans-arabic-400-arabic.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/plex-sans-arabic-500-arabic.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin-var.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+
+:root {
+  --bg: #f3efe8;
+  --card: #ffffff;
+  --ink: #17140f;
+  --muted: #5d554b;
+  --line: #e0d8cb;
+  --soft: #ebe5da;
+  --accent: #7b2d26;
+  --accent-wash: #f4e4df;
+  --ok: #1f6b3a;
+  --ok-wash: #e3f1e2;
+  --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { font-synthesis: none; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Archivo", "Plex Arabic", system-ui, sans-serif;
+  background: var(--bg); color: var(--ink);
+  font-size: 16px; line-height: 1.7;
+  min-height: 100svh;
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+bdi { unicode-bidi: isolate; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 14px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* header */
+.bar { position: sticky; top: 0; z-index: 20; background: rgb(243 239 232 / 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 10px; height: 58px; }
+.brand { font-size: 20px; font-weight: 500; display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.brand svg { width: 26px; height: 26px; flex: none; }
+.brand small { font-size: 11.5px; font-weight: 500; color: var(--accent); background: var(--accent-wash); padding: 1px 9px; border-radius: 99px; white-space: nowrap; }
+.pill { height: 38px; min-width: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: 14px; font-weight: 500; }
+
+/* layout */
+.app { display: grid; gap: 14px; padding-top: 12px; padding-bottom: 28px; }
+@media (min-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: start; gap: 22px; padding-top: 18px; }
+  .stage { height: calc(100svh - 100px) !important; max-height: 820px !important; }
+}
+
+/* stage */
+.stage {
+  position: relative; height: 58svh; min-height: 360px; max-height: 620px;
+  border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+  background: radial-gradient(120% 80% at 50% 30%, #fdfbf8 0%, #f1ebe1 55%, #e4dccf 100%);
+  touch-action: none;
+}
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.hud { position: absolute; inset-inline: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.hud.top { top: 12px; }
+.hud.bottom { bottom: 12px; align-items: flex-end; }
+.angle { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 6px; border-radius: 99px; background: rgb(255 255 255 / 0.82); border: 1px solid var(--line); font-size: 13.5px; font-weight: 500; font-variant-numeric: tabular-nums; direction: ltr; }
+.angle svg { width: 26px; height: 26px; }
+.angle b { font-weight: 500; min-width: 3.2ch; text-align: end; }
+.angle span { color: var(--muted); font-weight: 400; }
+.spin { height: 38px; padding: 0 14px; border-radius: 99px; background: rgb(255 255 255 / 0.86); border: 1px solid var(--line); font-size: 13.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.spin[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.spin svg { width: 16px; height: 16px; }
+.worn { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.worn button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 6px 0 10px; border-radius: 99px; background: rgb(255 255 255 / 0.88); border: 1px solid var(--line); font-size: 13px; }
+[dir="rtl"] .worn button { padding: 0 10px 0 6px; }
+.worn .chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px; border-radius: 99px; background: rgb(255 255 255 / 0.88); border: 1px solid var(--line); font-size: 13px; }
+.worn i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.15); flex: none; }
+.worn button span[aria-hidden] { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); font-size: 13px; line-height: 1; }
+.hint { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); background: rgb(23 20 15 / 0.78); color: #fff; font-size: 14px; padding: 6px 14px; border-radius: 99px; pointer-events: none; transition: opacity 0.4s; white-space: nowrap; }
+.hint.gone { opacity: 0; }
+.gl-error { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); }
+
+html:not(.avatar) .stage { height: 46svh; min-height: 300px; }
+
+/* side */
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); }
+.tabs button { height: 44px; border-radius: 10px; font-size: 14.5px; font-weight: 500; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 0 0 1px var(--line); }
+.tabs b { font-weight: 500; font-size: 12px; background: var(--ink); color: #fff; border-radius: 99px; padding: 0 7px; margin-inline-start: 4px; display: inline-block; line-height: 19px; }
+.panel { margin-top: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+
+.drop { display: grid; justify-items: center; gap: 4px; text-align: center; padding: 22px 16px; border: 1.5px dashed #cbbfae; border-radius: var(--radius); background: var(--card); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.drop:hover, .drop.over { border-color: var(--ink); background: #fffdfa; }
+.drop svg { width: 40px; height: 40px; margin-bottom: 4px; }
+.drop b { font-weight: 500; font-size: 16.5px; }
+.drop .muted { font-size: 13.5px; max-width: 36ch; }
+.drop .btn { margin-top: 8px; }
+.drop.compact { padding: 10px; }
+.drop.compact > svg, .drop.compact > b, .drop.compact > .muted { display: none; }
+.drop.compact .btn { margin-top: 0; width: 100%; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 500; font-size: 15.5px; }
+.btn.ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+.model { margin-top: 10px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.model .dot { width: 8px; height: 8px; border-radius: 50%; background: #c8bba8; flex: none; }
+.model[data-state="ready"] .dot { background: var(--ok); }
+.model[data-state="error"] .dot { background: var(--accent); }
+.model[data-state="loading"] .dot { animation: pulse 1s ease-in-out infinite; background: #b08d57; }
+.bar-p { flex-basis: 100%; height: 4px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.bar-p i { display: block; height: 100%; width: 0; background: var(--ink); transition: width 0.2s; }
+@keyframes pulse { 50% { opacity: 0.3; } }
+
+.result { margin-top: 12px; }
+.r-head { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: start; }
+.r-head img { width: 112px; height: 112px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--soft); }
+.r-head h2 { font-size: 26px; font-weight: 500; line-height: 1.3; }
+.r-head .label { font-size: 12.5px; color: var(--muted); }
+.conf { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.conf span:first-child { flex: 1; height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+.conf span:first-child i { display: block; height: 100%; background: var(--ok); border-radius: 99px; transition: width 0.5s ease; }
+.alt { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.r-sec { margin-top: 14px; }
+.r-sec > p { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 5px; border: 1px solid var(--line); border-radius: 99px; font-size: 14px; background: var(--card); }
+[dir="rtl"] .sw { padding: 4px 5px 4px 12px; }
+.sw i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.14); flex: none; }
+.sw small { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+button.sw { min-height: 40px; }
+button.sw[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.tip { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+.tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tags div { padding: 8px 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.tags dt { font-size: 12px; color: var(--muted); }
+.tags dd { font-size: 15px; font-weight: 500; }
+.fix { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.fix select { height: 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 0 10px; color: var(--ink); }
+.actions { display: flex; gap: 8px; margin-top: 16px; }
+.actions .btn { flex: 1; }
+.note { margin-top: 10px; font-size: 13px; padding: 8px 12px; border-radius: 10px; }
+.note.ok { color: var(--ok); background: var(--ok-wash); }
+.note.warn { color: var(--accent); background: var(--accent-wash); }
+.skel { display: inline-block; height: 1em; width: 6em; border-radius: 6px; background: linear-gradient(90deg, var(--soft), #f7f3ec, var(--soft)); background-size: 200% 100%; animation: sk 1.2s linear infinite; vertical-align: middle; }
+@keyframes sk { to { background-position: -200% 0; } }
+
+.wgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 560px) { .wgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.witem { position: relative; text-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.witem img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--soft); display: block; }
+.witem .meta { padding: 6px 8px 8px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.witem .meta i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.15); flex: none; }
+.witem[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.witem em { position: absolute; top: 6px; inset-inline-start: 6px; font-style: normal; font-size: 11.5px; background: var(--ink); color: #fff; padding: 0 8px; border-radius: 99px; }
+.witem .x { position: absolute; top: 4px; inset-inline-end: 4px; width: 32px; height: 32px; border-radius: 50%; background: rgb(255 255 255 / 0.9); border: 1px solid var(--line); font-size: 15px; line-height: 1; }
+.empty { padding: 26px 14px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); background: var(--card); }
+.wtools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13.5px; color: var(--muted); }
+.link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; min-height: 40px; }
+
+.field { margin-bottom: 16px; }
+.field > p { font-size: 14px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+.field > p b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--soft); }
+.seg button { height: 42px; border-radius: 9px; font-weight: 500; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+input[type="range"] { width: 100%; height: 36px; accent-color: var(--ink); }
+.ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: -4px; }
+.skins { display: flex; gap: 10px; flex-wrap: wrap; }
+.skins button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgb(0 0 0 / 0.14); }
+.skins button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+details.about { margin-top: 14px; }
+details.about summary { cursor: pointer; font-weight: 500; font-size: 15px; padding: 10px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.about summary::after { content: "+"; font-size: 20px; color: var(--muted); }
+details.about[open] summary::after { content: "−"; }
+details.about ul { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+details.about li { padding-inline-start: 14px; position: relative; }
+details.about li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.75em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+details.about li b { color: var(--ink); font-weight: 500; }
+
+footer { padding: 18px 0 30px; font-size: 12.5px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="26" rx="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11c2-2.4 6-2.4 8 0" fill="none" stroke="#7b2d26" stroke-width="2" stroke-linecap="round"/></svg>
+      <span data-t="brand">مرآة</span>
+      <small data-t="badge">نموذج تجريبي</small>
+    </div>
+    <button class="pill" id="lang" type="button" lang="en">EN</button>
+  </div>
+</header>
+
+<main class="wrap app">
+  <section class="stage" id="stage" data-t-aria="stageLabel" aria-label="الأفاتار ثلاثي الأبعاد">
+    <canvas id="c" role="img" data-t-aria="canvasLabel" aria-label="أفاتار ثلاثي الأبعاد، اسحب لتدويره"></canvas>
+    <div class="hud top">
+      <span class="angle" aria-live="off">
+        <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="#d8cfc1" stroke-width="2.5"/><circle id="ring" cx="13" cy="13" r="10" fill="none" stroke="#17140f" stroke-width="2.5" stroke-dasharray="62.83" stroke-dashoffset="62.83" transform="rotate(-90 13 13)"/></svg>
+        <b id="deg">0°</b><span>/ 360°</span>
+      </span>
+      <button class="spin" id="spin" type="button" aria-pressed="true">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-t="spin">تدوير تلقائي</span>
+      </button>
+    </div>
+    <p class="hint" id="hint" data-t="hint">اسحب للتدوير 360°</p>
+    <div class="hud bottom"><div class="worn" id="worn"></div></div>
+    <p class="gl-error" id="gl-error" hidden data-t="noGl">جهازك لا يدعم العرض ثلاثي الأبعاد (WebGL).</p>
+  </section>
+
+  <section class="side">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-analyze" aria-controls="p-analyze" aria-selected="true" data-t="tabAnalyze">حلّل قطعة</button>
+      <button role="tab" id="t-wardrobe" aria-controls="p-wardrobe" aria-selected="false" tabindex="-1"><span data-t="tabWardrobe">خزانتي</span><b id="count">0</b></button>
+      <button role="tab" id="t-body" aria-controls="p-body" aria-selected="false" tabindex="-1" data-t="tabBody" hidden>الجسم</button>
+    </div>
+
+    <div class="panel" id="p-analyze" role="tabpanel" aria-labelledby="t-analyze">
+      <label class="drop" id="drop">
+        <input class="sr" type="file" id="file" accept="image/*">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6l-4 3h-5a4 4 0 0 0-4 4v1l5 3v15h16V17l5-3v-1a4 4 0 0 0-4-4h-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="22" r="4.5" fill="none" stroke="#7b2d26" stroke-width="1.8"/></svg>
+        <b data-t="dropTitle">صوّر قطعة ملابس أو اختر صورة</b>
+        <span class="muted" data-t="dropSub">يتعرّف على النوع والألوان والنقشة والطابع والموسم. الصورة تُحلَّل على جهازك ولا تُرفع لأي خادم.</span>
+        <span class="btn" aria-hidden="true" data-t="dropBtn">اختر صورة</span>
+      </label>
+      <div class="model" id="model" data-state="idle" aria-live="polite">
+        <span class="dot"></span><span id="model-text"></span>
+        <span class="bar-p" id="model-bar" hidden><i></i></span>
+      </div>
+
+      <article class="card result" id="result" hidden aria-live="polite">
+        <div class="r-head">
+          <img id="r-img" alt="">
+          <div>
+            <p class="label" data-t="typeLabel">النوع</p>
+            <h2 id="r-type"><span class="skel"></span></h2>
+            <div class="conf" id="r-conf" hidden><span><i></i></span><span id="r-conf-text"></span></div>
+            <p class="alt" id="r-alt"></p>
+          </div>
+        </div>
+        <p class="note warn" id="r-other" hidden data-t="notClothing">لا تبدو هذه الصورة قطعة ملابس. جرّب صورة لقطعة واحدة على خلفية بسيطة، أو اختر النوع يدويًا.</p>
+        <div class="r-sec"><p data-t="colorsLabel">الألوان</p><div class="swatches" id="r-colors"></div><p class="tip" id="r-tip" hidden data-t="colorsTip"></p></div>
+        <div class="r-sec">
+          <dl class="tags">
+            <div><dt data-t="patternLabel">النقشة</dt><dd id="r-pattern"><span class="skel"></span></dd></div>
+            <div><dt data-t="styleLabel">الطابع</dt><dd id="r-style"><span class="skel"></span></dd></div>
+            <div><dt data-t="seasonLabel">الموسم</dt><dd id="r-season"><span class="skel"></span></dd></div>
+          </dl>
+        </div>
+        <div class="r-sec fix">
+          <label for="r-fix" data-t="fixLabel">النوع غير صحيح؟</label>
+          <select id="r-fix"></select>
+        </div>
+        <div class="actions" id="r-actions" hidden>
+          <button class="btn" id="r-wear" type="button" disabled data-t="wear">ألبسها للأفاتار</button>
+        </div>
+        <p class="muted small" id="r-time" style="margin-top:8px"></p>
+        <p class="note warn" id="r-nowear" hidden data-t="noWear">تعرّفت على القطعة، لكن النموذج التجريبي يُلبس الملابس فقط.</p>
+      </article>
+    </div>
+
+    <div class="panel" id="p-wardrobe" role="tabpanel" aria-labelledby="t-wardrobe" hidden>
+      <div class="wtools" id="wtools" hidden><span data-t="wardrobeHint">اضغط على قطعة لتلبسها أو تخلعها.</span><button class="link" id="undress" type="button" data-t="undress" hidden>اخلع الكل</button></div>
+      <div class="wgrid" id="wgrid"></div>
+      <p class="empty" id="wempty" data-t="wardrobeEmpty">خزانتك فارغة. حلّل صورة قطعة لتظهر هنا.</p>
+    </div>
+
+    <div class="panel card" id="p-body" role="tabpanel" aria-labelledby="t-body" hidden>
+      <div class="field">
+        <p data-t="genderLabel">الشكل</p>
+        <div class="seg" id="gender">
+          <button type="button" data-g="f" aria-pressed="true" data-t="female">امرأة</button>
+          <button type="button" data-g="m" aria-pressed="false" data-t="male">رجل</button>
+        </div>
+      </div>
+      <div class="field" id="cover-field">
+        <p data-t="coverLabel">الرأس</p>
+        <div class="seg" id="cover">
+          <button type="button" data-c="hair" aria-pressed="true" data-t="hair">شعر</button>
+          <button type="button" data-c="hijab" aria-pressed="false" data-t="hijab">حجاب</button>
+        </div>
+      </div>
+      <div class="field">
+        <p><label for="height" data-t="heightLabel">الطول</label><b><bdi id="height-out">165</bdi> <span data-t="cm">سم</span></b></p>
+        <input type="range" id="height" min="150" max="195" step="1" value="165">
+      </div>
+      <div class="field">
+        <p><label for="build" data-t="buildLabel">البنية</label><b id="build-out">متوسطة</b></p>
+        <input type="range" id="build" min="0.86" max="1.24" step="0.01" value="1">
+        <div class="ends"><span data-t="slim">نحيفة</span><span data-t="full">ممتلئة</span></div>
+      </div>
+      <div class="field" style="margin-bottom:6px">
+        <p data-t="skinLabel">لون البشرة</p>
+        <div class="skins" id="skins"></div>
+      </div>
+    </div>
+
+    <details class="about">
+      <summary data-t="aboutTitle">ما الذي يثبته هذا النموذج؟</summary>
+      <ul>
+        <li data-t="about1"></li>
+        <li data-t="about2"></li>
+        <li data-t="about3"></li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<footer><div class="wrap" data-t="footer">نموذج تجريبي من إعداد محمد رمضان. لا يجمع أي بيانات، وما تحفظه يبقى في هذا المتصفح.</div></footer>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const $ = (s) => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------------------------------------------------------- copy */
+const T = {
+  ar: {
+    brand: "مرآة", badge: "نموذج تجريبي", hint: "اسحب للتدوير 360°", spin: "تدوير تلقائي",
+    stageLabel: "الأفاتار ثلاثي الأبعاد", canvasLabel: "أفاتار ثلاثي الأبعاد، اسحب لتدويره",
+    noGl: "جهازك لا يدعم العرض ثلاثي الأبعاد (WebGL).",
+    tabAnalyze: "حلّل قطعة", tabWardrobe: "خزانتي", tabBody: "الجسم",
+    dropTitle: "صوّر قطعة ملابس أو اختر صورة",
+    dropSub: "يتعرّف على النوع والألوان والنقشة والطابع والموسم. الصورة تُحلَّل على جهازك ولا تُرفع لأي خادم.",
+    dropBtn: "اختر صورة",
+    modelIdle: "نموذج التحليل يُحمَّل عند أول صورة.",
+    modelLoading: (p, mb) => `تجهيز نموذج التحليل على جهازك… ${p}%${mb ? ` من ${mb} م.ب` : ""}`,
+    modelReady: "نموذج التحليل جاهز على جهازك (MobileCLIP).",
+    modelError: "تعذّر تحميل نموذج التحليل. تحقق من الاتصال وأعد المحاولة.",
+    colorsTip: "اضغط على لون ليصير اللون الأساسي على المجسّم.", dropAgain: "حلّل صورة أخرى",
+    stageLabelF: "عرض ثلاثي الأبعاد لألوان الصورة", canvasLabelF: "حامل أقمشة ثلاثي الأبعاد بألوان الصورة، اسحب لتدويره",
+    wardrobeHintF: "اضغط على قطعة لتعرض ألوانها على المجسّم.",
+    about1F: "<b>العرض ثلاثي الأبعاد</b> يُرسم مباشرة على جهازك ويدور 360 درجة. كل قماش على الحامل يأخذ لونًا من الصورة، وعرضه بنسبة اللون فيها، والأساسي يحمل نقشتها.",
+    about3F: "<b>في التطبيق:</b> الأفاتار وقطع الملابس ملفات glTF تُعرض بالطريقة نفسها داخل Flutter، والتحليل عبر الخادم بنموذج أكبر يعيد بيانات منظمة. هذا نموذج سريع وليس التطبيق النهائي.",
+    typeLabel: "النوع", colorsLabel: "الألوان", patternLabel: "النقشة", styleLabel: "الطابع", seasonLabel: "الموسم",
+    conf: (p) => `ثقة ${p}%`, alt: (s) => `أو: ${s}`,
+    notClothing: "لا تبدو هذه الصورة قطعة ملابس. جرّب صورة لقطعة واحدة على خلفية بسيطة، أو اختر النوع يدويًا.",
+    fixLabel: "النوع غير صحيح؟", fixKeep: "أبقِه كما هو",
+    wear: "ألبسها للأفاتار", wearing: "ترتديها الآن", takeOff: "اخلعها",
+    time: (ms) => `حُلّلت في ${ms} ملي ثانية على جهازك، وأُضيفت إلى خزانتك.`,
+    noWear: "تعرّفت على القطعة، لكن النموذج التجريبي يُلبس الملابس فقط.",
+    wardrobeHint: "اضغط على قطعة لتلبسها أو تخلعها.", undress: "اخلع الكل",
+    wardrobeEmpty: "خزانتك فارغة. حلّل صورة قطعة لتظهر هنا.",
+    worn: "ترتديها", remove: "احذف من الخزانة",
+    genderLabel: "الشكل", female: "امرأة", male: "رجل", coverLabel: "الرأس", hair: "شعر", hijab: "حجاب",
+    heightLabel: "الطول", cm: "سم", buildLabel: "البنية", slim: "نحيفة", full: "ممتلئة",
+    builds: ["نحيفة", "متوسطة", "ممتلئة"], buildsM: ["نحيف", "متوسط", "ممتلئ"], slimM: "نحيف", fullM: "ممتلئ",
+    skinLabel: "لون البشرة", skin: "لون البشرة",
+    aboutTitle: "ما الذي يثبته هذا النموذج؟",
+    about1: "<b>الأفاتار ثلاثي الأبعاد</b> يُرسم مباشرة على جهازك ويدور 360 درجة، ويتغير مع الطول والبنية، وكل قطعة تُرسم بلونها ونقشتها على مقاسه.",
+    about2: "<b>تحليل الصور حقيقي:</b> نموذج رؤية (MobileCLIP) يعمل داخل المتصفح، والألوان تُستخرج من بكسلات الصورة نفسها. لا صور جاهزة ولا ردود مكتوبة مسبقًا.",
+    about3: "<b>في التطبيق:</b> العرض نفسه بملفات glTF داخل Flutter، والتحليل عبر الخادم بنموذج أكبر يعيد بيانات منظمة. هذا نموذج سريع وليس التطبيق النهائي.",
+    footer: "نموذج تجريبي من إعداد محمد رمضان. لا يجمع أي بيانات، وما تحفظه يبقى في هذا المتصفح.",
+    takeOffAria: (n) => `اخلع ${n}`,
+  },
+  en: {
+    brand: "Mirror", badge: "Demo", hint: "Drag to turn 360°", spin: "Auto-rotate",
+    stageLabel: "3D avatar", canvasLabel: "3D avatar, drag to turn it",
+    noGl: "This device cannot show 3D (WebGL).",
+    tabAnalyze: "Analyze", tabWardrobe: "Wardrobe", tabBody: "Body",
+    dropTitle: "Snap a garment or pick a photo",
+    dropSub: "Finds the type, colours, pattern, style and season. The photo is analyzed on your device and never uploaded.",
+    dropBtn: "Choose a photo",
+    modelIdle: "The analysis model loads with your first photo.",
+    modelLoading: (p, mb) => `Preparing the analysis model on your device… ${p}%${mb ? ` of ${mb} MB` : ""}`,
+    modelReady: "Analysis model ready on your device (MobileCLIP).",
+    modelError: "The analysis model failed to load. Check the connection and try again.",
+    colorsTip: "Tap a colour to make it the main one on the 3D rail.", dropAgain: "Analyze another photo",
+    stageLabelF: "3D view of the photo's colours", canvasLabelF: "A 3D fabric rail in the photo's colours, drag to turn it",
+    wardrobeHintF: "Tap an item to show its colours on the 3D rail.",
+    about1F: "<b>The 3D view</b> is drawn live on your device and turns a full 360°. Each cloth on the rail takes one colour from the photo, as wide as that colour's share, and the main one carries its pattern.",
+    about3F: "<b>In the app:</b> the avatar and the garments are glTF files shown the same way inside Flutter, and analysis runs on the server with a larger model that returns structured data. This is a quick demo, not the final app.",
+    typeLabel: "Type", colorsLabel: "Colours", patternLabel: "Pattern", styleLabel: "Style", seasonLabel: "Season",
+    conf: (p) => `${p}% confident`, alt: (s) => `Or: ${s}`,
+    notClothing: "This doesn't look like a garment. Try one item on a plain background, or pick the type yourself.",
+    fixLabel: "Wrong type?", fixKeep: "Keep it",
+    wear: "Put it on the avatar", wearing: "Wearing it now", takeOff: "Take it off",
+    time: (ms) => `Analyzed in ${ms} ms on your device and added to your wardrobe.`,
+    noWear: "Recognized, but this demo only dresses the avatar in clothes.",
+    wardrobeHint: "Tap an item to put it on or take it off.", undress: "Take everything off",
+    wardrobeEmpty: "Your wardrobe is empty. Analyze a photo and it appears here.",
+    worn: "Wearing", remove: "Remove from wardrobe",
+    genderLabel: "Body", female: "Woman", male: "Man", coverLabel: "Head", hair: "Hair", hijab: "Hijab",
+    heightLabel: "Height", cm: "cm", buildLabel: "Build", slim: "Slim", full: "Full",
+    builds: ["Slim", "Average", "Full"], buildsM: ["Slim", "Average", "Full"], slimM: "Slim", fullM: "Full",
+    skinLabel: "Skin tone", skin: "Skin tone",
+    aboutTitle: "What does this demo prove?",
+    about1: "<b>The 3D avatar</b> is drawn live on your device, turns a full 360°, changes with height and build, and every garment is drawn in its colour and pattern to fit it.",
+    about2: "<b>The photo analysis is real:</b> a vision model (MobileCLIP) runs in the browser, and the colours come from the photo's own pixels. No canned images or scripted answers.",
+    about3: "<b>In the app:</b> the same view with glTF files inside Flutter, and analysis on the server with a larger model that returns structured data. This is a quick demo, not the final app.",
+    footer: "A demo by Mohamed Ramadan. It collects no data; what you save stays in this browser.",
+    takeOffAria: (n) => `Take off ${n}`,
+  },
+};
+
+const TYPES = {
+  tshirt:   { ar: "تيشيرت", en: "T-shirt", slot: "top" },
+  polo:     { ar: "قميص بولو", en: "Polo shirt", slot: "top" },
+  shirt:    { ar: "قميص", en: "Shirt", slot: "top" },
+  blouse:   { ar: "بلوزة", en: "Blouse", slot: "top" },
+  sweater:  { ar: "كنزة صوف", en: "Sweater", slot: "top" },
+  hoodie:   { ar: "هودي", en: "Hoodie", slot: "top" },
+  jacket:   { ar: "جاكيت", en: "Jacket", slot: "outer" },
+  blazer:   { ar: "بليزر", en: "Blazer", slot: "outer" },
+  coat:     { ar: "معطف", en: "Coat", slot: "outer" },
+  dress:    { ar: "فستان", en: "Dress", slot: "full" },
+  abaya:    { ar: "عباية", en: "Abaya", slot: "full" },
+  thobe:    { ar: "ثوب", en: "Thobe", slot: "full" },
+  jeans:    { ar: "جينز", en: "Jeans", slot: "bottom" },
+  trousers: { ar: "بنطلون", en: "Trousers", slot: "bottom" },
+  joggers:  { ar: "بنطلون رياضي", en: "Joggers", slot: "bottom" },
+  skirt:    { ar: "تنورة", en: "Skirt", slot: "bottom" },
+  shorts:   { ar: "شورت", en: "Shorts", slot: "bottom" },
+  shoes:    { ar: "حذاء", en: "Shoes", slot: null },
+  bag:      { ar: "حقيبة", en: "Bag", slot: null },
+};
+const PATTERNS = { solid: ["سادة", "Solid"], striped: ["مقلّمة", "Striped"], plaid: ["كاروهات", "Plaid"], floral: ["ورود", "Floral"], dots: ["منقّطة", "Polka dot"], graphic: ["مطبوعة", "Graphic"] };
+const STYLES = { casual: ["كاجوال", "Casual"], formal: ["رسمي", "Formal"], sport: ["رياضي", "Sporty"], traditional: ["تقليدي", "Traditional"], evening: ["سهرة", "Evening"] };
+const SEASONS = { summer: ["صيفي", "Summer"], winter: ["شتوي", "Winter"], mid: ["ربيع وخريف", "Spring/autumn"] };
+const PALETTE = [
+  ["#141414", "أسود", "Black"], ["#3a3a3c", "فحمي", "Charcoal"], ["#7d7d7d", "رمادي", "Grey"], ["#bdbdbd", "رمادي فاتح", "Light grey"],
+  ["#f5f5f2", "أبيض", "White"], ["#ece2cc", "كريمي", "Cream"], ["#d2bc94", "بيج", "Beige"], ["#b0844f", "جملي", "Camel"],
+  ["#6b4a2e", "بني", "Brown"], ["#3e2a1e", "بني غامق", "Dark brown"], ["#1d2840", "كحلي", "Navy"], ["#2f5ba8", "أزرق", "Blue"],
+  ["#8db2db", "أزرق فاتح", "Light blue"], ["#4d6c94", "أزرق جينز", "Denim blue"], ["#25777a", "أزرق مخضر", "Teal"], ["#2e7a47", "أخضر", "Green"],
+  ["#5e6434", "زيتي", "Olive"], ["#a99c6b", "كاكي", "Khaki"], ["#a9d6bf", "نعناعي", "Mint"], ["#e2c233", "أصفر", "Yellow"],
+  ["#c49a2c", "خردلي", "Mustard"], ["#df7a2e", "برتقالي", "Orange"], ["#c3312b", "أحمر", "Red"], ["#6c1f2b", "عنابي", "Burgundy"],
+  ["#e9a7b7", "وردي", "Pink"], ["#c1307b", "فوشي", "Fuchsia"], ["#6a3d8f", "بنفسجي", "Purple"], ["#b9a8d9", "لافندر", "Lavender"],
+];
+const SKINS = ["#f2d5bf", "#e2b893", "#c99a77", "#a3704f", "#6e4a33", "#e8e3da"];
+
+/* ---------------------------------------------------------------- state */
+const KEY = "mirror.demo.v1";
+const state = { lang: "ar", body: { g: "f", h: 165, b: 1, skin: 2 }, items: [], worn: {} };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
+const params = new URLSearchParams(location.search);
+if (params.get("lang") === "en" || params.get("lang") === "ar") state.lang = params.get("lang");
+if (params.get("g") === "m" || params.get("g") === "f") state.body.g = params.get("g");
+// The page opens on a simple object, a rail of cloth. ?avatar=1 brings the human mannequin back.
+const AVATAR = params.get("avatar") === "1";
+document.documentElement.classList.toggle("avatar", AVATAR);
+if (AVATAR) { $("#t-body").hidden = false; $("#r-actions").hidden = false; $("#undress").hidden = false; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch { state.items = state.items.slice(-12); try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+}
+const t = (k) => (!AVATAR && T[state.lang][k + "F"]) || T[state.lang][k];
+const L = (pair) => pair[state.lang === "ar" ? 0 : 1];
+const typeName = (id) => TYPES[id]?.[state.lang] ?? id;
+
+/* ---------------------------------------------------------------- 3D scene */
+const stage = $("#stage"), canvas = $("#c");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch {
+  $("#gl-error").hidden = false;
+}
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 40);
+camera.position.set(0, 1.0, 4.4);
+scene.add(camera);
+let controls, key;
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.96;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.localClippingEnabled = true;
+
+  controls = new OrbitControls(camera, canvas);
+  controls.target.set(0, AVATAR ? 0.88 : 0.79, 0);
+  controls.enablePan = false;
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 2.4;
+  controls.maxDistance = 6.5;
+  controls.minPolarAngle = 1.2;
+  controls.maxPolarAngle = 1.66;
+  controls.autoRotate = !reduce;
+  controls.autoRotateSpeed = 2.4;
+  controls.update();
+
+  // soft studio reflections, so skin and cloth are not flat
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.4;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a893, 0.4));
+  // The key light rides with the camera, so every side of the avatar is lit as it turns.
+  const aim = new THREE.Object3D(); aim.position.set(0, 0.9, 0); scene.add(aim);
+  key = new THREE.DirectionalLight(0xfffaf2, 1.9);
+  key.position.set(1.4, 2.4, 0.2);
+  key.target = aim;
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  Object.assign(key.shadow.camera, { left: -1.1, right: 1.1, top: 1.3, bottom: -1.3, near: 0.5, far: 12 });
+  key.shadow.bias = -0.0006;
+  key.shadow.normalBias = 0.02;
+  key.shadow.radius = 5;
+  camera.add(key);
+  const rim = new THREE.DirectionalLight(0xffe9d6, 0.9); rim.position.set(-2.2, 2.6, -3); scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xe9efff, 0.35); fill.position.set(-2.5, 1.2, 2.5); scene.add(fill);
+
+  const podium = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.6, 0.04, 72), new THREE.MeshStandardMaterial({ color: 0xe6ded1, roughness: 0.95 }));
+  podium.position.y = -0.02; podium.receiveShadow = true; scene.add(podium);
+  if (!AVATAR) podium.scale.set(1.1, 1, 1.1);
+  const catcher = new THREE.Mesh(new THREE.CircleGeometry(1.6, 64), new THREE.ShadowMaterial({ opacity: 0.1 }));
+  catcher.rotation.x = -Math.PI / 2; catcher.position.y = -0.039; catcher.receiveShadow = true; scene.add(catcher);
+}
+
+/* ---------- body geometry. Base proportions in metres; sliders scale the group.
+   The torso and head are lofted from rings: [y, half-width, front depth, back depth, z].
+   Front and back depths differ, so the chest, the seat and the face have a real side profile. */
+const BODY = {
+  f: {
+    torso: [[0.78, 0.085, 0.062, 0.068, 0], [0.82, 0.145, 0.086, 0.1, 0], [0.9, 0.175, 0.096, 0.122, 0], [0.97, 0.165, 0.096, 0.11, 0], [1.03, 0.142, 0.088, 0.088, 0], [1.08, 0.124, 0.083, 0.078, 0], [1.14, 0.127, 0.09, 0.082, 0], [1.2, 0.138, 0.116, 0.088, 0], [1.24, 0.143, 0.122, 0.093, 0], [1.29, 0.146, 0.102, 0.098, 0], [1.33, 0.154, 0.088, 0.098, 0], [1.365, 0.162, 0.078, 0.09, 0], [1.392, 0.132, 0.066, 0.08, 0], [1.415, 0.084, 0.055, 0.064, 0], [1.435, 0.054, 0.047, 0.052, 0], [1.445, 0.047, 0.045, 0.049, 0]],
+    crotch: 0.8, hip: 0.9, waist: 1.08, chest: 1.23, shoulder: 1.365, neckR: 0.046, chin: 1.493, headS: 1, top: 1.728,
+    arm: [[0.1, 1.338, -0.004], [0.166, 1.32, -0.008], [0.2, 1.19, -0.012], [0.22, 1.06, -0.012], [0.236, 0.945, 0.01], [0.245, 0.84, 0.032]], armR: 1,
+    leg: [[0.078, 0.95, 0], [0.088, 0.86, 0], [0.09, 0.67, 0.006], [0.093, 0.48, 0.012], [0.095, 0.28, 0.0], [0.097, 0.09, -0.012]], legR: 1,
+    knee: 0.48, ankle: 0.09,
+  },
+  m: {
+    torso: [[0.82, 0.09, 0.07, 0.075, 0], [0.86, 0.145, 0.09, 0.1, 0], [0.93, 0.168, 0.095, 0.112, 0], [1.0, 0.162, 0.095, 0.1, 0], [1.08, 0.15, 0.098, 0.088, 0], [1.16, 0.155, 0.105, 0.092, 0], [1.24, 0.168, 0.115, 0.1, 0], [1.3, 0.175, 0.118, 0.108, 0], [1.36, 0.176, 0.105, 0.108, 0], [1.405, 0.186, 0.088, 0.1, 0], [1.435, 0.15, 0.074, 0.088, 0], [1.458, 0.095, 0.062, 0.072, 0], [1.478, 0.064, 0.055, 0.06, 0], [1.49, 0.057, 0.054, 0.058, 0]],
+    crotch: 0.84, hip: 0.93, waist: 1.08, chest: 1.29, shoulder: 1.405, neckR: 0.055, chin: 1.548, headS: 1.04, top: 1.795,
+    arm: [[0.118, 1.378, -0.004], [0.19, 1.36, -0.008], [0.228, 1.225, -0.012], [0.25, 1.09, -0.012], [0.266, 0.97, 0.01], [0.276, 0.86, 0.032]], armR: 1.14,
+    leg: [[0.078, 0.99, 0], [0.088, 0.9, 0], [0.091, 0.7, 0.006], [0.094, 0.5, 0.012], [0.096, 0.29, 0.0], [0.098, 0.09, -0.012]], legR: 1.06,
+    knee: 0.5, ankle: 0.09,
+  },
+};
+// Heights above the chin. The face is the +z side: brow, nose line, mouth, chin.
+const HEAD = [[0, 0.014, 0.014, 0.014, 0.043], [0.012, 0.034, 0.03, 0.03, 0.04], [0.035, 0.052, 0.05, 0.055, 0.026], [0.065, 0.064, 0.066, 0.075, 0.014], [0.1, 0.071, 0.08, 0.088, 0.008], [0.14, 0.0745, 0.086, 0.096, 0.005], [0.18, 0.073, 0.084, 0.098, 0.003], [0.205, 0.062, 0.07, 0.088, 0], [0.222, 0.04, 0.045, 0.06, -0.004], [0.231, 0.014, 0.016, 0.022, -0.006]];
+// Shells worn on the head: [height above chin, half-width, front z, back z].
+// Where the front stops short of the face, the face shows through.
+const HAIR_F = [[0.24, 0.012, 0.004, -0.032], [0.228, 0.048, 0.046, -0.074], [0.21, 0.07, 0.08, -0.099], [0.188, 0.081, 0.097, -0.108], [0.168, 0.0845, 0.099, -0.112], [0.152, 0.085, 0.098, -0.113], [0.139, 0.085, 0.05, -0.113], [0.09, 0.084, 0.028, -0.108], [0.05, 0.081, 0.02, -0.1], [0, 0.078, 0.014, -0.092], [-0.05, 0.078, 0.008, -0.088], [-0.085, 0.074, 0.002, -0.082]];
+const HAIR_M = [[0.239, 0.012, 0.004, -0.03], [0.227, 0.046, 0.046, -0.071], [0.209, 0.068, 0.079, -0.097], [0.19, 0.0775, 0.094, -0.105], [0.176, 0.079, 0.095, -0.107], [0.163, 0.0795, 0.058, -0.107], [0.14, 0.0785, 0.012, -0.104], [0.115, 0.076, -0.012, -0.099], [0.09, 0.066, -0.03, -0.09], [0.065, 0.054, -0.038, -0.075], [0.045, 0.038, -0.034, -0.058]];
+const HIJAB = [[0.243, 0.012, 0.004, -0.032], [0.231, 0.05, 0.05, -0.076], [0.213, 0.073, 0.083, -0.103], [0.19, 0.084, 0.098, -0.112], [0.168, 0.088, 0.079, -0.116], [0.13, 0.09, 0.069, -0.116], [0.09, 0.089, 0.064, -0.112], [0.05, 0.084, 0.06, -0.105], [0.02, 0.078, 0.066, -0.098], [-0.005, 0.074, 0.08, -0.092], [-0.04, 0.078, 0.08, -0.088], [-0.075, 0.105, 0.088, -0.092], [-0.11, 0.17, 0.102, -0.1], [-0.16, 0.228, 0.12, -0.112]];
+const HAIR_COLOR = "#2a1c15", HIJAB_COLOR = "#d9cebd";
+
+const armRad = (s) => (u) => s * lerpTable([[0, 0.036], [0.12, 0.054], [0.24, 0.052], [0.59, 0.039], [0.64, 0.04], [0.8, 0.035], [1, 0.026]], u);
+const legRad = (s) => (u) => s * lerpTable([[0, 0.076], [0.103, 0.093], [0.211, 0.09], [0.372, 0.078], [0.525, 0.055], [0.623, 0.057], [0.731, 0.051], [0.91, 0.035], [1, 0.032]], u);
+
+function lerpTable(tab, x) {
+  if (x <= tab[0][0]) return tab[0][1];
+  for (let i = 1; i < tab.length; i++) if (x <= tab[i][0]) { const [x0, y0] = tab[i - 1], [x1, y1] = tab[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
+  return tab[tab.length - 1][1];
+}
+const smooth = (x) => x * x * (3 - 2 * x);
+
+// Smooth value of every column of a key table at height y (Catmull-Rom, uneven spacing).
+function interp(keys, y) {
+  const n = keys.length;
+  if (y <= keys[0][0]) return keys[0];
+  if (y >= keys[n - 1][0]) return keys[n - 1];
+  let i = 0; while (keys[i + 1][0] < y) i++;
+  const k0 = keys[Math.max(0, i - 1)], k1 = keys[i], k2 = keys[i + 1], k3 = keys[Math.min(n - 1, i + 2)];
+  const h = k2[0] - k1[0], t = (y - k1[0]) / h, t2 = t * t, t3 = t2 * t, out = [y];
+  for (let f = 1; f < k1.length; f++) {
+    const m1 = ((k2[f] - k0[f]) / (k2[0] - k0[0] || 1)) * h, m2 = ((k3[f] - k1[f]) / (k3[0] - k1[0] || 1)) * h;
+    out.push((2 * t3 - 3 * t2 + 1) * k1[f] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * k2[f] + (t3 - t2) * m2);
+  }
+  return out;
+}
+function ringsFrom(keys, y0, y1, off = 0, n = 2.3, step = 0.012) {
+  const out = [], steps = Math.max(2, Math.ceil(Math.abs(y1 - y0) / step));
+  for (let i = 0; i <= steps; i++) { const k = interp(keys, y0 + ((y1 - y0) * i) / steps); out.push({ y: k[0], w: k[1] + off, df: k[2] + off, db: k[3] + off, z: k[4], n }); }
+  return out;
+}
+// Round the two ends of a ring stack shut.
+function capEnds(r, bottom = true, top = true, k = 0.55) {
+  const mk = (b, dy, k) => ({ ...b, y: b.y + dy, w: b.w * k, df: b.df * k, db: b.db * k });
+  const a = r[0], z = r[r.length - 1], ha = Math.min(a.w, a.df) * k, hz = Math.min(z.w, z.df) * k;
+  return [...(bottom ? [mk(a, -ha, 0.002), mk(a, -ha * 0.8, 0.5), mk(a, -ha * 0.35, 0.87)] : []), ...r, ...(top ? [mk(z, hz * 0.35, 0.87), mk(z, hz * 0.8, 0.5), mk(z, hz, 0.002)] : [])];
+}
+// A skin stretched over a stack of rings. Each ring is a superellipse with its own
+// front and back depth. The seam sits at the back.
+function loft(rings, { rad = 44, su = 1, sv = 1 } = {}) {
+  const pos = [], uv = [], idx = [], y0 = rings[0].y;
+  for (const r of rings) {
+    const e = 2 / (r.n ?? 2.3);
+    for (let j = 0; j <= rad; j++) {
+      const a = (j / rad) * Math.PI * 2 - Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
+      pos.push(r.w * Math.sign(c) * Math.abs(c) ** e, r.y, (r.z || 0) + (s >= 0 ? r.df : r.db) * Math.sign(s) * Math.abs(s) ** e);
+      uv.push((j / rad) * su, (r.y - y0) * sv);
+    }
+  }
+  for (let i = 0; i < rings.length - 1; i++) for (let j = 0; j < rad; j++) {
+    const a = i * (rad + 1) + j, b = a + rad + 1;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  weldSeam(g, rings.length, rad);
+  return g;
+}
+function weldSeam(g, rows, rad) {
+  const n = g.attributes.normal;
+  for (let i = 0; i < rows; i++) {
+    const a = i * (rad + 1), b = a + rad;
+    const x = n.getX(a) + n.getX(b), y = n.getY(a) + n.getY(b), z = n.getZ(a) + n.getZ(b), l = Math.hypot(x, y, z) || 1;
+    n.setXYZ(a, x / l, y / l, z / l); n.setXYZ(b, x / l, y / l, z / l);
+  }
+}
+
+// A tube along a curve whose radius changes with position: limbs, sleeves, trouser legs.
+function vtube(pts, rFn, { seg = 48, rad = 28, u0 = 0, u1 = 1, su = 1, sv = 1 } = {}) {
+  const curve = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, "centripetal");
+  const pos = [], uv = [], idx = [];
+  const ref = new THREE.Vector3(0, 0, 1), P = new THREE.Vector3(), Tg = new THREE.Vector3(), N = new THREE.Vector3(), B = new THREE.Vector3();
+  for (let i = 0; i <= seg; i++) {
+    const u = u0 + (u1 - u0) * i / seg;
+    curve.getPointAt(u, P); curve.getTangentAt(u, Tg);
+    N.crossVectors(ref, Tg).normalize(); B.crossVectors(Tg, N).normalize();
+    const r = rFn(u);
+    for (let j = 0; j <= rad; j++) {
+      const a = (j / rad) * Math.PI * 2 + Math.PI;
+      const c = Math.cos(a), s = Math.sin(a);
+      pos.push(P.x + r * (c * N.x + s * B.x), P.y + r * (c * N.y + s * B.y), P.z + r * (c * N.z + s * B.z));
+      uv.push((j / rad) * su, (i / seg) * sv);
+    }
+  }
+  for (let i = 0; i < seg; i++) for (let j = 0; j < rad; j++) {
+    const a = i * (rad + 1) + j, b = a + rad + 1;
+    idx.push(a, a + 1, b, b, a + 1, b + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  weldSeam(g, seg + 1, rad);
+  return { geo: g, curve };
+}
+
+const avatar = new THREE.Group();
+scene.add(avatar);
+let bodyGroup = null, clothes = new THREE.Group(), skinMat = null, headGroup = null, cover = null;
+avatar.add(clothes);
+let SK = null; // current skeleton: the body's numbers and a lookup of the torso at any height
+
+function buildBody() {
+  const G = BODY[state.body.g];
+  SK = { G, T: (y) => interp(G.torso, y) };
+  if (bodyGroup) { avatar.remove(bodyGroup); dispose(bodyGroup); }
+  bodyGroup = new THREE.Group(); cover = null;
+  skinMat = new THREE.MeshPhysicalMaterial({ color: SKINS[state.body.skin] ?? SKINS[2], roughness: 0.52, sheen: 0.35, sheenRoughness: 0.45, sheenColor: 0xfff1e6 });
+  const add = (geo, parent = bodyGroup) => { const m = new THREE.Mesh(geo, skinMat); m.castShadow = true; parent.add(m); return m; };
+  const t = G.torso;
+
+  add(loft(capEnds(ringsFrom(t, t[0][0], t[t.length - 1][0]))));
+  const s = G.headS, chin = G.chin;
+  add(vtube([[0, chin + 0.04 * s, 0.014], [0, (chin + t[t.length - 1][0]) / 2, 0.006], [0, t[t.length - 1][0] - 0.03, 0]], (u) => G.neckR * (1 + 0.16 * u * u), { seg: 10, rad: 28 }).geo);
+
+  // head: scaled apart from the body, so a heavier build does not widen the face
+  headGroup = new THREE.Group(); bodyGroup.add(headGroup);
+  const hk = HEAD.map(([y, w, df, db, z]) => [chin + y * s, w * s, df * s, db * s, z * s]);
+  add(loft(capEnds(ringsFrom(hk, hk[0][0], hk[hk.length - 1][0], 0, 2.25, 0.006), true, true, 0.15), { rad: 48 }), headGroup);
+  const nose = add(new THREE.SphereGeometry(1, 20, 14), headGroup);
+  nose.scale.set(0.009 * s, 0.026 * s, 0.014 * s); nose.position.set(0, chin + 0.088 * s, 0.083 * s); nose.rotation.x = -0.24;
+  for (const side of [-1, 1]) {
+    const ear = add(new THREE.SphereGeometry(1, 16, 12), headGroup);
+    ear.scale.set(0.007 * s, 0.021 * s, 0.012 * s); ear.position.set(side * 0.073 * s, chin + 0.108 * s, -0.004); ear.rotation.z = side * -0.12;
+  }
+
+  for (const side of [-1, 1]) {
+    const arm = G.arm.map(([x, y, z]) => [x * side, y, z]);
+    const a = vtube(arm, armRad(G.armR), { seg: 44, rad: 24 });
+    add(a.geo);
+    // hand: thin towards the body, the thumb to the front
+    const hand = new THREE.Group(), k = 0.94 + (G.armR - 1) * 0.9;
+    const palm = [[0, 0.022, 0.025, 0.025, 0], [0.025, 0.022, 0.035, 0.03, 0], [0.055, 0.019, 0.041, 0.036, 0], [0.085, 0.016, 0.039, 0.034, 0.002], [0.115, 0.013, 0.034, 0.03, 0.008], [0.15, 0.011, 0.028, 0.024, 0.018], [0.172, 0.008, 0.019, 0.017, 0.026]];
+    const pg = loft(capEnds(ringsFrom(palm.map((r) => r.map((v) => v * k)), 0, 0.172 * k, 0, 2.6, 0.008)), { rad: 24 });
+    pg.rotateZ(Math.PI); add(pg, hand);
+    const thumb = add(new THREE.CapsuleGeometry(0.0095 * k, 0.04 * k, 6, 12), hand);
+    thumb.position.set(0, -0.058 * k, 0.04 * k); thumb.rotation.x = -0.42;
+    hand.position.copy(a.curve.getPointAt(1)).addScaledVector(a.curve.getTangentAt(1), -0.004);
+    hand.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), a.curve.getTangentAt(1));
+    bodyGroup.add(hand);
+
+    const leg = G.leg.map(([x, y, z]) => [x * side, y, z]);
+    const lt = vtube(leg, legRad(G.legR), { seg: 48, rad: 24 });
+    add(lt.geo);
+    if (side === 1) SK.legExt = Array.from({ length: 41 }, (_, i) => { const u = 1 - i / 40, p = lt.curve.getPointAt(u), r = legRad(G.legR)(u); return [p.y, p.x + r, r + Math.abs(p.z)]; });
+    const f = G.legR;
+    const foot = [[-0.062, 0.022, 0.022, 0.03, 0], [-0.04, 0.032, 0.03, 0.05, 0], [-0.01, 0.036, 0.031, 0.064, 0], [0.03, 0.04, 0.031, 0.05, 0], [0.08, 0.045, 0.03, 0.034, 0], [0.13, 0.046, 0.028, 0.024, 0], [0.165, 0.037, 0.024, 0.018, 0], [0.185, 0.022, 0.018, 0.012, 0]];
+    const fg = loft(capEnds(ringsFrom(foot.map((r) => r.map((v) => v * f)), -0.062 * f, 0.185 * f, 0, 2.5, 0.008)), { rad: 24 });
+    fg.rotateX(Math.PI / 2); // length runs forward, the sole faces down
+    const fm = add(fg); const end = leg[leg.length - 1]; fm.position.set(end[0], 0.033 * f, end[2] + 0.008); fm.rotation.y = side * 0.1;
+  }
+  avatar.add(bodyGroup);
+  applyBodyScale();
+}
+
+// Hair or a hijab. An abaya always brings its own scarf, in the abaya's colour.
+function buildCover() {
+  if (!headGroup) return;
+  if (cover) { headGroup.remove(cover); dispose(cover); }
+  const G = SK.G, s = G.headS, b = state.body.b, fem = state.body.g === "f";
+  const abaya = state.items.find((i) => i.id === state.worn.full && i.type === "abaya");
+  const hijab = fem && (state.body.cover === "hijab" || !!abaya);
+  const keys = hijab ? HIJAB : fem ? HAIR_F : HAIR_M, c0 = -0.012 * s;
+  const rows = keys.map(([y, w, front, back]) => {
+    const wide = hijab && y < -0.04 ? 1 + (b - 1) * Math.min(1, (-0.04 - y) / 0.06) : 1; // the drape follows the shoulders
+    front *= s * wide; back *= s * wide; w *= s * wide;
+    const c = front - 0.012 > c0 ? c0 : (front + back) / 2;
+    const k = c === c0 ? 1 : Math.sqrt(Math.max(0.1, 1 - ((c0 - c) / (c0 - back)) ** 2));
+    return [G.chin + y * s, w * k, front - c, c - back, c];
+  }).reverse();
+  const rings = ringsFrom(rows, rows[0][0], rows[rows.length - 1][0], 0, 2.1, 0.006);
+  const color = hijab ? (abaya ? abaya.colors[0] : HIJAB_COLOR) : HAIR_COLOR;
+  const mat = hijab
+    ? new THREE.MeshPhysicalMaterial({ color, roughness: 0.86, sheen: 0.6, sheenRoughness: 0.6, sheenColor: new THREE.Color(shade(color, 0.2)), side: THREE.DoubleSide })
+    : new THREE.MeshStandardMaterial({ color, roughness: 0.62 });
+  cover = new THREE.Mesh(loft(capEnds(rings, !hijab, true, 0.15), { rad: 48 }), mat);
+  cover.castShadow = true;
+  headGroup.add(cover);
+}
+
+function applyBodyScale() {
+  const G = BODY[state.body.g];
+  const hs = state.body.h / (G.top * 100);
+  const b = state.body.b;
+  const w = b * Math.pow(hs, 0.5);
+  avatar.scale.set(w, hs, w);
+  if (headGroup) headGroup.scale.set(1 / b, 1, 1 / b);
+  if (controls) controls.target.y = 0.88 * hs;
+}
+
+function dispose(obj) {
+  obj.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { m.map?.dispose(); m.dispose(); }); } });
+}
+
+/* ---------- fabric */
+function shade(hex, k) {
+  const c = new THREE.Color(hex); const hsl = {}; c.getHSL(hsl);
+  c.setHSL(hsl.h, hsl.s, Math.max(0, Math.min(1, hsl.l + k)));
+  return "#" + c.getHexString();
+}
+function contrast(hex) {
+  const c = new THREE.Color(hex); const hsl = {}; c.getHSL(hsl);
+  return shade(hex, hsl.l > 0.5 ? -0.35 : 0.35);
+}
+function fabric(pattern, c1, c2, type) {
+  const S = 256, cv = document.createElement("canvas"); cv.width = cv.height = S;
+  const x = cv.getContext("2d");
+  x.fillStyle = c1; x.fillRect(0, 0, S, S);
+  x.fillStyle = c2; x.strokeStyle = c2;
+  if (pattern === "striped") { for (let i = 0; i < 4; i++) x.fillRect(0, i * 64 + 18, S, 26); }
+  else if (pattern === "plaid") {
+    x.globalAlpha = 0.55; for (let i = 0; i < 2; i++) { x.fillRect(0, i * 128 + 40, S, 34); x.fillRect(i * 128 + 40, 0, 34, S); }
+    x.globalAlpha = 0.8; x.lineWidth = 3; for (let i = 0; i < 2; i++) { x.beginPath(); x.moveTo(0, i * 128 + 100); x.lineTo(S, i * 128 + 100); x.moveTo(i * 128 + 100, 0); x.lineTo(i * 128 + 100, S); x.stroke(); }
+  } else if (pattern === "dots") { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.beginPath(); x.arc(i * 64 + (j % 2) * 32 + 16, j * 64 + 32, 10, 0, 7); x.fill(); } }
+  else if (pattern === "floral") {
+    const seeds = [[40, 40], [170, 70], [100, 150], [220, 200], [30, 210], [150, 236]];
+    for (const [cx, cy] of seeds) {
+      for (let p = 0; p < 5; p++) { const a = p / 5 * Math.PI * 2; x.beginPath(); x.ellipse(cx + Math.cos(a) * 11, cy + Math.sin(a) * 11, 10, 6, a, 0, 7); x.fill(); }
+      x.fillStyle = shade(c1, 0.25); x.beginPath(); x.arc(cx, cy, 5, 0, 7); x.fill(); x.fillStyle = c2;
+    }
+  }
+  if (type === "jeans") { x.globalAlpha = 0.16; x.strokeStyle = "#ffffff"; x.lineWidth = 1.2; for (let i = -S; i < S; i += 5) { x.beginPath(); x.moveTo(i, S); x.lineTo(i + S, 0); x.stroke(); } }
+  // a faint weave so plain cloth does not read as plastic
+  const d = x.getImageData(0, 0, S, S), a = d.data;
+  for (let i = 0; i < a.length; i += 4) { const n = (Math.random() - 0.5) * 14 + (((i >> 2) % 2) ? 3 : -3); a[i] += n; a[i + 1] += n; a[i + 2] += n; }
+  x.putImageData(d, 0, 0);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+/* ---------- the default object: a rail of hanging cloth, one length for each colour in the photo.
+   Its width is the colour's share, and the first one carries the pattern. */
+const RAIL = { bar: 1.5, span: 0.84, gap: 0.022, rho: 0.022 };
+const NEUTRAL = { colors: ["#d9cebd", "#b9ab97", "#8d7f6c"], shares: [0.5, 0.3, 0.2], pattern: "solid" };
+const rail = new THREE.Group();
+let railItem = null;
+function buildStand() {
+  const metal = new THREE.MeshStandardMaterial({ color: 0x2a2622, roughness: 0.42, metalness: 0.55 });
+  const rod = (len, r = 0.012) => new THREE.CylinderGeometry(r, r, len, 20);
+  const knob = new THREE.SphereGeometry(0.021, 20, 14);
+  const add = (geo, x, y, z, rz = 0, rx = 0) => { const m = new THREE.Mesh(geo, metal); m.position.set(x, y, z); m.rotation.set(rx, 0, rz); m.castShadow = true; scene.add(m); };
+  add(rod(1.0, 0.014), 0, RAIL.bar, 0, Math.PI / 2);
+  for (const x of [-0.47, 0.47]) {
+    add(rod(RAIL.bar), x, RAIL.bar / 2, 0);
+    add(rod(0.42), x, 0.012, 0, 0, Math.PI / 2);
+    add(knob, x * (0.5 / 0.47), RAIL.bar, 0);
+  }
+  scene.add(rail);
+}
+// One length of cloth folded over the bar: up the front, over, down the back. The folds deepen towards each hem.
+function hang(xc, w, yFront, yBack, mat) {
+  const { bar, rho } = RAIL, TILE = 0.22;
+  const lf = bar - yFront, lb = bar - yBack, arc = Math.PI * rho, len = lf + arc + lb;
+  const nx = Math.max(8, Math.round(w / 0.012)), ns = Math.round(len / 0.02);
+  const waves = Math.max(1, Math.round(w / 0.115)), ph = xc * 31;
+  const pos = [], uv = [], idx = [];
+  for (let j = 0; j <= ns; j++) {
+    const s = (j / ns) * len;
+    let y, z, e, sign;
+    if (s < lf) { y = yFront + s; z = rho; e = 1 - s / lf; sign = 1; }
+    else if (s < lf + arc) { const a = (s - lf) / rho; y = bar + rho * Math.sin(a); z = rho * Math.cos(a); e = 0; sign = 0; }
+    else { const d = s - lf - arc; y = bar - d; z = -rho; e = d / lb; sign = -1; }
+    const amp = 0.052 * Math.pow(e, 1.1);
+    for (let i = 0; i <= nx; i++) {
+      const k = i / nx, f = 0.5 + 0.5 * Math.sin(k * waves * 2 * Math.PI + ph + sign);
+      pos.push(xc + (k - 0.5) * w * (1 - 0.09 * e), y - bar - 0.012 * Math.pow(e, 6) * f, z + sign * amp * f);
+      uv.push((k * w) / TILE, s / TILE);
+    }
+  }
+  for (let j = 0; j < ns; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + nx + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat); m.position.y = bar; m.castShadow = true;
+  return m;
+}
+function setRail(item, animate) {
+  if (!renderer || AVATAR) return;
+  railItem = item || null;
+  const src = item || NEUTRAL;
+  while (rail.children.length) { const c = rail.children[0]; rail.remove(c); dispose(c); }
+  const cols = src.colors.slice(0, 3).map((hex, i) => ({ hex, share: src.shares?.[i] ?? [0.5, 0.3, 0.2][i] }));
+  if (!cols.length) cols.push({ hex: "#8d7f6c", share: 1 });
+  cols.unshift(...cols.splice(Math.min(src.lead || 0, cols.length - 1), 1));
+  const pattern = !src.pattern || src.pattern === "graphic" ? "solid" : src.pattern;
+  const n = cols.length, span = n === 1 ? 0.56 : RAIL.span, free = span - RAIL.gap * (n - 1);
+  const wts = cols.map((c, i) => Math.max(c.share, i ? 0.16 : 0.36)), sum = wts.reduce((a, b) => a + b, 0);
+  let x = -span / 2;
+  (n === 3 ? [1, 0, 2] : n === 2 ? [0, 1] : [0]).forEach((ci, slot) => {
+    const c = cols[ci], w = (free * wts[ci]) / sum, main = ci === 0;
+    const mat = new THREE.MeshPhysicalMaterial({
+      map: fabric(main ? pattern : "solid", c.hex, main && cols[1] ? cols[1].hex : contrast(c.hex)),
+      roughness: 0.84, sheen: 0.6, sheenRoughness: 0.6, sheenColor: new THREE.Color(shade(c.hex, 0.2)), side: THREE.DoubleSide,
+    });
+    const m = hang(x + w / 2, w, [0.3, 0.45, 0.57][ci], [0.88, 0.74, 1.0][ci], mat);
+    rail.add(m);
+    x += w + RAIL.gap;
+    if (animate && !reduce) {
+      // the cloth unrolls from the bar
+      m.scale.y = 0.02;
+      const start = performance.now() + slot * 90;
+      const step = (now) => {
+        if (m.parent !== rail) return;
+        const k = Math.min(1, Math.max(0, (now - start) / 650));
+        m.scale.y = 0.02 + 0.98 * (1 - Math.pow(1 - k, 3));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  });
+  renderWorn();
+}
+
+/* ---------- garments, cut from the current skeleton so they follow the body */
+function garment(item) {
+  const { G, T } = SK;
+  const type = item.type;
+  const c1 = item.colors[0] || "#777777";
+  const c2 = item.colors[1] && item.pattern !== "solid" ? item.colors[1] : contrast(c1);
+  const plane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 10);
+  const tex = fabric(item.pattern === "graphic" ? "solid" : item.pattern, c1, c2, type);
+  const mat = new THREE.MeshPhysicalMaterial({
+    map: tex, roughness: type === "blazer" ? 0.7 : 0.84, sheen: 0.6, sheenRoughness: 0.6,
+    sheenColor: new THREE.Color(shade(c1, 0.2)), side: THREE.DoubleSide, clippingPlanes: [plane],
+  });
+  const grp = new THREE.Group();
+  grp.userData = { plane, slot: TYPES[type].slot };
+  const mesh = (geo) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; grp.add(m); return m; };
+  const TILE = 0.22;
+  // cloth over a stack of rings, the pattern kept at one size whatever the girth
+  const cloth = (rings) => {
+    const m = rings[rings.length >> 1], d = (m.df + m.db) / 2;
+    return mesh(loft(rings, { su: Math.max(1, Math.round((2 * Math.PI * Math.sqrt((m.w * m.w + d * d) / 2)) / TILE)), sv: 1 / TILE }));
+  };
+  // the height where the body narrows to a neck opening of this size
+  const neckline = (gap) => { let y = G.shoulder; while (y < G.chin && T(y)[1] > G.neckR + gap) y += 0.003; return y; };
+
+  function torsoPart(y0, y1, off, closed = false) {
+    const r = ringsFrom(G.torso, y0, y1, off);
+    return cloth(closed ? capEnds(r, true, false) : r);
+  }
+  function flare(yTop, yHem, off, hemW, hemD, curve = 1) {
+    const top = T(yTop), out = [];
+    const legW = (y) => lerpTable(SK.legExt, y) + 0.004;
+    const legD = (y) => lerpTable(SK.legExt.map(([h, , d]) => [h, d]), y) + 0.004;
+    for (let i = 0; i <= 30; i++) {
+      const y = yHem + (yTop - yHem) * (i / 30);
+      const k = smooth(Math.min(1, Math.pow(Math.max(0, (yTop - y) / (yTop - yHem)), curve) * 1.15));
+      out.push({
+        y, z: top[4], n: 2.1,
+        w: Math.max(top[1] + off + (hemW - top[1] - off) * k, legW(y) + off),
+        df: Math.max(top[2] + off + (hemD - top[2] - off) * k, legD(y) + off),
+        db: Math.max(top[3] + off + (hemD - top[3] - off) * k, legD(y) + off + 0.012),
+      });
+    }
+    cloth(out);
+  }
+  function sleeves(u1, off, bell = 0) {
+    for (const side of [-1, 1]) {
+      const arm = G.arm.map(([x, y, z]) => [x * side, y, z]);
+      const base = armRad(G.armR);
+      mesh(vtube(arm, (u) => base(u) + off * (0.5 + 0.5 * smooth(Math.min(1, u / 0.3))) + bell * smooth(u / u1), { u1, seg: Math.ceil(44 * u1) + 4, rad: 24, su: 2, sv: (0.56 * u1) / TILE }).geo);
+    }
+  }
+  function legs(u1, off, taper = 0) {
+    for (const side of [-1, 1]) {
+      const leg = G.leg.map(([x, y, z]) => [x * side, y, z]);
+      const base = legRad(G.legR);
+      mesh(vtube(leg, (u) => base(u) + off - taper * smooth(Math.max(0, (u - 0.75) / 0.25)), { u1, seg: Math.ceil(48 * u1) + 4, rad: 26, su: 2, sv: (0.8 * u1) / TILE }).geo);
+    }
+  }
+  function collar(y, off, tube = 0.011) {
+    const t = T(y), w = t[1] + off, d = (t[2] + t[3]) / 2 + off;
+    const c = new THREE.Mesh(new THREE.TorusGeometry(w, tube, 10, 48), mat);
+    c.rotation.x = Math.PI / 2; c.position.set(0, y, t[4] + (t[2] - t[3]) / 2); c.scale.set(1, d / w, 1.3); grp.add(c);
+  }
+  const hem = G.hip - 0.02, seat = G.torso[0][0];
+  const top = (yHem, off, gap) => { const y = neckline(gap); torsoPart(yHem, y, off); return y; };
+
+  switch (type) {
+    case "tshirt": top(hem, 0.012, 0.034); sleeves(0.33, 0.014); break;
+    case "polo": collar(top(hem, 0.012, 0.03), 0.014, 0.012); sleeves(0.31, 0.014); break;
+    case "shirt": collar(top(hem - 0.03, 0.012, 0.024), 0.014, 0.012); sleeves(0.97, 0.011); break;
+    case "blouse": top(hem - 0.01, 0.013, 0.04); sleeves(0.95, 0.014, 0.012); break;
+    case "sweater": collar(top(hem - 0.02, 0.019, 0.03), 0.02, 0.011); sleeves(0.96, 0.018); break;
+    case "hoodie": {
+      const y = top(hem - 0.02, 0.022, 0.036); collar(y, 0.024, 0.015); sleeves(0.96, 0.021);
+      const hood = new THREE.Mesh(new THREE.SphereGeometry(0.12, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5), mat);
+      hood.position.set(0, y + 0.012, -0.075); hood.rotation.x = -1.95; hood.scale.set(1.05, 0.75, 0.55); hood.castShadow = true; grp.add(hood);
+      break;
+    }
+    case "jacket": collar(top(hem - 0.03, 0.03, 0.05), 0.032, 0.015); sleeves(0.95, 0.024); break;
+    case "blazer": collar(top(hem - 0.05, 0.028, 0.056), 0.03, 0.013); sleeves(0.94, 0.022); break;
+    case "coat": collar(top(G.hip, 0.032, 0.05), 0.034, 0.017); flare(G.hip, G.knee - 0.04, 0.032, 0.235, 0.15, 0.9); sleeves(0.95, 0.026); break;
+    case "dress": top(G.hip, 0.011, 0.05); flare(G.hip, G.knee - 0.01, 0.011, 0.26, 0.2, 0.8); sleeves(0.2, 0.012); break;
+    case "abaya": top(G.hip, 0.024, 0.03); flare(G.hip, G.ankle - 0.03, 0.024, 0.29, 0.21, 0.85); sleeves(0.98, 0.02, 0.045); break;
+    case "thobe": collar(top(G.hip, 0.018, 0.022), 0.02, 0.011); flare(G.hip, G.ankle - 0.02, 0.018, 0.205, 0.15, 1); sleeves(0.97, 0.016); break;
+    case "jeans": torsoPart(seat, G.waist - 0.02, 0.011, true); legs(0.98, 0.014); break;
+    case "trousers": torsoPart(seat, G.waist, 0.012, true); legs(0.98, 0.02); break;
+    case "joggers": torsoPart(seat, G.waist, 0.014, true); legs(0.98, 0.024, 0.02); break;
+    case "skirt": torsoPart(G.hip, G.waist, 0.011); flare(G.hip, G.knee + 0.02, 0.011, 0.24, 0.17, 0.9); break;
+    case "shorts": torsoPart(seat, G.waist - 0.01, 0.013, true); legs(0.38, 0.022); break;
+  }
+  if (item.pattern === "graphic" && TYPES[type].slot === "top") {
+    const pc = document.createElement("canvas"); pc.width = pc.height = 128;
+    const x = pc.getContext("2d"); x.fillStyle = c2; x.beginPath(); x.arc(64, 64, 52, 0, 7); x.fill();
+    x.fillStyle = c1; x.font = "600 54px Archivo, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("M", 64, 68);
+    const tx = new THREE.CanvasTexture(pc); tx.colorSpace = THREE.SRGBColorSpace;
+    const print = new THREE.Mesh(new THREE.PlaneGeometry(0.11, 0.11), new THREE.MeshStandardMaterial({ map: tx, transparent: true, roughness: 0.9, clippingPlanes: [plane] }));
+    const y = G.chest + 0.04, t = T(y); print.position.set(0, y, t[4] + t[2] + 0.017); grp.add(print);
+  }
+  return grp;
+}
+
+const LAYER = ["bottom", "full", "top", "outer"];
+function dress(animateId) {
+  if (!AVATAR) return;
+  while (clothes.children.length) { const c = clothes.children.pop(); dispose(c); }
+  if (!SK) return;
+  for (const slot of LAYER) {
+    const id = state.worn[slot]; const item = state.items.find((i) => i.id === id);
+    if (!item) { delete state.worn[slot]; continue; }
+    const g = garment(item);
+    clothes.add(g);
+    if (item.id === animateId && !reduce) reveal(g); else g.userData.plane.constant = 10;
+  }
+  buildCover();
+  renderWorn();
+}
+function reveal(g) {
+  const top = 2.1 * avatar.scale.y, start = performance.now(), dur = 900;
+  const p = g.userData.plane;
+  p.normal.set(0, 1, 0);
+  const step = (now) => {
+    const k = Math.min(1, (now - start) / dur);
+    p.constant = -(top - (top + 0.1) * smooth(k));
+    if (k < 1) requestAnimationFrame(step); else { p.normal.set(0, -1, 0); p.constant = 10; }
+  };
+  p.constant = -top;
+  requestAnimationFrame(step);
+}
+
+function wear(item) {
+  const slot = TYPES[item.type]?.slot;
+  if (!slot) return;
+  if (slot === "full") { delete state.worn.top; delete state.worn.bottom; }
+  if (slot === "top" || slot === "bottom") delete state.worn.full;
+  state.worn[slot] = item.id;
+  save();
+  dress(item.id);
+  turnToFront();
+  renderWardrobe();
+}
+function takeOff(id) {
+  for (const [s, v] of Object.entries(state.worn)) if (v === id) delete state.worn[s];
+  save(); dress(); renderWardrobe(); renderResultButton();
+}
+const isWorn = (id) => Object.values(state.worn).includes(id);
+
+// Ease the camera round to face the avatar, so a new garment is seen from the front.
+function turnToFront() {
+  if (!controls || reduce) return;
+  const from = controls.getAzimuthalAngle();
+  let to = 0.35; let d = to - from; d = Math.atan2(Math.sin(d), Math.cos(d));
+  const start = performance.now(), dur = 700, was = controls.autoRotate;
+  controls.autoRotate = false;
+  const r = Math.hypot(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
+  const step = (now) => {
+    const k = Math.min(1, (now - start) / dur), a = from + d * smooth(k);
+    camera.position.x = controls.target.x + r * Math.sin(a);
+    camera.position.z = controls.target.z + r * Math.cos(a);
+    controls.update();
+    if (k < 1) requestAnimationFrame(step); else setTimeout(() => { controls.autoRotate = was; }, 1200);
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- render loop, resize, angle readout */
+function fit() {
+  if (!renderer) return;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const need = AVATAR ? Math.max(1.06 / half, 0.5 / (half * camera.aspect)) * Math.max(1, avatar.scale.y) : Math.max(0.99 / half, 0.62 / (half * camera.aspect));
+  const dir = new THREE.Vector3().subVectors(camera.position, controls.target).normalize();
+  camera.position.copy(controls.target).addScaledVector(dir, need);
+  controls.maxDistance = need * 1.4; controls.minDistance = need * 0.55;
+  controls.update();
+}
+const ring = $("#ring"), deg = $("#deg");
+let lastDeg = -1;
+function tick() {
+  controls.update();
+  renderer.render(scene, camera);
+  let a = THREE.MathUtils.radToDeg(controls.getAzimuthalAngle());
+  a = Math.round((a + 360) % 360);
+  if (a !== lastDeg) { lastDeg = a; deg.textContent = a + "°"; ring.style.strokeDashoffset = String(62.83 * (1 - a / 360)); }
+  requestAnimationFrame(tick);
+}
+if (renderer) {
+  new ResizeObserver(fit).observe(stage);
+  const hint = $("#hint");
+  controls.addEventListener("start", () => { hint.classList.add("gone"); });
+  setTimeout(() => hint.classList.add("gone"), 5000);
+  if (AVATAR) { buildBody(); dress(); } else { buildStand(); setRail(state.items[state.items.length - 1] || null, false); }
+  fit(); tick();
+} else { $("#hint").hidden = true; }
+
+const spin = $("#spin");
+spin.setAttribute("aria-pressed", String(!!controls?.autoRotate));
+spin.addEventListener("click", () => {
+  if (!controls) return;
+  controls.autoRotate = !controls.autoRotate;
+  spin.setAttribute("aria-pressed", String(controls.autoRotate));
+});
+
+/* ---------------------------------------------------------------- photo analysis */
+const MODEL = "Xenova/mobileclip_s0";
+let clip = null, clipLoading = null;
+const modelEl = $("#model"), modelText = $("#model-text"), modelBar = $("#model-bar");
+let modelPct = 0, modelMb = 0;
+function setModel(s) {
+  modelEl.dataset.state = s;
+  modelText.textContent = s === "loading" ? t("modelLoading")(modelPct, modelMb) : s === "ready" ? t("modelReady") : s === "error" ? t("modelError") : t("modelIdle");
+  modelBar.hidden = s !== "loading";
+  modelBar.firstElementChild.style.width = modelPct + "%";
+}
+function b64f32(s) { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Float32Array(u.buffer); }
+
+function loadClip() {
+  if (clip) return Promise.resolve(clip);
+  return (clipLoading ??= (async () => {
+    modelPct = 0; setModel("loading");
+    const files = {};
+    const progress = (p) => {
+      if (p.status === "progress" && p.total) {
+        files[p.file] = [p.loaded, p.total];
+        let l = 0, tot = 0; for (const [a, b] of Object.values(files)) { l += a; tot += b; }
+        modelPct = Math.min(99, Math.round((l / tot) * 100)); modelMb = Math.round(tot / 1e6);
+        setModel("loading");
+      }
+    };
+    const tf = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+    tf.env.allowLocalModels = false;
+    const [labels, processor, model] = await Promise.all([
+      fetch("labels.json").then((r) => r.json()),
+      tf.AutoProcessor.from_pretrained(MODEL, { progress_callback: progress }),
+      tf.CLIPVisionModelWithProjection.from_pretrained(MODEL, { dtype: "fp32", device: "wasm", progress_callback: progress }),
+    ]);
+    for (const g of Object.values(labels.groups)) for (const c of g) c.f = b64f32(c.v);
+    clip = { tf, processor, model, labels };
+    setModel("ready");
+    return clip;
+  })().catch((e) => { clipLoading = null; console.error(e); setModel("error"); throw e; }));
+}
+
+function softmax(scores) {
+  const m = Math.max(...scores.map((s) => s[1]));
+  const ex = scores.map(([k, s]) => [k, Math.exp(s - m)]);
+  const z = ex.reduce((a, [, e]) => a + e, 0);
+  return ex.map(([k, e]) => [k, e / z]).sort((a, b) => b[1] - a[1]);
+}
+async function classify(square) {
+  const { tf, processor, model, labels } = await loadClip();
+  const t0 = performance.now();
+  const img = await tf.RawImage.fromCanvas(square);
+  const { image_embeds } = await model(await processor(img));
+  const e = image_embeds.normalize().data;
+  const logits = (g) => labels.groups[g].map((c) => { let d = 0; for (let i = 0; i < e.length; i++) d += e[i] * c.f[i]; return [c.id, 100 * d]; });
+  const type = logits("type"), other = logits("other");
+  const all = softmax([...type, ...other.map(([k, s]) => ["~" + k, s])]);
+  const pOther = all.filter(([k]) => k.startsWith("~")).reduce((a, [, p]) => a + p, 0);
+  return {
+    type: softmax(type), notClothing: pOther > 0.5,
+    // Most clothes are plain; without this nudge texture and folds read as "graphic".
+    pattern: softmax(logits("pattern").map(([k, s]) => [k, s + (k === "solid" ? 1.2 : k === "graphic" ? -0.8 : 0)]))[0][0], style: softmax(logits("style"))[0][0], season: softmax(logits("season"))[0][0],
+    ms: Math.max(1, Math.round(performance.now() - t0)),
+  };
+}
+
+/* ---------- colour: real pixels, background removed when it is plain */
+function toLab([r, g, b]) {
+  const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const R = f(r), G = f(g), B = f(b);
+  let X = (R * 0.4124 + G * 0.3576 + B * 0.1805) / 0.95047, Y = R * 0.2126 + G * 0.7152 + B * 0.0722, Z = (R * 0.0193 + G * 0.1192 + B * 0.9505) / 1.08883;
+  const h = (v) => (v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116);
+  X = h(X); Y = h(Y); Z = h(Z);
+  return [116 * Y - 16, 500 * (X - Y), 200 * (Y - Z)];
+}
+const dE = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const hexRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const rgbHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+const PAL_LAB = PALETTE.map(([h]) => toLab(hexRgb(h)));
+function colorName(hex) {
+  const l = toLab(hexRgb(hex)); let best = 0, bd = 1e9;
+  PAL_LAB.forEach((p, i) => { const d = dE(l, p); if (d < bd) { bd = d; best = i; } });
+  return PALETTE[best];
+}
+
+function analyzePixels(img) {
+  const S = 96, cv = document.createElement("canvas");
+  const k = S / Math.max(img.width, img.height);
+  cv.width = Math.max(1, Math.round(img.width * k)); cv.height = Math.max(1, Math.round(img.height * k));
+  const x = cv.getContext("2d", { willReadFrequently: true });
+  x.drawImage(img, 0, 0, cv.width, cv.height);
+  const { data, width: W, height: H } = x.getImageData(0, 0, cv.width, cv.height);
+  const px = (i) => [data[i * 4], data[i * 4 + 1], data[i * 4 + 2]];
+  const border = [];
+  for (let i = 0; i < W * H; i++) { const cx = i % W, cy = (i / W) | 0; if (cx < 3 || cy < 3 || cx >= W - 3 || cy >= H - 3) border.push(px(i)); }
+  const med = [0, 1, 2].map((c) => border.map((p) => p[c]).sort((a, b) => a - b)[border.length >> 1]);
+  const medLab = toLab(med);
+  const plain = border.filter((p) => dE(toLab(p), medLab) < 14).length / border.length > 0.6;
+  let fg = [], box = [W, H, 0, 0];
+  for (let i = 0; i < W * H; i++) {
+    const p = px(i), l = toLab(p);
+    if (plain && dE(l, medLab) < 16) continue;
+    const cx = i % W, cy = (i / W) | 0, r = Math.hypot(cx / W - 0.5, cy / H - 0.5);
+    if (!plain && r > 0.36) continue; // busy background: trust the middle of the frame
+    fg.push({ l, p, w: 1.4 - r * 1.6 });
+    box = [Math.min(box[0], cx), Math.min(box[1], cy), Math.max(box[2], cx), Math.max(box[3], cy)];
+  }
+  if (fg.length < W * H * 0.04) { fg = []; box = [0, 0, W - 1, H - 1]; for (let i = 0; i < W * H; i++) fg.push({ l: toLab(px(i)), p: px(i), w: 1 }); }
+  // k-means in Lab, seeded from the darkest, lightest and most distant pixels
+  const K = 5; const cents = [fg[0].l];
+  while (cents.length < K) { let far = null, fd = -1; for (let i = 0; i < fg.length; i += 3) { const d = Math.min(...cents.map((c) => dE(c, fg[i].l))); if (d > fd) { fd = d; far = fg[i].l; } } cents.push([...far]); }
+  let assign = new Array(fg.length).fill(0);
+  for (let it = 0; it < 10; it++) {
+    fg.forEach((f, i) => { let b = 0, bd = 1e9; cents.forEach((c, j) => { const d = dE(c, f.l); if (d < bd) { bd = d; b = j; } }); assign[i] = b; });
+    const sum = cents.map(() => [0, 0, 0, 0]);
+    fg.forEach((f, i) => { const s = sum[assign[i]]; s[0] += f.l[0] * f.w; s[1] += f.l[1] * f.w; s[2] += f.l[2] * f.w; s[3] += f.w; });
+    sum.forEach((s, j) => { if (s[3]) cents[j] = [s[0] / s[3], s[1] / s[3], s[2] / s[3]]; });
+  }
+  const groups = cents.map(() => ({ w: 0, rgb: [0, 0, 0] }));
+  fg.forEach((f, i) => { const g = groups[assign[i]]; g.w += f.w; g.rgb[0] += f.p[0] * f.w; g.rgb[1] += f.p[1] * f.w; g.rgb[2] += f.p[2] * f.w; });
+  const total = groups.reduce((a, g) => a + g.w, 0);
+  let cl = groups.filter((g) => g.w).map((g, j) => ({ lab: cents[j], rgb: g.rgb.map((v) => v / g.w), share: g.w / total })).sort((a, b) => b.share - a.share);
+  const merged = [];
+  for (const c of cl) {
+    c.name = colorName(rgbHex(c.rgb))[0];
+    const m = merged.find((x) => dE(x.lab, c.lab) < 11 || x.name === c.name);
+    if (m) m.share += c.share; else merged.push(c);
+  }
+  const colors = merged.filter((c) => c.share >= 0.08).slice(0, 3).map((c) => ({ hex: rgbHex(c.rgb), share: c.share }));
+  return { colors, bg: rgbHex(med), plain, box: [box[0] / k, box[1] / k, (box[2] + 1) / k, (box[3] + 1) / k] };
+}
+
+// The model sees the whole garment: crop to it and pad to a square in the background colour.
+function squareFor(img, a) {
+  const S = 256, cv = document.createElement("canvas"); cv.width = cv.height = S;
+  const x = cv.getContext("2d"); x.fillStyle = a.plain ? a.bg : "#ffffff"; x.fillRect(0, 0, S, S);
+  let [x0, y0, x1, y1] = a.box; const pad = 0.06 * Math.max(img.width, img.height);
+  x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(img.width, x1 + pad); y1 = Math.min(img.height, y1 + pad);
+  const w = x1 - x0, h = y1 - y0, s = S / Math.max(w, h);
+  x.drawImage(img, x0, y0, w, h, (S - w * s) / 2, (S - h * s) / 2, w * s, h * s);
+  return cv;
+}
+function thumbFor(img) {
+  const S = 200, cv = document.createElement("canvas"); cv.width = cv.height = S;
+  const x = cv.getContext("2d"); const s = Math.max(S / img.width, S / img.height);
+  x.drawImage(img, (S - img.width * s) / 2, (S - img.height * s) / 2, img.width * s, img.height * s);
+  return cv.toDataURL("image/jpeg", 0.78);
+}
+function loadImage(file) {
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = u; });
+}
+
+/* ---------------------------------------------------------------- result UI */
+let current = null; // the item shown in the result card
+const R = { card: $("#result"), img: $("#r-img"), type: $("#r-type"), conf: $("#r-conf"), confText: $("#r-conf-text"), alt: $("#r-alt"), other: $("#r-other"), colors: $("#r-colors"), pattern: $("#r-pattern"), style: $("#r-style"), season: $("#r-season"), fix: $("#r-fix"), wear: $("#r-wear"), time: $("#r-time"), nowear: $("#r-nowear") };
+const skel = '<span class="skel"></span>', drop = $("#drop");
+
+function renderSwatches(el, colors, lead = -1, pick = null) {
+  el.innerHTML = "";
+  for (const [i, c] of colors.entries()) {
+    const n = colorName(c.hex);
+    const s = document.createElement(pick ? "button" : "span"); s.className = "sw";
+    if (pick) { s.type = "button"; s.setAttribute("aria-pressed", String(i === lead)); s.addEventListener("click", () => pick(i)); }
+    s.innerHTML = `<i style="background:${c.hex}"></i><span>${L([n[1], n[2]])}</span>${c.share ? `<small>${Math.round(c.share * 100)}%</small>` : ""}`;
+    el.append(s);
+  }
+}
+function renderResult() {
+  const it = current; if (!it) return;
+  R.card.hidden = false;
+  R.img.src = it.thumb;
+  const canPick = !AVATAR && it.colors.length > 1;
+  renderSwatches(R.colors, it.colors.map((hex, i) => ({ hex, share: it.shares?.[i] })), it.lead || 0, canPick ? (i) => { it.lead = i; save(); renderResult(); setRail(it, true); } : null);
+  $("#r-tip").hidden = !canPick;
+  drop.classList.toggle("compact", !AVATAR);
+  document.querySelector("[data-t=dropBtn]").textContent = t(AVATAR ? "dropBtn" : "dropAgain");
+  if (!it.ready) { R.type.innerHTML = skel; [R.pattern, R.style, R.season].forEach((e) => (e.innerHTML = skel)); R.conf.hidden = true; R.alt.textContent = ""; R.other.hidden = true; R.time.textContent = ""; R.nowear.hidden = true; R.wear.disabled = true; return; }
+  R.type.textContent = typeName(it.type);
+  R.conf.hidden = it.fixed;
+  R.conf.querySelector("i").style.width = Math.round(it.conf * 100) + "%";
+  R.confText.textContent = t("conf")(Math.round(it.conf * 100));
+  R.alt.textContent = it.fixed ? "" : t("alt")(it.alts.map(([k, p]) => `${typeName(k)} ${Math.round(p * 100)}%`).join(state.lang === "ar" ? "، " : ", "));
+  R.other.hidden = !it.notClothing || it.fixed;
+  R.pattern.textContent = L(PATTERNS[it.pattern]); R.style.textContent = L(STYLES[it.style]); R.season.textContent = L(SEASONS[it.season]);
+  R.time.textContent = it.ms ? t("time")(it.ms) : "";
+  R.fix.innerHTML = `<option value="">${t("fixKeep")}</option>` + Object.keys(TYPES).map((k) => `<option value="${k}">${typeName(k)}</option>`).join("");
+  R.nowear.hidden = !AVATAR || !!TYPES[it.type].slot;
+  renderResultButton();
+}
+function renderResultButton() {
+  const it = current; if (!it || !it.ready) return;
+  const can = !!TYPES[it.type].slot;
+  R.wear.disabled = !can;
+  R.wear.textContent = isWorn(it.id) ? t("takeOff") : t("wear");
+}
+R.wear.addEventListener("click", () => {
+  if (!current) return;
+  if (isWorn(current.id)) takeOff(current.id);
+  else { wear(current); renderResultButton(); if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+});
+R.fix.addEventListener("change", () => {
+  const v = R.fix.value; if (!v || !current) return;
+  current.type = v; current.fixed = true; current.notClothing = false;
+  save(); renderResult(); renderWardrobe();
+  if (isWorn(current.id)) { takeOff(current.id); wear(current); }
+});
+
+async function handleFile(file) {
+  if (!file || !file.type.startsWith("image/")) return;
+  showTab("analyze");
+  const img = await loadImage(file);
+  const px = analyzePixels(img);
+  current = { id: "i" + Date.now().toString(36), thumb: thumbFor(img), colors: px.colors.map((c) => c.hex), shares: px.colors.map((c) => Math.round(c.share * 100) / 100), ready: false };
+  renderResult();
+  if (AVATAR) R.card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  else {
+    // the colours are known before the model answers: show them at once, and keep the rail in view
+    setRail(current, true); turnToFront();
+    if (stage.getBoundingClientRect().top < 58) scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  }
+  try {
+    const r = await classify(squareFor(img, px));
+    Object.assign(current, {
+      ready: true, type: r.type[0][0], conf: r.type[0][1], alts: r.type.slice(1, 3), notClothing: r.notClothing,
+      pattern: r.pattern, style: r.style, season: r.season, ms: r.ms,
+    });
+    state.items.push(current);
+    if (state.items.length > 24) state.items.shift();
+    save(); renderResult(); renderWardrobe(); setRail(current, false);
+  } catch {
+    R.card.hidden = true;
+  }
+}
+const fileIn = $("#file");
+fileIn.addEventListener("change", () => { handleFile(fileIn.files[0]); fileIn.value = ""; });
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); handleFile(e.dataTransfer.files[0]); });
+document.addEventListener("paste", (e) => { const f = [...(e.clipboardData?.files || [])].find((f) => f.type.startsWith("image/")); if (f) handleFile(f); });
+
+/* ---------------------------------------------------------------- wardrobe, worn chips */
+function renderWardrobe() {
+  const grid = $("#wgrid"); grid.innerHTML = "";
+  const items = [...state.items].reverse();
+  $("#count").textContent = state.items.length;
+  $("#wempty").hidden = items.length > 0; $("#wtools").hidden = items.length === 0;
+  for (const it of items) {
+    const b = document.createElement("div"); b.className = "witem";
+    const worn = AVATAR ? isWorn(it.id) : railItem?.id === it.id;
+    b.setAttribute("aria-pressed", String(worn));
+    b.innerHTML = `<button type="button" style="all:unset;cursor:pointer;display:block" aria-pressed="${worn}"><img src="${it.thumb}" alt=""><span class="meta"><i style="background:${it.colors[0] || "#999"}"></i><span>${typeName(it.type)}</span></span></button>${worn && AVATAR ? `<em>${t("worn")}</em>` : ""}<button type="button" class="x" aria-label="${t("remove")}">×</button>`;
+    const [main, x] = b.querySelectorAll("button");
+    main.addEventListener("click", () => {
+      if (!AVATAR) { current = it; renderResult(); setRail(it, true); turnToFront(); renderWardrobe(); if (stage.getBoundingClientRect().top < 58) scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); return; }
+      if (!TYPES[it.type].slot) return; isWorn(it.id) ? takeOff(it.id) : wear(it); if (current?.id === it.id) renderResultButton(); });
+    x.addEventListener("click", () => {
+      takeOff(it.id); state.items = state.items.filter((i) => i.id !== it.id); save();
+      if (railItem?.id === it.id) setRail(state.items[state.items.length - 1] || null, true);
+      if (current?.id === it.id) { current = null; R.card.hidden = true; drop.classList.remove("compact"); document.querySelector("[data-t=dropBtn]").textContent = t("dropBtn"); }
+      renderWardrobe();
+    });
+    grid.append(b);
+  }
+}
+$("#undress").addEventListener("click", () => { state.worn = {}; save(); dress(); renderWardrobe(); renderResultButton(); });
+function renderWorn() {
+  const el = $("#worn"); el.innerHTML = "";
+  if (!AVATAR) {
+    if (!railItem?.ready || railItem.notClothing) return;
+    const s = document.createElement("span"); s.className = "chip";
+    s.innerHTML = `<i style="background:${railItem.colors[railItem.lead || 0] || railItem.colors[0]}"></i>${typeName(railItem.type)}`;
+    el.append(s); return;
+  }
+  for (const slot of LAYER) {
+    const it = state.items.find((i) => i.id === state.worn[slot]); if (!it) continue;
+    const b = document.createElement("button"); b.type = "button";
+    b.setAttribute("aria-label", t("takeOffAria")(typeName(it.type)));
+    b.innerHTML = `<i style="background:${it.colors[0]}"></i>${typeName(it.type)}<span aria-hidden="true">×</span>`;
+    b.addEventListener("click", () => takeOff(it.id));
+    el.append(b);
+  }
+}
+
+/* ---------------------------------------------------------------- body controls */
+const hIn = $("#height"), bIn = $("#build");
+function renderBody() {
+  document.querySelectorAll("#gender button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.g === state.body.g)));
+  $("#cover-field").hidden = state.body.g !== "f";
+  document.querySelectorAll("#cover button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.c === (state.body.cover || "hair"))));
+  hIn.value = state.body.h; $("#height-out").textContent = state.body.h;
+  bIn.value = state.body.b;
+  const m = state.body.g === "m";
+  const names = m ? t("buildsM") : t("builds");
+  $("#build-out").textContent = names[state.body.b < 0.95 ? 0 : state.body.b > 1.08 ? 2 : 1];
+  document.querySelector("[data-t=slim]").textContent = m ? t("slimM") : t("slim");
+  document.querySelector("[data-t=full]").textContent = m ? t("fullM") : t("full");
+  const sk = $("#skins"); sk.innerHTML = "";
+  SKINS.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.style.background = c; b.setAttribute("aria-label", `${t("skin")} ${i + 1}`); b.setAttribute("aria-pressed", String(i === state.body.skin)); b.addEventListener("click", () => { state.body.skin = i; skinMat?.color.set(c); save(); renderBody(); }); sk.append(b); });
+}
+document.querySelectorAll("#gender button").forEach((b) => b.addEventListener("click", () => {
+  if (state.body.g === b.dataset.g) return;
+  state.body.g = b.dataset.g; state.body.h = b.dataset.g === "m" ? 176 : 165;
+  save(); renderBody(); if (renderer) { buildBody(); dress(); fit(); }
+}));
+document.querySelectorAll("#cover button").forEach((b) => b.addEventListener("click", () => {
+  state.body.cover = b.dataset.c; save(); renderBody(); if (renderer) buildCover();
+}));
+hIn.addEventListener("input", () => { state.body.h = +hIn.value; renderBody(); applyBodyScale(); fit(); });
+bIn.addEventListener("input", () => { state.body.b = +bIn.value; renderBody(); applyBodyScale(); if (cover?.material.side === THREE.DoubleSide) buildCover(); });
+[hIn, bIn].forEach((el) => el.addEventListener("change", save));
+
+/* ---------------------------------------------------------------- tabs, language */
+const TABS = AVATAR ? ["analyze", "wardrobe", "body"] : ["analyze", "wardrobe"];
+function showTab(id) {
+  for (const k of TABS) {
+    const on = k === id;
+    $(`#t-${k}`).setAttribute("aria-selected", String(on)); $(`#t-${k}`).tabIndex = on ? 0 : -1;
+    $(`#p-${k}`).hidden = !on;
+  }
+}
+TABS.forEach((k, i) => {
+  const b = $(`#t-${k}`);
+  b.addEventListener("click", () => showTab(k));
+  b.addEventListener("keydown", (e) => {
+    const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!dir) return;
+    const step = document.dir === "rtl" ? -dir : dir, n = TABS[(i + step + TABS.length) % TABS.length];
+    showTab(n); $(`#t-${n}`).focus();
+  });
+});
+
+function applyLang() {
+  const ar = state.lang === "ar";
+  document.documentElement.lang = state.lang; document.documentElement.dir = ar ? "rtl" : "ltr";
+  document.title = ar ? "مرآة · نموذج تجريبي لتطبيق أزياء" : "Mirror · fashion app demo";
+  document.querySelectorAll("[data-t]").forEach((el) => { const v = t(el.dataset.t); if (typeof v === "string") el.innerHTML = v; });
+  document.querySelectorAll("[data-t-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.tAria)));
+  const lb = $("#lang"); lb.textContent = ar ? "EN" : "عربي"; lb.lang = ar ? "en" : "ar";
+  renderBody(); renderWardrobe(); renderWorn(); renderResult();
+  setModel(clip ? "ready" : modelEl.dataset.state === "loading" ? "loading" : modelEl.dataset.state === "error" ? "error" : "idle");
+}
+$("#lang").addEventListener("click", () => { state.lang = state.lang === "ar" ? "en" : "ar"; save(); applyLang(); });
+
+applyLang();
+// Warm the model once the page is idle, so the first photo is analyzed straight away.
+(window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => loadClip().catch(() => {}), { timeout: 4000 });
+</script>
+</body>
+</html>
