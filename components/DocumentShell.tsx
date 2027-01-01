@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { site, channels, publisherNamespace } from "@/content/site";
 import { projects } from "@/content/projects";
 import { AnalyticsRoot } from "@/components/analytics/AnalyticsRoot";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 import { JsonLd } from "@/components/JsonLd";
 import { trackAttrs } from "@/lib/analytics/attrs";
 import { projectNames } from "@/lib/projectNames";
@@ -10,6 +11,7 @@ import { siteGraph } from "@/lib/structured-data";
 import "@/app/globals.css";
 import type { Locale } from "@/content/locale";
 import { getCopy, ui } from "@/content/copy-i18n";
+import { chatEndpoint } from "@/lib/chat";
 import { themeScript } from "@/lib/theme";
 
 /**
@@ -195,6 +197,8 @@ export default function DocumentShell({
           {ui[locale].skip}
         </a>
         {children}
+        {/* The assistant exists only where a backend is configured: lib/chat.ts. */}
+        {chatEndpoint && <ChatWidget locale={locale} endpoint={chatEndpoint} />}
         <AnalyticsRoot locale={locale} />
       </body>
     </html>

@@ -1002,3 +1002,57 @@ bdi, code { unicode-bidi: isolate; }
     display: none;
   }
 }
+
+/* Hudhud, the site assistant, is drawn in a hoopoe's own colours
+   (components/chat/BotAvatar.tsx): a cinnamon body, dark feather tips and a
+   pale face on a cream disc. Identity, not accent, and the same in both
+   themes, like the project colours above; read through var() alone, so plain
+   custom properties. No text sits on them. */
+:root {
+  --color-hudhud: #e8915a;
+  --color-hudhud-deep: #c76a35;
+  --color-hudhud-ink: #1d1a2e;
+  --color-hudhud-face: #fff6ea;
+  --color-hudhud-ground: #ffe9cf;
+}
+
+/* ── The site assistant (components/chat) ──────────────────────────────────
+   Its face blinks, its "writing" dots bounce and a new message rises
+   into place. All three are transform and opacity only, and all three are
+   declared under no-preference: with reduced motion the eyes are open, the
+   dots are still and the message is simply there. */
+.bot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bot-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 1.5em;
+}
+.bot-typing > span {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bone-52);
+}
+@keyframes bot-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes bot-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes bot-pop {
+  from { transform: translateY(6px); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bot-eye { animation: bot-blink 4.6s infinite; }
+  .bot-typing > span { animation: bot-typing 1.2s var(--ease-fast) infinite; }
+  .bot-typing > span:nth-child(2) { animation-delay: 0.15s; }
+  .bot-typing > span:nth-child(3) { animation-delay: 0.3s; }
+  .bot-pop { animation: bot-pop var(--duration-base) var(--ease-base) both; }
+}

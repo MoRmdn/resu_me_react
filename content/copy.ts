@@ -489,6 +489,62 @@ export const contactCopy = {
   emailSubject: "Project enquiry from mormdn.com",
 };
 
+/**
+ * The site assistant: a chat window in the corner of every page, answered by
+ * an AI model through the backend in scripts/chat-server.mjs. It is rendered
+ * only when NEXT_PUBLIC_CHAT_ENDPOINT is set (lib/chat.ts), and the same
+ * switch adds `privacy` below to the privacy page.
+ *
+ * The instructions the model follows are not copy and live with the backend.
+ */
+export const chatCopy = {
+  /** The assistant's name. "Hudhud" (هدهد) is the hoopoe, the bird that
+   *  carries news in Arabic tradition: it carries the visitor's need to Mohamed. The model learns it from BOT_NAME in scripts/chat-server.mjs:
+   *  change both together. */
+  name: "Hudhud",
+  launcher: "Ask Hudhud",
+  eyebrow: "Mohamed's AI assistant",
+  title: "Hudhud",
+  close: "Close chat",
+  greeting:
+    "Hi, I'm Hudhud, the AI assistant on Mohamed's site. Ask me about his work, or tell me what you want to build and I'll pass it to him on WhatsApp.",
+  suggestions: ["I want to build a new app", "My app needs fixing", "What has Mohamed built?"],
+  inputLabel: "Your message",
+  placeholder: "Write a message",
+  send: "Send",
+  writing: "Writing a reply",
+  you: "You",
+  assistant: "Hudhud",
+  notice:
+    "Answers come from an AI and can be wrong. Your messages are sent to Anthropic's Claude to write them, so leave out private details.",
+  privacyLabel: "Privacy",
+  privacyHref: "/privacy/",
+  directLabel: "WhatsApp",
+  /** The first line when a visitor leaves the chat for WhatsApp with no summary. */
+  directMessage:
+    "Hi Mohamed, I was talking to Hudhud, the assistant on your website and I would like to continue with you.",
+  handoffTitle: "Your message to Mohamed",
+  handoffNote: "It opens in WhatsApp, where you can edit it before sending.",
+  handoffButton: "Send on WhatsApp",
+  /** Shown when the model offers the handover without writing a line of its own. */
+  handoffFallback: "I've written your message to Mohamed below.",
+  errors: {
+    generic: "I couldn't reply just now. Try again, or message Mohamed directly.",
+    busy: "Hudhud is busy at the moment. Try again in a minute, or message Mohamed directly.",
+    tooLong: "This chat has reached its length limit. Mohamed can take it from here.",
+    refusal: "I can't help with that here. For anything about a project, message Mohamed directly.",
+  },
+  privacy: {
+    title: "The chat assistant",
+    items: [
+      "The assistant, Hudhud, is an AI model, Claude, made by Anthropic. What you type is sent to a server Mohamed runs, and from there to Anthropic, to write the reply.",
+      "The conversation stays in the page while it is open and is not saved on Mohamed's server. Reloading or closing the page clears it. Anthropic processes it under its own privacy terms, and may do so outside your country.",
+      "Analytics records that the chat was opened and that a message was sent, never what was written.",
+      "The WhatsApp button opens WhatsApp with a message you can read and change. Nothing reaches Mohamed until you send it yourself.",
+    ],
+  },
+};
+
 export const footerCopy = {
   backToTop: "Back to top",
   builtWith: "Built with Next.js",

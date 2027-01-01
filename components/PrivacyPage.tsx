@@ -7,6 +7,7 @@ import { SubpageHeader } from "@/components/SubpageHeader";
 import { mailtoWith } from "@/lib/paths";
 import { contact } from "@/content/site";
 import { trackAttrs } from "@/lib/analytics/attrs";
+import { chatEndpoint } from "@/lib/chat";
 
 /**
  * Google Analytics' terms require a privacy policy, so this exists. It carries
@@ -15,7 +16,9 @@ import { trackAttrs } from "@/lib/analytics/attrs";
  * starts a fresh count of sections, projects and scroll depth for the next page.
  */
 export default function PrivacyPage({ locale = "en" }: LocaleProps) {
-  const { privacyCopy, contactCopy } = getCopy(locale);
+  const { privacyCopy, contactCopy, chatCopy } = getCopy(locale);
+  // The assistant's section appears exactly when the assistant does.
+  const sections = chatEndpoint ? [...privacyCopy.sections, chatCopy.privacy] : privacyCopy.sections;
   return (
     <>
       <SubpageHeader locale={locale} path="privacy/" message={contactCopy.whatsappMessage} />
@@ -32,7 +35,7 @@ export default function PrivacyPage({ locale = "en" }: LocaleProps) {
             <ConsentControl locale={locale} />
           </div>
 
-          {privacyCopy.sections.map((section) => (
+          {sections.map((section) => (
             <section key={section.title} className="mt-12">
               <h2 className="text-h3 [font-variation-settings:normal]">{section.title}</h2>
               <ul className="mt-4 border-t border-line">

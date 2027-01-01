@@ -268,7 +268,6 @@ export const projects: Project[] = [
     category: "Healthcare",
     achievement: "25% increase in appointment bookings",
     links: {
-      appStore: "https://apps.apple.com/eg/app/mutabbib-%D9%85%D8%B7%D8%A8%D8%A8/id6563148338",
       playStore: "https://play.google.com/store/apps/details?id=com.mormdn.mutabbib",
     },
     media: {

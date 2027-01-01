@@ -60,6 +60,14 @@
         "public"
       ],
       "port": 3013
+    },
+    {
+      "name": "chat-server",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/chat-server.mjs"
+      ],
+      "port": 8787
     }
   ]
 }
