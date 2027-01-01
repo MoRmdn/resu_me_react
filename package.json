@@ -19,6 +19,7 @@
     "ingest": "node scripts/ingest-assets.mjs",
     "analytics:docs": "node scripts/analytics-docs.mjs",
     "agents:check": "node scripts/check-agent-docs.mjs",
+    "chat:server": "node scripts/chat-server.mjs",
     "check:portfolio": "node scripts/check-portfolio.mjs"
   },
   "dependencies": {
@@ -28,6 +29,7 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

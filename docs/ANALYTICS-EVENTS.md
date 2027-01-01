@@ -12,7 +12,7 @@ Every event also carries `event_description` and `section_id`.
 
 Shows which parts of the page visitors jump to deliberately.
 
-- **Fires on:** A click on a link in the header, mobile menu, footer, skip link, privacy page or consent notice.
+- **Fires on:** A click on a link in the header, mobile menu, footer, skip link, privacy page, consent notice or the assistant's chat window.
 - **Sentence:** Clicked {link_text} in the {nav_location}
 - **Params:** `link_target`, `link_text`, `nav_location`
 
@@ -257,7 +257,7 @@ Shows which client countries visitors look for, often their own.
 
 A visitor reaching out. This is the main goal of the site.
 
-- **Fires on:** A click on a contact channel in the Contact grid, or on WhatsApp in the hero (the brief's send button, with the chosen need as service_id), the homepage header, the Services section, or the header or body of a case study or service page.
+- **Fires on:** A click on a contact channel in the Contact grid, or on WhatsApp in the hero (the brief's send button, with the chosen need as service_id), the homepage header, the Services section, the header or body of a case study or service page, or the assistant's chat window.
 - **Sentence:** Reached out via {channel_label} from the {channel_placement}
 - **Params:** `channel_id`, `channel_label`, `channel_placement`
 - **Optional:** `service_id`
@@ -319,6 +319,40 @@ A visitor checking a public profile before reaching out.
 - **Fires on:** A click on the GitHub, LinkedIn or X link in the Contact section.
 - **Sentence:** Opened the {social_label} profile
 - **Params:** `social_label`, `link_url`
+
+## Assistant
+
+### `chat_toggle`
+
+Shows how many visitors open the AI assistant's chat window, and how they leave it. Compared with contact_channel_click from the chat placement, it says whether the assistant earns its place on the page.
+
+- **Fires on:** The Ask the assistant button opening the chat window, or its close button or the Escape key closing it.
+- **Sentence:** {toggle_action} the assistant chat via {toggle_method}
+- **Params:** `toggle_action`, `toggle_method`
+
+### `chat_message_send`
+
+A visitor talking to the AI assistant. Never carries what they wrote: link_text is the label of the control that sent the message, which is the Send button for a typed message and the opener's own wording for one of the ready-made openers. The number of these events in a visit is the length of the conversation. Shows whether visitors who open the chat use it, and which opener starts the most conversations.
+
+- **Fires on:** The visitor sending a chat message with the Send button, the Enter key, or a click on a suggested opener.
+- **Sentence:** Sent the assistant a chat message with {link_text}
+- **Params:** `link_text`
+
+### `chat_handoff_offer`
+
+The assistant showing the visitor a WhatsApp message to Mohamed written from their conversation. The step between chatting and contact_channel_click from the chat placement: the gap between the two is visitors who were offered the handover and did not take it.
+
+- **Fires on:** A reply from the assistant arriving with a handover message attached.
+- **Sentence:** The assistant offered the WhatsApp handover
+- **Params:** None
+
+### `chat_error`
+
+The assistant failing to answer a visitor. Every one is a visitor who asked something and got an apology, so a rise here means the backend, the key or the model's limits need attention.
+
+- **Fires on:** A chat reply ending in an error instead of an answer.
+- **Sentence:** The assistant failed to reply: {error_message}
+- **Params:** `error_message`
 
 ## Safety net
 
@@ -385,7 +419,7 @@ Shows how visitors answer the notice, which explains gaps in European data.
 | `link_target` | string |  | The in-page section or page a navigation link goes to, such as projects. |
 | `link_text` | string |  | The visible label of the link or button that was clicked. |
 | `link_url` | string |  | The full address of the external page the visitor was sent to. |
-| `nav_location` | string | header, mobile_menu, section_rail, footer, skip_link, privacy_page, consent_notice, page_header, breadcrumb, services_section, service_page, case_study_page | Which navigation surface held the link that was clicked: the homepage header or its mobile menu (section_rail was the wide-screen rail, removed in the Gulf dusk redesign); the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice. |
+| `nav_location` | string | header, mobile_menu, section_rail, footer, skip_link, privacy_page, consent_notice, page_header, breadcrumb, services_section, service_page, case_study_page, chat | Which navigation surface held the link that was clicked: the homepage header or its mobile menu (section_rail was the wide-screen rail, removed in the Gulf dusk redesign); the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice; or the assistant's chat window, whose only navigation link is the one to the privacy page. |
 | `menu_action` | string | open, close | Whether the navigation menu (the sheet under the homepage header on a phone or tablet) was opened or closed. |
 | `landing_hash` | string |  | The in-page anchor the visitor arrived on from outside, such as lpermis, without the hash. |
 | `dwell_seconds` | number |  | Seconds the visitor stayed stopped on a project, section or experience in one stop. Idle time and hidden tabs are excluded. |
@@ -401,8 +435,8 @@ Shows how visitors answer the notice, which explains gaps in European data.
 | `project_placement` | string | explorer, featured, gallery, case_study, service_page, related | Where the project appears: a featured panel or gallery tile on the homepage, its own case study page, a proof card on a service page, or a related case study card at the end of another case study. explorer is historical: the work explorer that briefly replaced the panels and tiles in December 2026. |
 | `project_category` | string |  | The project's market category, such as Healthcare. |
 | `project_country` | string |  | The country the project was built for. |
-| `toggle_action` | string | open, close | Whether a project or experience panel, a disclosure, or a question on a service page was opened or closed. |
-| `toggle_method` | string | tile, panel, close_button, escape, list_row, timeline_bar, arrow_keys, menu_button, backdrop, link | The control the visitor used to open or close a panel or the mobile menu. |
+| `toggle_action` | string | open, close | Whether a project or experience panel, a disclosure, a question on a service page, or the assistant's chat window was opened or closed. |
+| `toggle_method` | string | tile, panel, close_button, escape, list_row, timeline_bar, arrow_keys, menu_button, backdrop, link, launcher | The control the visitor used to open or close a panel, the mobile menu or the assistant's chat window. launcher is the Ask the assistant button in the corner of the page. |
 | `link_type` | string | website, source, app_store, play_store | Which listing of the project was opened. |
 | `experience_slug` | string |  | The stable identifier of the role, such as mismar. |
 | `experience_company` | string |  | The company of the role, without its translation. |
@@ -418,7 +452,7 @@ Shows how visitors answer the notice, which explains gaps in European data.
 | `view_trigger` | string | hover, click | How the country was looked at: by resting on it, or by clicking its row. |
 | `channel_id` | string |  | The contact channel the visitor chose, such as whatsapp. |
 | `channel_label` | string |  | The display name of the contact channel, such as WhatsApp. |
-| `channel_placement` | string | hero, nav, services, projects, reviews, contact_grid, page_header, case_study, service_page | Where the contact link was clicked: the homepage hero (the brief's send button), its header (nav: the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them. |
+| `channel_placement` | string | hero, nav, services, projects, reviews, contact_grid, page_header, case_study, service_page, chat | Where the contact link was clicked: the homepage hero (the brief's send button), its header (nav: the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; the body of a case study or service page; or the assistant's chat window (chat), from the message the assistant wrote for the visitor, the WhatsApp link in the chat header, or the link under a failed reply. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them. |
 | `service_id` | string | new_app, existing_app, store_release, firebase, payments, arabic_offline, ui_ux, maintenance, code_review, website, web, company_system, hosting, seo, speed, booking_app, healthcare_app, education_app, hard_parts | Which service the visitor acted on, in the Services section or on a service page. Apps: new_app, existing_app, store_release, firebase, payments, arabic_offline, ui_ux, maintenance, code_review. Web: website, web, company_system, hosting, seo, speed. By kind of app: booking_app, healthcare_app, education_app. hard_parts was the combined payments, Arabic and offline offer before it was split. Shows which kind of work brings enquiries, so the offers can be reordered or rewritten by demand. |
 | `social_label` | string |  | The social profile that was opened, such as LinkedIn. |
 | `file_name` | string |  | The name of the file that was downloaded. |
@@ -428,7 +462,7 @@ Shows how visitors answer the notice, which explains gaps in European data.
 | `metric_name` | string |  | The Core Web Vital that was measured: LCP, INP, CLS, FCP or TTFB. |
 | `metric_value` | number |  | The measured value, in milliseconds. CLS is multiplied by 1000. |
 | `metric_rating` | string | good, needs-improvement, poor | Google's rating of the measured value. |
-| `error_message` | string |  | The message of the JavaScript error, cut to 100 characters. |
+| `error_message` | string |  | The message of the JavaScript error, cut to 100 characters. On chat_error it is one of four fixed codes for why the assistant could not reply: busy (rate limited or overloaded), too_long (the chat hit its length limit), refusal (the model declined) or generic (anything else, such as the backend being unreachable or a bad key). |
 | `error_source` | string |  | The script and line the JavaScript error came from. |
 | `consent_decision` | string | accepted, declined | What the visitor chose. A decline is the last event that load sends. |
 | `consent_source` | string | notice, privacy_page | Where the choice was made: the regional notice or the privacy page. |
@@ -447,7 +481,7 @@ reports until they are registered, and registering is not retroactive.
 | Event description | `event_description` | A readable sentence saying what the visitor did, such as 'Opened details for Lpermis Pro'. Added to every event automatically. |
 | Section | `section_id` | The band of the page the event happened in. On the homepage: hero, about, experience, projects, skills, reviews, services or contact. On a case study or service page, the id of that page's band, such as case-study, decisions, included, proof or faq. Also navigation, footer or privacy. Read it with the page path to tell the pages apart. |
 | Link target | `link_target` | The in-page section or page a navigation link goes to, such as projects. |
-| Navigation location | `nav_location` | Which navigation surface held the link that was clicked: the homepage header or its mobile menu (section_rail was the wide-screen rail, removed in the Gulf dusk redesign); the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice. |
+| Navigation location | `nav_location` | Which navigation surface held the link that was clicked: the homepage header or its mobile menu (section_rail was the wide-screen rail, removed in the Gulf dusk redesign); the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice; or the assistant's chat window, whose only navigation link is the one to the privacy page. |
 | Menu action | `menu_action` | Whether the navigation menu (the sheet under the homepage header on a phone or tablet) was opened or closed. |
 | Landing anchor | `landing_hash` | The in-page anchor the visitor arrived on from outside, such as lpermis, without the hash. |
 | Scroll percent | `scroll_percent` | The scroll depth milestone reached: 25, 50, 75 or 100 percent of the page. |
@@ -461,8 +495,8 @@ reports until they are registered, and registering is not retroactive.
 | Project placement | `project_placement` | Where the project appears: a featured panel or gallery tile on the homepage, its own case study page, a proof card on a service page, or a related case study card at the end of another case study. explorer is historical: the work explorer that briefly replaced the panels and tiles in December 2026. |
 | Project category | `project_category` | The project's market category, such as Healthcare. |
 | Project country | `project_country` | The country the project was built for. |
-| Toggle action | `toggle_action` | Whether a project or experience panel, a disclosure, or a question on a service page was opened or closed. |
-| Toggle method | `toggle_method` | The control the visitor used to open or close a panel or the mobile menu. |
+| Toggle action | `toggle_action` | Whether a project or experience panel, a disclosure, a question on a service page, or the assistant's chat window was opened or closed. |
+| Toggle method | `toggle_method` | The control the visitor used to open or close a panel, the mobile menu or the assistant's chat window. launcher is the Ask the assistant button in the corner of the page. |
 | Project link type | `link_type` | Which listing of the project was opened. |
 | Experience slug | `experience_slug` | The stable identifier of the role, such as mismar. |
 | Experience company | `experience_company` | The company of the role, without its translation. |
@@ -478,7 +512,7 @@ reports until they are registered, and registering is not retroactive.
 | Country view trigger | `view_trigger` | How the country was looked at: by resting on it, or by clicking its row. |
 | Contact channel | `channel_id` | The contact channel the visitor chose, such as whatsapp. |
 | Contact channel name | `channel_label` | The display name of the contact channel, such as WhatsApp. |
-| Contact placement | `channel_placement` | Where the contact link was clicked: the homepage hero (the brief's send button), its header (nav: the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them. |
+| Contact placement | `channel_placement` | Where the contact link was clicked: the homepage hero (the brief's send button), its header (nav: the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; the body of a case study or service page; or the assistant's chat window (chat), from the message the assistant wrote for the visitor, the WhatsApp link in the chat header, or the link under a failed reply. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them. |
 | Service | `service_id` | Which service the visitor acted on, in the Services section or on a service page. Apps: new_app, existing_app, store_release, firebase, payments, arabic_offline, ui_ux, maintenance, code_review. Web: website, web, company_system, hosting, seo, speed. By kind of app: booking_app, healthcare_app, education_app. hard_parts was the combined payments, Arabic and offline offer before it was split. Shows which kind of work brings enquiries, so the offers can be reordered or rewritten by demand. |
 | Social profile | `social_label` | The social profile that was opened, such as LinkedIn. |
 | Element tag | `element_tag` | The HTML tag of the element that was clicked, such as img or p. |
@@ -487,7 +521,7 @@ reports until they are registered, and registering is not retroactive.
 | Web vital | `metric_name` | The Core Web Vital that was measured: LCP, INP, CLS, FCP or TTFB. |
 | Web vital value | `metric_value` | The measured value, in milliseconds. CLS is multiplied by 1000. |
 | Web vital rating | `metric_rating` | Google's rating of the measured value. |
-| Error message | `error_message` | The message of the JavaScript error, cut to 100 characters. |
+| Error message | `error_message` | The message of the JavaScript error, cut to 100 characters. On chat_error it is one of four fixed codes for why the assistant could not reply: busy (rate limited or overloaded), too_long (the chat hit its length limit), refusal (the model declined) or generic (anything else, such as the backend being unreachable or a bad key). |
 | Error source | `error_source` | The script and line the JavaScript error came from. |
 | Consent decision | `consent_decision` | What the visitor chose. A decline is the last event that load sends. |
 | Consent source | `consent_source` | Where the choice was made: the regional notice or the privacy page. |

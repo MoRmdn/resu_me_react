@@ -57,6 +57,7 @@ npm run dev
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | eslint |
 | `npm run analytics:docs` | regenerate `docs/ANALYTICS-EVENTS.md` from the catalog; `-- --check` validates it (CI runs this) |
+| `npm run chat:server` | the site assistant's local backend on :8787 (see "The site assistant") |
 | `npm run agents:check` | fail if `CLAUDE.md` or another tool's instruction file stops pointing at `AGENTS.md` (CI runs this) |
 | `npm run images` | regenerate AVIF/WebP variants from `public/images/*-src.png` |
 | `npm run promos` | compose store-style promos into `assets/projects/` (needs Chrome), then run `npm run images` |
@@ -83,7 +84,7 @@ CI is `.github/workflows/firebase-deploy.yml`: PRs get a 7-day preview channel,
 Server components by default. `"use client"` only where something genuinely
 needs the browser: `Nav`, `BriefBuilder`, `LocalTime`, `FeaturedPanel`,
 `ProjectGallery`, `ReviewFilter`, `Experience`, `Contact`, `Footer`, the consent and language
-controls, `ClientMapExplorer` and `CaseStudyFilm`. No state library and no client router: links between pages are plain anchors (`lib/paths.ts`).
+controls, `ClientMapExplorer`, `CaseStudyFilm` and `ChatWidget`. No state library and no client router: links between pages are plain anchors (`lib/paths.ts`).
 
 ```
 app/
@@ -96,6 +97,7 @@ app/
 └── globals.css       ALL design tokens (@theme) + the animation layer
 components/
 ├── analytics/        AnalyticsRoot, ConsentNotice
+├── chat/             ChatWidget, the site assistant's window
 ├── brand/            MoRmdnMark, MoRmdnLockup — SVG, geometry locked
 ├── ui/               Section, Eyebrow, Button, Tag, ReviewCard
 └── sections/         one file per band of the page
@@ -169,6 +171,47 @@ change that adds or changes something a visitor can interact with.
 - If what is collected changes, update `privacyCopy` in `content/copy.ts`.
 - New parameters must be registered in GA, or they do not appear in reports. If
   you cannot register them, say so in your final report and name them.
+
+### The site assistant
+
+An AI chat in the corner of every page, built in January 2027 and **local only
+so far**. It answers visitors from the site's own content, learns what they
+need, and hands them to WhatsApp with a first message already written. Its
+name is Hudhud (هدهد, the hoopoe that carries news), and its face
+(`BotAvatar`) is a robot's head with that bird's crest and bill, in the
+`--color-hudhud-*` colours: identity, like a project colour, never the accent.
+
+- `components/chat/ChatWidget.tsx` is the window. Its words are `chatCopy` in
+  `content/copy.ts` and `copy-i18n.ts`.
+- `scripts/chat-server.mjs` is the backend: it holds the Claude API key, the
+  instructions the model follows, and the `offer_handoff` tool. A static export
+  cannot keep a key, so the key must never reach a `NEXT_PUBLIC_` variable or
+  the client bundle.
+- The model's knowledge is `/llms.txt`, which is built from `content/`. Change
+  the content and the assistant knows it. Do not paste facts into the prompt.
+- `NEXT_PUBLIC_CHAT_ENDPOINT` (`lib/chat.ts`) is the one switch. Unset, as in
+  CI, there is no widget and no chat section on the privacy page. Locally it
+  lives in `.env.development.local` with `ANTHROPIC_API_KEY`; only `next dev`
+  reads that file, so `npm run build` never ships a widget aimed at localhost.
+- Run it with `npm run dev` and `npm run chat:server` (launch entries
+  `portfolio` and `chat-server`). `CHAT_MOCK=1` gives canned replies with no
+  API calls, for working on the window.
+- The name lives in two places that change together: `chatCopy.name` and the
+  copy around it, and `BOT_NAME` in `scripts/chat-server.mjs`, which is how the
+  model knows what it is called.
+- The assistant gives no price, date or promise, for the reason Services gives
+  none. It says it is an AI. Keep both.
+- What a visitor types goes to the backend and to Anthropic, never to
+  analytics: the `chat_*` events carry counts and kinds only.
+
+**Before it goes live** it needs a hosted backend (a Cloud Function or a
+Worker running the same handler), and that backend needs what the local one
+lacks: a spending cap on the API key, a rate limit that survives restarts, a
+bot check (App Check or Turnstile) and the production origin in
+`CHAT_ALLOWED_ORIGINS`. Anyone can call a public endpoint, and every call
+spends money. Then set the endpoint as a GitHub Actions secret, bump
+`privacyCopy.updated`. The `chat_*` events reuse `link_text` and
+`error_message`, because the catalog is at GA's limit of custom dimensions.
 
 ---
 
@@ -606,6 +649,12 @@ from a portfolio page and do not add `gtag` to it. `next dev` does not serve a
 folder's `index.html`, so preview it with the `public-static` launch entry at
 `/demo/sajjad/`. `?p=classic&c=navy&s=l` opens a given rug, colour and size.
 
+**Mutabbib is on Google Play only.** Mohamed confirmed in December 2026 that
+the app no longer operates: it is off the App Store (`id6563148338` is a 404),
+so the site links its Play page alone. Do not add the App Store link back, and
+do not call the app live in a proposal. The assistant is told not to call any
+app live for the same reason: the site says what was built, not what runs today.
+
 **Locale is explicit.** English is `/`, Arabic is `/ar/`, with matching privacy
 pages. Root layouts render `lang` and `dir` before JavaScript. Copy lives under
 `content/`; project IDs, links, assets and analytics identity are shared.
@@ -637,6 +686,6 @@ pages. Root layouts render `lang` and `dir` before JavaScript. Copy lives under
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Hudhudving it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->

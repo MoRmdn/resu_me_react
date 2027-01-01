@@ -75,7 +75,7 @@ export const PARAMS = {
   nav_location: {
     label: "Navigation location",
     description:
-      "Which navigation surface held the link that was clicked: the homepage header or its mobile menu (section_rail was the wide-screen rail, removed in the Gulf dusk redesign); the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice.",
+      "Which navigation surface held the link that was clicked: the homepage header or its mobile menu (section_rail was the wide-screen rail, removed in the Gulf dusk redesign); the header or breadcrumb of a case study or service page; the homepage Services section; a service or case study page's own links; the footer, skip link, privacy page or consent notice; or the assistant's chat window, whose only navigation link is the one to the privacy page.",
     type: "string",
     values: [
       "header",
@@ -90,6 +90,7 @@ export const PARAMS = {
       "services_section",
       "service_page",
       "case_study_page",
+      "chat",
     ],
   },
   menu_action: {
@@ -182,13 +183,14 @@ export const PARAMS = {
   toggle_action: {
     label: "Toggle action",
     description:
-      "Whether a project or experience panel, a disclosure, or a question on a service page was opened or closed.",
+      "Whether a project or experience panel, a disclosure, a question on a service page, or the assistant's chat window was opened or closed.",
     type: "string",
     values: ["open", "close"],
   },
   toggle_method: {
     label: "Toggle method",
-    description: "The control the visitor used to open or close a panel or the mobile menu.",
+    description:
+      "The control the visitor used to open or close a panel, the mobile menu or the assistant's chat window. launcher is the Ask the assistant button in the corner of the page.",
     type: "string",
     values: [
       "tile",
@@ -201,6 +203,7 @@ export const PARAMS = {
       "menu_button",
       "backdrop",
       "link",
+      "launcher",
     ],
   },
   link_type: {
@@ -293,9 +296,9 @@ export const PARAMS = {
   channel_placement: {
     label: "Contact placement",
     description:
-      "Where the contact link was clicked: the homepage hero (the brief's send button), its header (nav: the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; or the body of a case study or service page. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them.",
+      "Where the contact link was clicked: the homepage hero (the brief's send button), its header (nav: the WhatsApp button that stays on screen while the page scrolls), its Services section (the main call to action, an offer's Ask about this, or a way of working), the link that closes its Projects section or its Reviews section, or its Contact grid; the header of a case study or service page; the body of a case study or service page; or the assistant's chat window (chat), from the message the assistant wrote for the visitor, the WhatsApp link in the chat header, or the link under a failed reply. Hero against nav shows whether visitors reach out before reading or after; services and service pages show whether reading the offers moves a visitor to get in touch, and service_id says which offer; projects and reviews show whether the work or the client reviews were what convinced them.",
     type: "string",
-    values: ["hero", "nav", "services", "projects", "reviews", "contact_grid", "page_header", "case_study", "service_page"],
+    values: ["hero", "nav", "services", "projects", "reviews", "contact_grid", "page_header", "case_study", "service_page", "chat"],
   },
   service_id: {
     label: "Service",
@@ -373,7 +376,8 @@ export const PARAMS = {
   },
   error_message: {
     label: "Error message",
-    description: "The message of the JavaScript error, cut to 100 characters.",
+    description:
+      "The message of the JavaScript error, cut to 100 characters. On chat_error it is one of four fixed codes for why the assistant could not reply: busy (rate limited or overloaded), too_long (the chat hit its length limit), refusal (the model declined) or generic (anything else, such as the backend being unreachable or a bad key).",
     type: "string",
   },
   error_source: {
@@ -426,7 +430,7 @@ export const EVENTS = {
     group: "Navigation",
     description: "Shows which parts of the page visitors jump to deliberately.",
     trigger:
-      "A click on a link in the header, mobile menu, footer, skip link, privacy page or consent notice.",
+      "A click on a link in the header, mobile menu, footer, skip link, privacy page, consent notice or the assistant's chat window.",
     params: ["link_target", "link_text", "nav_location"],
   },
   nav_menu_toggle: {
@@ -624,7 +628,7 @@ export const EVENTS = {
     group: "Conversions",
     description: "A visitor reaching out. This is the main goal of the site.",
     trigger:
-      "A click on a contact channel in the Contact grid, or on WhatsApp in the hero (the brief's send button, with the chosen need as service_id), the homepage header, the Services section, or the header or body of a case study or service page.",
+      "A click on a contact channel in the Contact grid, or on WhatsApp in the hero (the brief's send button, with the chosen need as service_id), the homepage header, the Services section, the header or body of a case study or service page, or the assistant's chat window.",
     params: ["channel_id", "channel_label", "channel_placement"],
     optional: ["service_id"],
     keyEvent: true,
@@ -637,6 +641,36 @@ export const EVENTS = {
       "A tap on one of the hero brief's options: a need (A new app, Fix my app, Web dashboard, A hard feature) or a platform (Mobile, Web, Both). link_text is the option's English label on both languages.",
     params: ["link_text"],
     optional: ["service_id"],
+  },
+  chat_toggle: {
+    group: "Assistant",
+    description:
+      "Shows how many visitors open the AI assistant's chat window, and how they leave it. Compared with contact_channel_click from the chat placement, it says whether the assistant earns its place on the page.",
+    trigger:
+      "The Ask the assistant button opening the chat window, or its close button or the Escape key closing it.",
+    params: ["toggle_action", "toggle_method"],
+  },
+  chat_message_send: {
+    group: "Assistant",
+    description:
+      "A visitor talking to the AI assistant. Never carries what they wrote: link_text is the label of the control that sent the message, which is the Send button for a typed message and the opener's own wording for one of the ready-made openers. The number of these events in a visit is the length of the conversation. Shows whether visitors who open the chat use it, and which opener starts the most conversations.",
+    trigger:
+      "The visitor sending a chat message with the Send button, the Enter key, or a click on a suggested opener.",
+    params: ["link_text"],
+  },
+  chat_handoff_offer: {
+    group: "Assistant",
+    description:
+      "The assistant showing the visitor a WhatsApp message to Mohamed written from their conversation. The step between chatting and contact_channel_click from the chat placement: the gap between the two is visitors who were offered the handover and did not take it.",
+    trigger: "A reply from the assistant arriving with a handover message attached.",
+    params: [],
+  },
+  chat_error: {
+    group: "Assistant",
+    description:
+      "The assistant failing to answer a visitor. Every one is a visitor who asked something and got an apology, so a rise here means the backend, the key or the model's limits need attention.",
+    trigger: "A chat reply ending in an error instead of an answer.",
+    params: ["error_message"],
   },
   service_proof_click: {
     group: "Conversions",
